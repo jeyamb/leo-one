@@ -98,6 +98,8 @@ a:hover { text-decoration: underline; }
 .sidebar li.read > a::after { content: " \2713"; color: var(--accent); }
 .sidebar .back-link { display: inline-block; margin-bottom: 0.8rem; font-size: 0.85rem; }
 .sidebar .missing { opacity: 0.65; font-style: italic; }
+.sidebar-extra { margin: -0.1rem 0 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--border); }
+.sidebar-extra a { font-size: 0.85rem; }
 .ph-progress { margin: 0 0 1rem; font-family: Arial, sans-serif; }
 .ph-progress span { display: block; font-size: 0.7rem; color: var(--text-soft); margin-bottom: 0.28rem; }
 .ph-progress i { display: block; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
@@ -112,6 +114,27 @@ h2 {
 h3 { font-size: 1.02rem; margin: 1.3rem 0 0.5rem; }
 .subtitle { color: var(--text-soft); font-family: Arial, sans-serif; font-size: 0.92rem; margin-bottom: 1.4rem; }
 .pagerange { font-family: Arial, sans-serif; font-size: 0.78rem; color: var(--text-soft); }
+.read-time { margin-left: 0.5rem; padding-left: 0.6rem; border-left: 1px solid var(--border); }
+
+.ph-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.7rem 0 1.3rem; font-family: Arial, sans-serif; }
+.ph-jump-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-soft); margin-right: 0.15rem; }
+.ph-jump a { font-size: 0.78rem; background: var(--accent-soft); color: var(--accent); border-radius: 12px; padding: 0.28rem 0.7rem; text-decoration: none; }
+.ph-jump a:hover { text-decoration: none; filter: brightness(0.94); }
+:root[data-theme="dark"] .ph-jump a:hover, :root[data-theme="night"] .ph-jump a:hover { filter: brightness(1.2); }
+
+details.disclosure { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 0.2rem 1.1rem; margin: 1rem 0; }
+details.disclosure summary { cursor: pointer; padding: 0.7rem 0; font-family: Arial, sans-serif; font-size: 0.86rem; font-weight: bold; color: var(--accent); list-style: none; }
+details.disclosure summary::-webkit-details-marker { display: none; }
+details.disclosure summary::before { content: "▸ "; display: inline-block; transition: transform 0.15s ease; }
+details.disclosure[open] summary::before { transform: rotate(90deg); }
+details.disclosure[open] summary { padding-bottom: 0.3rem; }
+details.disclosure ul, details.disclosure ol { padding-bottom: 0.8rem; }
+
+.table-wrap { position: relative; }
+@media (max-width: 640px) {
+  table { font-size: 0.8rem; }
+  th, td { padding: 0.4rem 0.5rem; }
+}
 
 .callout { background: var(--highlight); border-left: 4px solid var(--accent); padding: 0.9rem 1.1rem; border-radius: 4px; margin: 1rem 0; }
 .callout h4 { margin: 0 0 0.4rem; font-family: Arial, sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
@@ -196,7 +219,10 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
 
 /* ---- print ---- */
 @media print {
-  .ph-fab, #ph-search, .theme-picker, .sidebar, .ph-pn, .back-link, #ph-resume { display: none !important; }
+  .ph-fab, #ph-search, .theme-picker, .sidebar, .ph-pn, .back-link, #ph-resume, .ph-jump { display: none !important; }
+  details.disclosure { border: none; padding: 0; }
+  details.disclosure summary { display: none; }
+  details.disclosure:not([open]) > *:not(summary) { display: block !important; }
   html, body, .page { background: #fff !important; color: #000 !important; }
   .page[data-active="1"] { display: block !important; }
   .layout { display: block !important; max-width: none !important; padding: 0 !important; }
@@ -288,6 +314,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
     <li><span class="num">9</span><div><a href="#ch9">Meditation on the Two Hearts (Illumination Technique)</a><span class="tag">pdf 138&ndash;147</span><p>A guided heart-and-crown-chakra meditation framed as a practice of expanded awareness and world service.</p></div></li>
     <li><span class="num">10</span><div><a href="#ch10">Seed Ideas</a><span class="tag">pdf 148&ndash;158</span><p>Nutrition and prana, pranic psychotherapy, rotation of the chakras, and other exploratory closing topics.</p></div></li>
     <li><span class="num">&mdash;</span><div><a href="#back-matter">Commentaries &amp; Appendices</a><span class="tag">pdf 159&ndash;173</span><p>Two signed commentaries, the book's own detailed sub-index, and bibliographies of related esoteric reading.</p></div></li>
+    <li><span class="num">&mdash;</span><div><a href="#glossary">Glossary of Terms</a><span class="tag">reference</span><p>Quick-lookup definitions for terms used across the chapters, each linked back to where it's introduced.</p></div></li>
   </ul>
 </div>
 </div>
@@ -403,7 +430,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
   <p class="pagerange">pdf pages 20&ndash;28 &middot; book pp. 9&ndash;25</p>
 
   <h2>Overview</h2>
-  <p>This chapter details the structure of the bioplasmic body introduced in Chapter 1, describing it as layered rather than uniform, and introduces <strong>chakras</strong> as the organs of that structure — localized centers that absorb, store, and distribute prana to the physical body's corresponding organs and glands.</p>
+  <p>This chapter details the structure of the bioplasmic body introduced in <a href="#ch1">Chapter 1</a>, describing it as layered rather than uniform, and introduces <strong>chakras</strong> as the organs of that structure — localized centers that absorb, store, and distribute prana to the physical body's corresponding organs and glands.</p>
 
   <div class="keypoints">
     <h4>Key points</h4>
@@ -440,7 +467,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
   <div class="table-wrap">
     <table>
       <tr><th>Layer</th><th>Where it sits</th><th>What it's used for</th></tr>
-      <tr><td><strong>Inner aura</strong></td><td>Closest to the skin</td><td>Tracks the body's immediate energetic state; the layer hand-scanned for diagnosis from Chapter 3 onward.</td></tr>
+      <tr><td><strong>Inner aura</strong></td><td>Closest to the skin</td><td>Tracks the body's immediate energetic state; the layer hand-scanned for diagnosis from <a href="#ch3">Chapter 3</a> onward.</td></tr>
       <tr><td><strong>Health aura</strong></td><td>Just outside the inner aura</td><td>A fibrous, radiating layer whose density/evenness is read as a general vitality indicator.</td></tr>
       <tr><td><strong>Outer aura</strong></td><td>Broad egg-shaped field around the whole body</td><td>The outer boundary of the bioplasmic body as a whole.</td></tr>
     </table>
@@ -554,7 +581,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
   </ol>
 
   <h2>Seven Major Chakras</h2>
-  <p>Chapter 3 introduces a working set of seven chakras — each paired with the organs it is said to govern, used as the map for where to scan and treat. Chapter 4 expands this same map to eleven chakras with fuller detail (full table on that page).</p>
+  <p>Chapter 3 introduces a working set of seven chakras — each paired with the organs it is said to govern, used as the map for where to scan and treat. <a href="#ch4">Chapter 4</a> expands this same map to eleven chakras with fuller detail (full table on that page).</p>
   <div class="table-wrap">
     <table>
       <tr><th>Chakra</th><th>Roughly where</th><th>Organs governed</th></tr>
@@ -636,7 +663,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
   </dl>
 
   <h2>The Eleven Major Chakras</h2>
-  <p>The chakra map is expanded from Chapter 3's seven to eleven — crown, forehead, ajna, throat, heart (front &amp; back), solar plexus (front &amp; back), spleen (front &amp; back), navel, meng mein, sex, and basic — forming the reference table used for the rest of the book's technique chapters.</p>
+  <p>The chakra map is expanded from <a href="#ch3">Chapter 3</a>'s seven to eleven — crown, forehead, ajna, throat, heart (front &amp; back), solar plexus (front &amp; back), spleen (front &amp; back), navel, meng mein, sex, and basic — forming the reference table used for the rest of the book's technique chapters.</p>
 
   <div class="figure">
     <svg class="art" viewBox="0 0 320 380" role="img" aria-labelledby="fig4title">
@@ -682,31 +709,34 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
 
   <h2>Treatment for simple and serious cases</h2>
   <p>The ailment list grows substantially past Chapter 3's:</p>
-  <ul class="tight">
-    <li>Increasing the body's general defenses by raising vital-energy level</li>
-    <li>Measles, German measles, and chicken pox</li>
-    <li>Mumps and tonsillitis</li>
-    <li>Fainting</li>
-    <li>Nearsightedness, farsightedness, astigmatism, cross-eyes, and walleyes</li>
-    <li>Glaucoma</li>
-    <li>Heart, lung, liver, kidney, and bladder ailments</li>
-    <li>Asthma</li>
-    <li>Gastric and duodenal ulcers</li>
-    <li>Sexual ailments</li>
-    <li>Endocrine-gland ailments</li>
-    <li>Broken bones and fingers</li>
-    <li>Small busts and thinning hair</li>
-    <li>Hemorrhoids</li>
-    <li>Chronic appendicitis</li>
-    <li>Sinusitis</li>
-  </ul>
+  <details class="disclosure">
+    <summary>Show all 16 conditions treated in this chapter</summary>
+    <ul class="tight">
+      <li>Increasing the body's general defenses by raising vital-energy level</li>
+      <li>Measles, German measles, and chicken pox</li>
+      <li>Mumps and tonsillitis</li>
+      <li>Fainting</li>
+      <li>Nearsightedness, farsightedness, astigmatism, cross-eyes, and walleyes</li>
+      <li>Glaucoma</li>
+      <li>Heart, lung, liver, kidney, and bladder ailments</li>
+      <li>Asthma</li>
+      <li>Gastric and duodenal ulcers</li>
+      <li>Sexual ailments</li>
+      <li>Endocrine-gland ailments</li>
+      <li>Broken bones and fingers</li>
+      <li>Small busts and thinning hair</li>
+      <li>Hemorrhoids</li>
+      <li>Chronic appendicitis</li>
+      <li>Sinusitis</li>
+    </ul>
+  </details>
 
   <h2>Practitioner guidance</h2>
   <ul class="tight">
     <li><strong>Principle of lag time</strong> — the bioplasmic body is said to heal faster than the visible physical body, so relief may lag behind the energetic work by hours or days, especially in more severe cases.</li>
     <li><strong>How long to fully cure a patient</strong> — a range of factors (treatment frequency, patient age/condition/receptivity, severity, healer skill, and whether other treatment is used concurrently) are given as governing recovery time, framed within the book's repeated "wholistic/integrated" stance of complementing rather than replacing orthodox medicine.</li>
     <li><strong>Why treatment sometimes doesn't hold</strong> — incomplete sweeping, skipped waste disposal, insufficient energizing frequency, or the patient's own recall/reinforcement of symptoms are all listed as causes of immediate symptom recurrence.</li>
-    <li><strong>Reasons some patients aren't healed</strong>, including a first mention of karmic causation (developed further in Chapter 5).</li>
+    <li><strong>Reasons some patients aren't healed</strong>, including a first mention of karmic causation (developed further in <a href="#ch5">Chapter 5</a>).</li>
     <li><strong>Healer self-care</strong> — guidance on avoiding the healer's own depletion (pacing energizing, keeping distance from waiting patients, mentally "cutting the cord" after treatment) and on avoiding absorption of a patient's symptoms (hand-washing, using the waste-disposal step, occasional full-body washing with salt water), plus a note that a more refined, vegetarian-leaning lifestyle is described as conducive to a higher personal energy level, though not treated as mandatory.</li>
   </ul>
 
@@ -852,11 +882,11 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
   <p>The two methods can also be combined. A practical piece of sequencing advice closes the section: build skill on patients who are nearby before attempting distant healing on someone farther away.</p>
 
   <h2>References and suggested readings</h2>
-  <p>The chapter closes with a substantial bibliography (roughly seventeen titles) of period books on healing and esoteric practice that the author draws on — spanning therapeutic-touch and psychic-healing literature, Edgar Cayce material, shamanic and Taoist meditation and breathing texts, and color-healing works — several of which resurface as background for the color-prana material in Chapter 7.</p>
+  <p>The chapter closes with a substantial bibliography (roughly seventeen titles) of period books on healing and esoteric practice that the author draws on — spanning therapeutic-touch and psychic-healing literature, Edgar Cayce material, shamanic and Taoist meditation and breathing texts, and color-healing works — several of which resurface as background for the color-prana material in <a href="#ch7">Chapter 7</a>.</p>
 
   <div class="callout">
     <h4>Practical takeaway</h4>
-    <p>Even in its partial form, the recovered material makes clear that distant healing is presented as an extension of the same cleansing/energizing loop taught since Chapter 3 — the difference is only in how and from where the prana is sourced and projected, not a separate technique altogether.</p>
+    <p>Even in its partial form, the recovered material makes clear that distant healing is presented as an extension of the same cleansing/energizing loop taught since <a href="#ch3">Chapter 3</a> — the difference is only in how and from where the prana is sourced and projected, not a separate technique altogether.</p>
   </div>
   <nav class="ph-pn" data-pn></nav>
   </main>
@@ -884,7 +914,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
 
   <div class="callout gap">
     <h4>Figures not reproduced</h4>
-    <p>Six pdf pages in this range (88&ndash;93) returned no extractable text at all and are almost certainly the chapter's diagram plates illustrating the Eleven Major Chakras and their locations. <em>[Figure &mdash; diagram not reproduced]</em> &mdash; see the original diagram in Chapter 4 of this companion for an equivalent schematic.</p>
+    <p>Six pdf pages in this range (88&ndash;93) returned no extractable text at all and are almost certainly the chapter's diagram plates illustrating the Eleven Major Chakras and their locations. <em>[Figure &mdash; diagram not reproduced]</em> &mdash; see the original diagram in <a href="#ch4">Chapter 4</a> of this companion for an equivalent schematic.</p>
   </div>
 
   <div class="keypoints">
@@ -923,7 +953,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
   </div>
 
   <h2>Eleven Major Chakras, revisited</h2>
-  <p>The same eleven-chakra map from Chapter 4 (basic, sex, meng mein, navel, spleen, solar plexus, heart, throat, ajna, forehead, crown) is revisited here specifically for color-prana energizing, with per-chakra guidance on which colors are appropriate.</p>
+  <p>The same eleven-chakra map from <a href="#ch4">Chapter 4</a> (basic, sex, meng mein, navel, spleen, solar plexus, heart, throat, ajna, forehead, crown) is revisited here specifically for color-prana energizing, with per-chakra guidance on which colors are appropriate.</p>
 
   <h2>Activating a chakra &amp; the Master Healing Technique</h2>
   <p>A general method for "activating" an underperforming chakra is taught, followed by the chapter's signature protocol — the <strong>Master Healing Technique</strong> — which focuses on activating and energizing the basic chakra together with the meng mein chakra as a way of raising the whole body's vital-energy level and strengthening general disease resistance. A related technique for activating the adrenal glands, and one combining the basic and perineum chakras, extend the same idea.</p>
@@ -939,22 +969,25 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
 
   <h2>Extensive named-condition list</h2>
   <p>The chapter devotes dozens of numbered sections to specific conditions and their protocols, each keyed to the chakras and color pranas discussed earlier, and several explicitly marked as advanced-only:</p>
-  <ul class="tight">
-    <li>Bleeding, leukemia, sickle-cell anemia, cancer/malignant tumors, cysts, venereal disease</li>
-    <li>Sexual impotence, irregular menstruation and dysmenorrhea</li>
-    <li>Back injury, diabetes, asthma, lung infection/tuberculosis, sinusitis, coughs</li>
-    <li>Vision conditions (nearsightedness through cataracts), glaucoma, eye floaters and infections</li>
-    <li>Acute appendicitis, heart ailments, high blood pressure, arteriosclerosis</li>
-    <li>Arthritis/rheumatism, sprains, leg/arm strengthening, fever</li>
-    <li>Pancreatitis, hepatitis, gallstones, peptic ulcers (mild and severe protocols), hernia</li>
-    <li>Urinary-system stones and inflammation, deafness</li>
-    <li>Headache, toothache, stomachache, constipation, diarrhea, insomnia</li>
-    <li>Concussion, fainting, drowning, and food poisoning</li>
-  </ul>
+  <details class="disclosure">
+    <summary>Show the full named-condition list</summary>
+    <ul class="tight">
+      <li>Bleeding, leukemia, sickle-cell anemia, cancer/malignant tumors, cysts, venereal disease</li>
+      <li>Sexual impotence, irregular menstruation and dysmenorrhea</li>
+      <li>Back injury, diabetes, asthma, lung infection/tuberculosis, sinusitis, coughs</li>
+      <li>Vision conditions (nearsightedness through cataracts), glaucoma, eye floaters and infections</li>
+      <li>Acute appendicitis, heart ailments, high blood pressure, arteriosclerosis</li>
+      <li>Arthritis/rheumatism, sprains, leg/arm strengthening, fever</li>
+      <li>Pancreatitis, hepatitis, gallstones, peptic ulcers (mild and severe protocols), hernia</li>
+      <li>Urinary-system stones and inflammation, deafness</li>
+      <li>Headache, toothache, stomachache, constipation, diarrhea, insomnia</li>
+      <li>Concussion, fainting, drowning, and food poisoning</li>
+    </ul>
+  </details>
 
   <div class="callout">
     <h4>Practical takeaway</h4>
-    <p>Chapter 7 is effectively the book's clinical reference section: the theory (color pranas, chakra activation, the Master Healing Technique) is front-loaded, then applied mechanically across a long symptom index — mirroring the "Practical Quick Guide" structure from the front matter, but at the advanced skill level.</p>
+    <p>Chapter 7 is effectively the book's clinical reference section: the theory (color pranas, chakra activation, the Master Healing Technique) is front-loaded, then applied mechanically across a long symptom index — mirroring the "Practical Quick Guide" structure from the <a href="#front-matter">front matter</a>, but at the advanced skill level.</p>
   </div>
   <nav class="ph-pn" data-pn></nav>
   </main>
@@ -1039,7 +1072,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
       <li>A shift from treating disease to a devotional/consciousness practice, using the same heart &amp; crown chakras taught earlier for healing.</li>
       <li>Four-step procedure: exercise &rarr; invocation &rarr; heart+crown activation &rarr; blessing the earth (diagram below).</li>
       <li>Framed explicitly as an act of world service, not a personal or therapeutic exercise.</li>
-      <li>Has its own dedicated testimonials, separate from Chapter 8's healing accounts.</li>
+      <li>Has its own dedicated testimonials, separate from <a href="#ch8">Chapter 8</a>'s healing accounts.</li>
     </ul>
   </div>
 
@@ -1117,9 +1150,9 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
   <div class="table-wrap">
     <table>
       <tr><th>Topic</th><th>What it covers</th></tr>
-      <tr><td><strong>Nutrition and prana</strong></td><td>Food discussed as a pranic source in its own right, alongside the ground/air/tree prana of Chapter 4.</td></tr>
+      <tr><td><strong>Nutrition and prana</strong></td><td>Food discussed as a pranic source in its own right, alongside the ground/air/tree prana of <a href="#ch4">Chapter 4</a>.</td></tr>
       <tr><td><strong>Ginseng</strong></td><td>A short standalone note on ginseng specifically, in the same vein as the nutrition discussion.</td></tr>
-      <tr><td><strong>Classifying drugs by color-prana properties</strong></td><td>A speculative framework for categorizing medicines/herbs according to the same color-prana qualities used for healing technique in Chapter 7.</td></tr>
+      <tr><td><strong>Classifying drugs by color-prana properties</strong></td><td>A speculative framework for categorizing medicines/herbs according to the same color-prana qualities used for healing technique in <a href="#ch7">Chapter 7</a>.</td></tr>
       <tr><td><strong>Etheric beings, currents, and planets</strong></td><td>A wider cosmological aside connecting the book's energy model to broader esoteric concepts beyond the human body.</td></tr>
       <tr><td><strong>Call for more research</strong></td><td>An explicit statement that the field of pranic healing needs more formal research than currently exists.</td></tr>
       <tr><td><strong>Hygiene and diseased bioplasmic matter</strong></td><td>Extends the waste-disposal guidance from earlier chapters into a broader hygiene discussion.</td></tr>
@@ -1132,7 +1165,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
 
   <div class="callout">
     <h4>Practical takeaway</h4>
-    <p>Chapter 10 reads as the author's own "future work" section — ideas he considers promising but not yet as fully developed or tested as the core techniques in Chapters 3, 4, and 7.</p>
+    <p>Chapter 10 reads as the author's own "future work" section — ideas he considers promising but not yet as fully developed or tested as the core techniques in <a href="#ch3">Chapter 3</a>, <a href="#ch4">4</a>, and <a href="#ch7">7</a>.</p>
   </div>
   <nav class="ph-pn" data-pn></nav>
   </main>
@@ -1185,6 +1218,47 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
 </div>
 </div>
 
+<!-- ===================== GLOSSARY ===================== -->
+<div class="page theme-book" id="page-glossary">
+<header class="site-header"><div class="header-inner">
+  <div class="brand">Leo Healing — Study Companion</div>
+  <div class="theme-picker" role="group" aria-label="Reading theme">
+    <button type="button" data-set-theme="day">Day</button><button type="button" data-set-theme="sepia">Sepia</button>
+    <button type="button" data-set-theme="dark">Dark</button><button type="button" data-set-theme="night">Night</button>
+  </div>
+</div></header>
+<div class="layout">
+  <aside class="sidebar" data-sidebar></aside>
+  <main>
+  <a class="back-link" href="#toc">&lsaquo; Table of Contents</a>
+  <h1>Glossary of Terms</h1>
+  <p class="pagerange">Quick-reference definitions, in this companion's own words, for terms used across the chapters above.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Term</th><th>Meaning</th><th>See</th></tr>
+      <tr><td><strong>Prana / Ki</strong></td><td>The vital life-energy the whole system is built on; "prana" is the Sanskrit term, "ki" the Chinese/Japanese equivalent used loosely elsewhere in the book.</td><td><a href="#ch1">Ch.1</a></td></tr>
+      <tr><td><strong>Bioplasmic body</strong></td><td>The invisible, structured energy double of the physical body that pranic healing works on directly.</td><td><a href="#ch1">Ch.1</a></td></tr>
+      <tr><td><strong>Chakra</strong></td><td>A localized energy center that absorbs, stores, and distributes prana to a specific set of physical organs.</td><td><a href="#ch2">Ch.2</a>, <a href="#ch4">Ch.4</a></td></tr>
+      <tr><td><strong>Inner / health / outer aura</strong></td><td>The three nested layers of the bioplasmic body, from skin-hugging to a broad surrounding field.</td><td><a href="#ch2">Ch.2</a></td></tr>
+      <tr><td><strong>Sweeping</strong></td><td>The cleansing technique &mdash; removing depleted/"diseased" bioplasmic matter from an area before energizing it.</td><td><a href="#ch3">Ch.3</a></td></tr>
+      <tr><td><strong>Energizing</strong></td><td>Projecting fresh prana into an already-cleansed area to restore it.</td><td><a href="#ch3">Ch.3</a></td></tr>
+      <tr><td><strong>Diseased bioplasmic matter</strong></td><td>The book's term for depleted, "used up" energy that needs to be swept away and disposed of rather than left in place.</td><td><a href="#ch3">Ch.3</a></td></tr>
+      <tr><td><strong>Ground / air / tree prana</strong></td><td>The three environmental sources of prana drawn in through pranic breathing.</td><td><a href="#ch4">Ch.4</a></td></tr>
+      <tr><td><strong>Short-circuiting</strong></td><td>A faster combined cleanse-and-energize technique, or a way of redistributing prana already in the body rather than drawing in new prana.</td><td><a href="#ch4">Ch.4</a></td></tr>
+      <tr><td><strong>Meng mein chakra</strong></td><td>A chakra at the back of the navel, described as a "pumping station" moving energy upward from the basic chakra; restricted for infants, pregnant women, and the elderly.</td><td><a href="#ch4">Ch.4</a></td></tr>
+      <tr><td><strong>Color prana</strong></td><td>Prana said to carry a color-specific property (e.g. red = strengthening, blue = soothing) &mdash; faster and more potent, but riskier, than plain white prana.</td><td><a href="#ch7">Ch.7</a></td></tr>
+      <tr><td><strong>Master Healing Technique</strong></td><td>The book's signature advanced protocol: activating the basic and meng mein chakras together to raise general vital energy and disease resistance.</td><td><a href="#ch7">Ch.7</a></td></tr>
+      <tr><td><strong>"Synthetic ki" / ki hai</strong></td><td>Surplus prana processed by the navel chakra and stored in two minor chakras just below the navel (the "ki hai").</td><td><a href="#ch5">Ch.5</a></td></tr>
+      <tr><td><strong>Invocative pranic healing</strong></td><td>A prayer/invocation-based healing track run in parallel to the hands-on techniques, framed as working regardless of religious background.</td><td><a href="#ch5">Ch.5</a></td></tr>
+      <tr><td><strong>Principle of lag time</strong></td><td>The idea that the bioplasmic body heals before the visible physical body catches up, so relief may lag the energetic work by hours or days.</td><td><a href="#ch4">Ch.4</a></td></tr>
+    </table>
+  </div>
+  <nav class="ph-pn" data-pn></nav>
+  </main>
+</div>
+</div>
+
 <a id="ph-home-btn" class="ph-fab" href="#home" data-tip="Cover" aria-label="Cover"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
 <button id="ph-search-btn" class="ph-fab" type="button" data-tip="Search  ( / )" aria-label="Search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
 <button id="ph-print-btn" class="ph-fab" type="button" data-tip="Print this page" aria-label="Print"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M8 14h8v7H8z"/></svg></button>
@@ -1212,7 +1286,8 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
     { slug: "ch8",  title: "Chapter 8 — Testimonials", track: true },
     { slug: "ch9",  title: "Chapter 9 — Meditation on the Two Hearts (Illumination Technique)", track: true },
     { slug: "ch10", title: "Chapter 10 — Seed Ideas", track: true },
-    { slug: "back-matter", title: "Commentaries & Appendices", track: false }
+    { slug: "back-matter", title: "Commentaries & Appendices", track: false },
+    { slug: "glossary", title: "Glossary of Terms", track: false }
   ];
   var TRACKED = CHAPTERS.filter(function (c) { return c.track; });
 
@@ -1265,6 +1340,7 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
       html += '<li class="chnum ' + cls.join(" ") + '"><a href="#' + c.slug + '">' + c.title.replace(/^Chapter \d+ — /, "") + (c.gap ? ' <span class="missing">(gap)</span>' : "") + "</a></li>";
     });
     html += "</ol>";
+    html += '<div class="sidebar-extra"><a href="#glossary"' + (activeSlug === "glossary" ? ' style="font-weight:bold;color:var(--accent)"' : "") + '>&#9776; Glossary of Terms</a></div>';
     var done = TRACKED.filter(function (c) { return progress[c.slug]; }).length;
     html += '<div class="ph-progress"><span>' + done + " / " + TRACKED.length + ' chapters visited</span><i style="--p:' + Math.round(done / TRACKED.length * 100) + '%"></i></div>';
     return html;
@@ -1285,7 +1361,53 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
     for (var i = 0; i < sbs.length; i++) sbs[i].innerHTML = sidebarHTML(slug, p);
 
     buildPN(slug);
+    buildJumpNav(slug);
+    addReadTime(slug);
     if (slug === "home") renderResume();
+  }
+
+  // ---- auto-generated "jump to section" strip, from each page's own h2 headings ----
+  function buildJumpNav(slug) {
+    var pageEl = document.getElementById("page-" + slug);
+    if (!pageEl) return;
+    var main = pageEl.querySelector("main");
+    if (!main) return;
+    var old = main.querySelector(".ph-jump");
+    if (old) old.parentNode.removeChild(old);
+    var heads = main.querySelectorAll(":scope > h2");
+    if (heads.length < 3) return;
+    var nav = document.createElement("nav");
+    nav.className = "ph-jump";
+    var html = '<span class="ph-jump-label">Jump to:</span>';
+    for (var i = 0; i < heads.length; i++) {
+      if (!heads[i].id) heads[i].id = "sec-" + slug + "-" + i;
+      html += '<a href="javascript:void(0)" data-jump="' + heads[i].id + '">' + heads[i].textContent + "</a>";
+    }
+    nav.innerHTML = html;
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[data-jump]") : null;
+      if (!a) return;
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute("data-jump"));
+      if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var anchor = main.querySelector(".pagerange") || main.querySelector("h1");
+    if (anchor) anchor.parentNode.insertBefore(nav, anchor.nextSibling);
+  }
+
+  // ---- rough reading-time estimate, appended once to each page's .pagerange ----
+  function addReadTime(slug) {
+    var pageEl = document.getElementById("page-" + slug);
+    if (!pageEl) return;
+    var pr = pageEl.querySelector(".pagerange");
+    var main = pageEl.querySelector("main");
+    if (!pr || !main || pr.querySelector(".read-time")) return;
+    var words = (main.textContent || "").trim().split(/\s+/).length;
+    var mins = Math.max(1, Math.round(words / 200));
+    var span = document.createElement("span");
+    span.className = "read-time";
+    span.textContent = "~" + mins + " min read";
+    pr.appendChild(span);
   }
 
   function buildPN(slug) {
