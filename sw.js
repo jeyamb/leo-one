@@ -1,5 +1,5 @@
 /* Leo-Health service worker — cache-first, versioned by content hash */
-var CACHE = "leo-health-35f5a468225f";
+var CACHE = "leo-health-21329ce6a25d";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function(e){
   self.skipWaiting();
@@ -9,6 +9,9 @@ self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(keys){
     return Promise.all(keys.map(function(k){ if(k!==CACHE) return caches.delete(k); }));
   }).then(function(){ return self.clients.claim(); }));
+});
+self.addEventListener("message", function(event){
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 self.addEventListener("fetch", function(e){
   if(e.request.method!=="GET") return;

@@ -348,6 +348,22 @@ mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;b
 }
 .fabs button:hover{color:var(--accent);border-color:var(--accent)}
 
+/* ---- settings ---- */
+.settings-box{max-width:24rem}
+.settings-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
+.settings-head h2{margin:0;font-size:1.05rem}
+.settings-body{padding:1rem 1.1rem 1.2rem}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem 0}
+.settings-row+.settings-row{border-top:1px solid var(--line)}
+.settings-row span{color:var(--ink-soft);font-size:.86rem;font-weight:600}
+.settings-row code{font-size:.78rem;background:var(--chip);color:var(--chip-ink);padding:.2rem .5rem;border-radius:.4rem}
+.btn{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;
+  padding:.5rem .9rem;border-radius:.5rem;font:inherit;font-size:.86rem;font-weight:600;width:100%;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger:hover{border-color:#c0564f;color:#c0564f}
+
 .backdrop{display:none}
 @media(max-width:60rem){
   .sidebar{position:fixed;left:0;top:0;z-index:60;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow)}
@@ -528,6 +544,50 @@ function moveSel(d){
   links.forEach(function(a,i){ a.classList.toggle("sel", i===selIdx); if(i===selIdx) a.scrollIntoView({block:"nearest"}); });
 }
 
+/* ---------- app close / updates ---------- */
+var __intentionalClose = false;
+window.addEventListener("beforeunload", function(e){
+  if (__intentionalClose) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
+window.__confirmAppClose = function(){
+  if (confirm("Close Leo-Health? Your reading progress is already saved automatically.")) {
+    __intentionalClose = true;
+    window.close();
+  }
+};
+window.__checkForUpdates = function(){
+  if (!("serviceWorker" in navigator)) { alert("Service workers are not supported in this browser."); return; }
+  navigator.serviceWorker.getRegistration().then(function(reg){
+    if (!reg) { alert("No service worker registered."); return; }
+    reg.update().then(function(){
+      if (reg.waiting) {
+        reg.waiting.postMessage({ type: "SKIP_WAITING" });
+        reg.waiting.addEventListener("statechange", function(){
+          if (reg.waiting === null) location.reload();
+        });
+      } else {
+        alert("You're on the latest version.");
+      }
+    });
+  });
+};
+
+/* ---------- settings panel ---------- */
+var settingsOv = $("#settingsOv");
+function openSettings(){
+  settingsOv.classList.add("on");
+  var verEl = $("#settingsVersion");
+  if (verEl) {
+    fetch("sw.js", {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(txt){
+      var m = txt.match(/CACHE\s*=\s*"([^"]+)"/);
+      verEl.textContent = m ? m[1] : "unknown";
+    }).catch(function(){ verEl.textContent = "unknown"; });
+  }
+}
+function closeSettings(){ settingsOv.classList.remove("on"); }
+
 /* ---------- events ---------- */
 window.addEventListener("hashchange", route);
 document.addEventListener("DOMContentLoaded", function(){
@@ -544,12 +604,22 @@ document.addEventListener("DOMContentLoaded", function(){
   $("#printBtn").onclick=function(){ window.print(); };
   $$("#themeSeg button").forEach(function(b){ b.onclick=function(){ setTheme(b.dataset.t); }; });
 
+  $("#settingsBtn").onclick=openSettings;
+  $("#settingsClose").onclick=closeSettings;
+  settingsOv.addEventListener("click", function(e){ if(e.target===settingsOv) closeSettings(); });
+  $("#checkUpdatesBtn").onclick=window.__checkForUpdates;
+  $("#closeAppBtn").onclick=window.__confirmAppClose;
+
   ovIn.addEventListener("input", runSearch);
   ov.addEventListener("click", function(e){ if(e.target===ov) closeSearch(); });
   ovRes.addEventListener("click", function(e){ var a=e.target.closest("a"); if(a){ closeSearch(); } });
   document.addEventListener("keydown", function(e){
     if(e.key==="/" && !/input|textarea/i.test((e.target.tagName||"")) && !ov.classList.contains("on")){
       e.preventDefault(); openSearch(); return;
+    }
+    if(settingsOv.classList.contains("on")){
+      if(e.key==="Escape") closeSettings();
+      return;
     }
     if(ov.classList.contains("on")){
       if(e.key==="Escape") closeSearch();
@@ -637,6 +707,7 @@ def render_index():
       </div>
       <button class="icon-btn" id="searchBtn" title="Search  ( / )">⚲</button>
       <button class="icon-btn" id="printBtn" title="Print">⎙</button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
     </div>
 
     <div class="wrap">
@@ -658,6 +729,27 @@ def render_index():
   <div class="ov-box">
     <input id="ovIn" type="text" placeholder="Search all pages…" autocomplete="off" spellcheck="false">
     <div class="ov-res" id="ovRes"></div>
+  </div>
+</div>
+
+<div class="ov" id="settingsOv">
+  <div class="ov-box settings-box">
+    <div class="settings-head">
+      <h2>Settings</h2>
+      <button class="icon-btn" id="settingsClose" title="Close">✕</button>
+    </div>
+    <div class="settings-body">
+      <div class="settings-row">
+        <span>Version</span>
+        <code id="settingsVersion">—</code>
+      </div>
+      <div class="settings-row">
+        <button class="btn" id="checkUpdatesBtn">Check for updates</button>
+      </div>
+      <div class="settings-row">
+        <button class="btn btn-danger" id="closeAppBtn">Close app</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -694,6 +786,9 @@ self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(keys){
     return Promise.all(keys.map(function(k){ if(k!==CACHE) return caches.delete(k); }));
   }).then(function(){ return self.clients.claim(); }));
+});
+self.addEventListener("message", function(event){
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 self.addEventListener("fetch", function(e){
   if(e.request.method!=="GET") return;
