@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f7a54">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Leo Finance</title>
+<script>try{var _t=localStorage.getItem('leofin-theme');if(_t&&_t!=='day')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<style>
+/* ============================================================
+   Leo Finance — single-file PWA
+   Theme tokens: day (no attr) / sepia / dark / night on <html data-theme>
+   ============================================================ */
+:root{
+  --bg:#f3f5f4; --panel:#ffffff; --panel-2:#eef2f0;
+  --text:#18201d; --text-soft:#5a635e; --text-faint:#8b938d;
+  --border:#dde2df; --border-strong:#c9d0cb;
+  --accent:#1f7a54; --accent-soft:#e2f0ea; --on-accent:#ffffff;
+  --pos:#1f7a54; --pos-soft:#e2f0ea;
+  --neg:#b0472e; --neg-soft:#f3e5e0;
+  --neu:#5a6b8a; --neu-soft:#e7ebf2;
+  --warn:#b07d1f;
+  --shadow:0 1px 3px rgba(20,30,25,.10), 0 1px 2px rgba(20,30,25,.06);
+  --radius:12px; --radius-sm:8px;
+  --tab-h:64px;
+}
+:root[data-theme="sepia"]{
+  --bg:#ece3d2; --panel:#f6efe0; --panel-2:#eadfc7;
+  --text:#3a3226; --text-soft:#6b5f4c; --text-faint:#96876c;
+  --border:#dccfb2; --border-strong:#cbb98f;
+  --accent:#1f7a54; --accent-soft:#dfece0; --on-accent:#ffffff;
+  --pos:#2f6b4a; --pos-soft:#dfece0;
+  --neg:#a5482f; --neg-soft:#eaddcf;
+  --neu:#5f6070; --neu-soft:#e6e2d6;
+  --shadow:0 1px 3px rgba(80,60,30,.14);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121614; --panel:#1a201d; --panel-2:#202723;
+  --text:#e2e6e1; --text-soft:#a4aba4; --text-faint:#727a73;
+  --border:#2a322d; --border-strong:#3a433d;
+  --accent:#58b48d; --accent-soft:#1d2b25; --on-accent:#0d1310;
+  --pos:#58b48d; --pos-soft:#1d2b25;
+  --neg:#da7a5f; --neg-soft:#2d211c;
+  --neu:#8fa0c0; --neu-soft:#1e2530;
+  --warn:#d9a441;
+  --shadow:0 1px 3px rgba(0,0,0,.45);
+}
+:root[data-theme="night"]{
+  color-scheme:dark;
+  --bg:#0f0d0b; --panel:#17140f; --panel-2:#1e1a13;
+  --text:#c9b89c; --text-soft:#8f8069; --text-faint:#6b5f4c;
+  --border:#2a251d; --border-strong:#3a3428;
+  --accent:#c7a86a; --accent-soft:#211c12; --on-accent:#17140f;
+  --pos:#a8b56a; --pos-soft:#1c1f12;
+  --neg:#c77f5f; --neg-soft:#211812;
+  --neu:#9a8f70; --neu-soft:#1d1913;
+  --warn:#c7a86a;
+  --shadow:0 1px 3px rgba(0,0,0,.55);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+.app{
+  max-width:520px; margin:0 auto; min-height:100vh;
+  background:var(--bg);
+  padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 12px);
+  position:relative;
+}
+h1,h2,h3{margin:0; font-weight:650; letter-spacing:-.01em;}
+button{font:inherit; cursor:pointer;}
+a{color:var(--accent);}
+.tnum{font-variant-numeric:tabular-nums;}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.topbar .brand{display:flex; align-items:baseline; gap:8px;}
+.topbar .brand b{font-size:1.15rem; letter-spacing:-.02em;}
+.topbar .brand span{font-size:.72rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.1em;}
+.iconbtn{
+  border:1px solid var(--border); background:var(--panel);
+  color:var(--text-soft); width:38px; height:38px; border-radius:10px;
+  display:grid; place-items:center; font-size:1.05rem;
+}
+.iconbtn:active{transform:scale(.94);}
+
+/* ---------- view container ---------- */
+main{padding:16px;}
+.view-title{font-size:1.35rem; margin-bottom:2px;}
+.view-sub{color:var(--text-soft); font-size:.85rem; margin-bottom:16px;}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:16px; margin-bottom:14px;
+}
+.card.tight{padding:12px 14px;}
+.card h3{font-size:.95rem;}
+.section-label{
+  font-size:.72rem; text-transform:uppercase; letter-spacing:.11em;
+  color:var(--text-faint); margin:22px 4px 8px;
+}
+.section-label:first-child{margin-top:4px;}
+
+/* ---------- tiles ---------- */
+.tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:6px;}
+.tile{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+  padding:14px; box-shadow:var(--shadow);
+}
+.tile .t-label{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--text-faint);}
+.tile .t-val{font-size:1.3rem; font-weight:700; margin-top:6px; letter-spacing:-.02em;}
+.tile .t-val.sm{font-size:1.08rem;}
+.tile .t-note{font-size:.72rem; color:var(--text-soft); margin-top:3px;}
+.pos{color:var(--pos);} .neg{color:var(--neg);} .neu{color:var(--neu);} .faint{color:var(--text-faint);}
+
+/* ---------- list rows ---------- */
+.row{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 4px; border-bottom:1px solid var(--border);
+}
+.row:last-child{border-bottom:0;}
+.row .ic{
+  width:36px; height:36px; border-radius:10px; flex:none;
+  display:grid; place-items:center; font-size:1.05rem;
+  background:var(--panel-2);
+}
+.row .rmain{flex:1; min-width:0;}
+.row .rtitle{font-weight:550; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.row .rsub{font-size:.78rem; color:var(--text-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.row .ramt{font-weight:650; text-align:right; white-space:nowrap;}
+.row .ramt small{display:block; font-weight:400; font-size:.72rem; color:var(--text-faint);}
+.row.tappable:active{background:var(--panel-2);}
+
+.empty{
+  text-align:center; color:var(--text-faint); font-size:.9rem;
+  padding:26px 12px;
+}
+.empty .big{font-size:1.7rem; display:block; margin-bottom:6px; opacity:.7;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  border:1px solid var(--border-strong); background:var(--panel); color:var(--text);
+  padding:10px 15px; border-radius:10px; font-weight:600; font-size:.9rem;
+}
+.btn:active{transform:scale(.97);}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
+.btn.ghost{background:transparent; border-color:transparent; color:var(--accent); padding-left:6px; padding-right:6px;}
+.btn.wide{width:100%;}
+.btn.sm{padding:7px 11px; font-size:.82rem;}
+.btn.danger{color:var(--neg); border-color:var(--neg-soft);}
+.btnrow{display:flex; gap:10px; flex-wrap:wrap;}
+
+/* ---------- bottom tab bar ---------- */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:30;
+  max-width:520px; margin:0 auto;
+  height:calc(var(--tab-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:var(--panel); border-top:1px solid var(--border);
+  display:grid; grid-template-columns:repeat(5,1fr); align-items:center;
+}
+.tabbar button{
+  border:0; background:none; color:var(--text-faint);
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-size:.66rem; font-weight:600; letter-spacing:.02em; padding:6px 0;
+  height:100%;
+}
+.tabbar button .ti{font-size:1.15rem; line-height:1;}
+.tabbar button.active{color:var(--accent);}
+.tabbar button.add .ti{
+  background:var(--accent); color:var(--on-accent);
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  font-size:1.5rem; margin-top:-18px; box-shadow:var(--shadow);
+  border:3px solid var(--panel);
+}
+.tabbar button.add{color:var(--accent);}
+
+/* ---------- modal / sheet ---------- */
+.scrim{
+  position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.42);
+  display:flex; align-items:flex-end; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity .18s ease;
+}
+.scrim.open{opacity:1; pointer-events:auto;}
+#lockScreen{position:fixed; inset:0; z-index:999; background:var(--bg); flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:14px;}
+#lockScreen input{font-size:1.4rem; text-align:center; letter-spacing:.4em; padding:10px; border-radius:10px; border:1px solid var(--border); width:180px; background:var(--panel); color:var(--text);}
+#lockScreen .btn{width:180px;}
+.sheet{
+  background:var(--panel); width:100%; max-width:520px;
+  border-radius:18px 18px 0 0; padding:18px 16px calc(env(safe-area-inset-bottom) + 20px);
+  max-height:92vh; overflow-y:auto;
+  transform:translateY(14px); transition:transform .18s ease;
+}
+.scrim.open .sheet{transform:translateY(0);}
+.sheet .grab{width:38px; height:4px; border-radius:3px; background:var(--border-strong); margin:0 auto 14px;}
+.sheet h2{font-size:1.1rem; margin-bottom:14px;}
+
+/* ---------- form fields ---------- */
+label.fld{display:block; margin-bottom:12px;}
+label.fld .lbl{font-size:.76rem; color:var(--text-soft); font-weight:600; margin-bottom:5px; display:block;}
+input,select,textarea{
+  width:100%; font:inherit; color:var(--text);
+  background:var(--bg); border:1px solid var(--border-strong); border-radius:10px;
+  padding:11px 12px;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);}
+.amount-input{font-size:1.6rem; font-weight:700; text-align:right; letter-spacing:-.02em;}
+textarea{min-height:52px; resize:vertical;}
+
+.seg{display:flex; gap:6px; background:var(--panel-2); padding:4px; border-radius:12px;}
+.seg button{
+  flex:1; border:0; background:none; color:var(--text-soft);
+  padding:9px 4px; border-radius:9px; font-weight:650; font-size:.86rem;
+}
+.seg button.on{background:var(--panel); color:var(--text); box-shadow:var(--shadow);}
+.seg.kind button.on[data-k="income"]{color:var(--pos);}
+.seg.kind button.on[data-k="expense"]{color:var(--neg);}
+
+.chips{display:flex; flex-wrap:wrap; gap:7px;}
+.chip{
+  border:1px solid var(--border-strong); background:var(--panel);
+  padding:7px 11px; border-radius:20px; font-size:.82rem; font-weight:600; color:var(--text-soft);
+  display:inline-flex; align-items:center; gap:5px;
+}
+.chip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent);}
+.chip .cx{font-size:.95rem;}
+
+.catgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:2px;}
+.catgrid button{
+  border:1px solid var(--border); background:var(--panel);
+  border-radius:10px; padding:9px 4px 7px; display:flex; flex-direction:column;
+  align-items:center; gap:4px; color:var(--text-soft); font-size:.68rem; font-weight:600;
+  text-align:center; line-height:1.15;
+}
+.catgrid button .ce{font-size:1.25rem;}
+.catgrid button.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent);}
+.catgrid button.cat-new{border-style:dashed;}
+
+/* ---------- donut + bars ---------- */
+.donut-wrap{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+.donut{
+  width:128px; height:128px; border-radius:50%; flex:none;
+  -webkit-mask:radial-gradient(circle 40px at 50% 50%, transparent 98%, #000 100%);
+          mask:radial-gradient(circle 40px at 50% 50%, transparent 98%, #000 100%);
+  position:relative;
+}
+.donut .center{position:absolute; inset:0; display:grid; place-items:center;}
+.legend{flex:1; min-width:150px; display:flex; flex-direction:column; gap:7px;}
+.legend .lg{display:flex; align-items:center; gap:8px; font-size:.82rem;}
+.legend .sw{width:10px; height:10px; border-radius:3px; flex:none;}
+.legend .lg b{margin-left:auto; font-variant-numeric:tabular-nums;}
+.legend .lg .pc{color:var(--text-faint); width:38px; text-align:right; font-variant-numeric:tabular-nums;}
+
+.bars{display:flex; align-items:flex-end; gap:3px; height:96px; margin-top:6px;}
+.bars .b{flex:1; background:var(--accent-soft); border-radius:3px 3px 0 0; min-height:2px; position:relative;}
+.bars .b.today{background:var(--accent);}
+.bars-x{display:flex; justify-content:space-between; font-size:.64rem; color:var(--text-faint); margin-top:4px;}
+
+.nws{display:flex; height:26px; border-radius:7px; overflow:hidden; border:1px solid var(--border);}
+.nws span{display:block;}
+.nws-key{display:flex; gap:14px; margin-top:8px; font-size:.76rem; color:var(--text-soft); flex-wrap:wrap;}
+.nws-key i{width:9px; height:9px; border-radius:2px; display:inline-block; margin-right:5px;}
+
+/* ---------- misc ---------- */
+.inline-add{display:flex; gap:8px; margin-top:10px;}
+.inline-add input{flex:1;}
+.hintline{font-size:.76rem; color:var(--text-faint); margin-top:8px;}
+.divider{height:1px; background:var(--border); margin:14px 0;}
+.badge{
+  font-size:.68rem; font-weight:700; padding:2px 7px; border-radius:6px;
+  background:var(--panel-2); color:var(--text-soft); text-transform:uppercase; letter-spacing:.04em;
+}
+.badge.pos{background:var(--pos-soft); color:var(--pos);}
+.badge.neg{background:var(--neg-soft); color:var(--neg);}
+.toast{
+  position:fixed; left:50%; bottom:calc(var(--tab-h) + 20px); transform:translateX(-50%) translateY(20px);
+  background:var(--text); color:var(--bg); padding:10px 16px; border-radius:10px;
+  font-size:.85rem; font-weight:600; z-index:60; opacity:0; transition:all .2s ease;
+  display:flex; align-items:center; gap:12px; max-width:90%;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.toast button{background:none; border:0; color:var(--accent); font-weight:700;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+#printArea{display:none;}
+@media print{
+  body *{visibility:hidden;}
+  #printArea, #printArea *{visibility:visible;}
+  #printArea{display:block; position:absolute; left:0; top:0; width:100%; color:#000; background:#fff;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><b>Leo&nbsp;Finance</b><span id="periodLabel"></span></div>
+    <div style="display:flex;gap:8px">
+      <button class="iconbtn" id="btnSearch" aria-label="Search transactions">&#128269;</button>
+      <button class="iconbtn" id="btnSettings" aria-label="Settings">&#9881;</button>
+    </div>
+  </div>
+  <main id="view"><!-- rendered --></main>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="home" class="active"><span class="ti">&#8962;</span>Home</button>
+  <button data-tab="money"><span class="ti">&#9783;</span>Money</button>
+  <button data-tab="add" class="add" aria-label="Add transaction"><span class="ti">+</span></button>
+  <button data-tab="people"><span class="ti">&#128101;</span>People</button>
+  <button data-tab="reports"><span class="ti">&#128202;</span>Reports</button>
+</nav>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+<div id="lockScreen" style="display:none">
+  <div style="font-size:2rem">🔒</div>
+  <div style="font-weight:700;font-size:1.1rem">Leo Finance locked</div>
+  <input id="lockPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN">
+  <button class="btn primary" id="lockUnlockBtn">Unlock</button>
+  <button class="btn" id="lockBioBtn" style="display:none">Use biometric</button>
+  <div class="hintline" id="lockMsg"></div>
+</div>
+
+<script>
+/* ============================================================
+   0. Utilities
+   ============================================================ */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const uid = ()=> (crypto.randomUUID ? crypto.randomUUID() : 'id-'+Date.now()+'-'+Math.random().toString(16).slice(2));
+const todayISO = ()=> new Date().toLocaleDateString('en-CA'); // yyyy-mm-dd local
+const esc = s => (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const nfFull = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2});
+const nfRound = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+const money  = p => nfFull.format((p||0)/100);
+const moneyR = p => nfRound.format(Math.round((p||0)/100));
+function parseAmount(s){
+  if(typeof s === 'number') return Math.round(s*100);
+  s = (s||'').toString().replace(/[₹,\s]/g,'').trim();
+  if(!s) return 0;
+  const v = parseFloat(s);
+  return isNaN(v) ? 0 : Math.round(v*100);
+}
+function fmtDay(iso){
+  const d = new Date(iso+'T00:00:00');
+  const t = todayISO();
+  if(iso===t) return 'Today';
+  const y = new Date(Date.now()-864e5).toLocaleDateString('en-CA');
+  if(iso===y) return 'Yesterday';
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+}
+function periodBounds(startDay, ref){
+  const d = ref ? new Date(ref+'T00:00:00') : new Date();
+  let y=d.getFullYear(), m=d.getMonth();
+  if(d.getDate() < startDay){ m-=1; if(m<0){m=11;y-=1;} }
+  return { start:new Date(y,m,startDay), end:new Date(y,m+1,startDay) };
+}
+const inRange = (iso,b)=>{ const t=new Date(iso+'T00:00:00'); return t>=b.start && t<b.end; };
+function toast(msg, actionLabel, actionFn){
+  const el = $('#toast');
+  el.innerHTML = esc(msg) + (actionLabel ? ` <button id="toastAct">${esc(actionLabel)}</button>` : '');
+  el.classList.add('show');
+  if(actionLabel){ $('#toastAct').onclick = ()=>{ actionFn&&actionFn(); el.classList.remove('show'); }; }
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove('show'), actionLabel ? 5200 : 2400);
+}
+
+/* ============================================================
+   1. IndexedDB layer
+   ============================================================ */
+const DB_NAME='leo-finance', DB_VER=4;
+const STORES=['accounts','categories','transactions','holdings','loans','loanEntries','fixedAssets','recurring',
+              'creditCards','cardStatements','goals','valuations','assetTypes','netWorth'];
+let _db=null;
+function openDB(){
+  return new Promise((res,rej)=>{
+    const rq = indexedDB.open(DB_NAME, DB_VER);
+    rq.onupgradeneeded = e=>{
+      const db = rq.result;
+      STORES.forEach(s=>{ if(!db.objectStoreNames.contains(s)) db.createObjectStore(s,{keyPath:'id'}); });
+      if(!db.objectStoreNames.contains('meta')) db.createObjectStore('meta',{keyPath:'k'});
+    };
+    rq.onsuccess = ()=>{ _db=rq.result; res(_db); };
+    rq.onerror = ()=>rej(rq.error);
+  });
+}
+function tx(store, mode='readonly'){ return _db.transaction(store, mode).objectStore(store); }
+const idbGetAll = store => new Promise((res,rej)=>{ const r=tx(store).getAll(); r.onsuccess=()=>res(r.result||[]); r.onerror=()=>rej(r.error); });
+const idbPut    = (store,obj) => new Promise((res,rej)=>{ const r=tx(store,'readwrite').put(obj); r.onsuccess=()=>res(obj); r.onerror=()=>rej(r.error); });
+const idbDel    = (store,id) => new Promise((res,rej)=>{ const r=tx(store,'readwrite').delete(id); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); });
+const metaGet   = k => new Promise((res,rej)=>{ const r=_db.transaction('meta').objectStore('meta').get(k); r.onsuccess=()=>res(r.result?r.result.v:undefined); r.onerror=()=>rej(r.error); });
+const metaPut   = (k,v) => new Promise((res,rej)=>{ const r=_db.transaction('meta','readwrite').objectStore('meta').put({k,v}); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); });
+
+/* ============================================================
+   2. In-memory cache + store helpers
+   ============================================================ */
+const cache = { accounts:[], categories:[], transactions:[], holdings:[], loans:[], loanEntries:[], fixedAssets:[], recurring:[],
+                creditCards:[], cardStatements:[], goals:[], valuations:[], assetTypes:[], netWorth:[] };
+let settings = { monthStartDay:1, theme:'day', locale:'en-IN' };
+
+async function reloadCache(){
+  for(const s of STORES) cache[s] = await idbGetAll(s);
+  const st = await metaGet('settings'); if(st) settings = Object.assign(settings, st);
+  cache.transactions.sort((a,b)=> (b.date+b.createdAt).localeCompare(a.date+a.createdAt));
+  cache.accounts.sort((a,b)=> (a.order||0)-(b.order||0));
+  cache.categories.sort((a,b)=> (a.order||0)-(b.order||0));
+  cache.creditCards.sort((a,b)=> (a.order||0)-(b.order||0));
+  cache.assetTypes.sort((a,b)=> (a.order||0)-(b.order||0));
+}
+async function saveSettings(patch){ settings = Object.assign(settings, patch); await metaPut('settings', settings); }
+
+const catById  = id => cache.categories.find(c=>c.id===id);
+const accById  = id => cache.accounts.find(a=>a.id===id);
+const loanById = id => cache.loans.find(l=>l.id===id);
+const cardById = id => cache.creditCards.find(c=>c.id===id);
+const goalById = id => cache.goals.find(g=>g.id===id);
+const holdingType = h => cache.assetTypes.find(t=>t.id===h.assetTypeId) || cache.assetTypes.find(t=>t.name===h.typeName) || cache.assetTypes[0] || {name:h.typeName||'Asset',icon:'📦',quantityUnit:'',fields:[]};
+
+/* nodeName: resolve a from/to id to a display label (account, card, loan, holding, or literal) */
+function nodeName(id){
+  if(!id) return '';
+  const a = accById(id); if(a) return a.name;
+  const c = cardById(id); if(c) return c.name;
+  const l = loanById(id); if(l) return (l.direction==='lent'?'Loan · ':'Debt · ')+l.person;
+  const h = cache.holdings.find(x=>x.id===id); if(h) return h.label;
+  return '';
+}
+
+/* ---- balances ---- */
+function accountBalance(accId){
+  const a = accById(accId); if(!a) return 0;
+  let bal = a.openingBalance||0;
+  for(const t of cache.transactions){
+    if(t.toId===accId)   bal += t.amount;
+    if(t.fromId===accId) bal -= t.amount;
+  }
+  return bal;
+}
+const liquidCash = ()=> cache.accounts.filter(a=>!a.archived).reduce((s,a)=>s+accountBalance(a.id),0);
+
+function loanOutstanding(loanId){
+  const l = loanById(loanId); if(!l) return 0;
+  let paid = 0;
+  for(const e of cache.loanEntries){ if(e.loanId===loanId && e.kind==='repay') paid += e.amount; }
+  return Math.max(0, (l.principal||0) - paid);
+}
+const totalLent   = ()=> cache.loans.filter(l=>l.direction==='lent'    && l.status!=='settled').reduce((s,l)=>s+loanOutstanding(l.id),0);
+const totalOwed   = ()=> cache.loans.filter(l=>l.direction==='borrowed'&& l.status!=='settled').reduce((s,l)=>s+loanOutstanding(l.id),0);
+const holdingsCur = ()=> cache.holdings.reduce((s,h)=>s+(h.currentValue||0),0);
+const holdingsInv = ()=> cache.holdings.reduce((s,h)=>s+(h.investedValue||0),0);
+
+/* credit card outstanding = spends charged to it − payments made to it */
+function cardOutstanding(cardId){
+  let bal = 0;
+  for(const t of cache.transactions){
+    if(t.fromId===cardId) bal += t.amount;   // a spend on the card
+    if(t.toId===cardId)   bal -= t.amount;   // a payment toward the card
+  }
+  return Math.max(0, bal);
+}
+const totalCardDebt = ()=> cache.creditCards.filter(c=>!c.archived).reduce((s,c)=>s+cardOutstanding(c.id),0);
+const latestStatement = cardId => cache.cardStatements
+  .filter(s=>s.cardId===cardId).sort((a,b)=>(b.statementDate||'').localeCompare(a.statementDate||''))[0];
+
+function netWorthParts(){
+  const cash=liquidCash(), hold=holdingsCur(), lent=totalLent();
+  const assets = cash + hold + lent;
+  const cards = totalCardDebt();
+  const people = totalOwed();
+  const liab = cards + people;
+  return { cash, hold, lent, assets, cards, people, liab, net: assets - liab };
+}
+async function snapshotNetWorthIfNeeded(){
+  const today = todayISO();
+  if(cache.netWorth.some(s=>s.id===today)) return;
+  const nw = netWorthParts();
+  await idbPut('netWorth', {id:today, date:today, net:nw.net, assets:nw.assets, liab:nw.liab});
+  cache.netWorth = await idbGetAll('netWorth');
+}
+
+/* ---- period sums ---- */
+function periodTxns(ref){
+  const b = periodBounds(settings.monthStartDay, ref);
+  return cache.transactions.filter(t=>inRange(t.date,b));
+}
+const sumKind = (txns,kind)=> txns.filter(t=>t.kind===kind).reduce((s,t)=>s+t.amount,0);
+
+/* ---- recurring ---- */
+function advanceDate(iso, freq){
+  const d = new Date(iso+'T00:00:00');
+  if(freq==='weekly'){ d.setDate(d.getDate()+7); }
+  else if(freq==='yearly'){ const day=d.getDate(); d.setFullYear(d.getFullYear()+1); if(d.getDate()<day) d.setDate(0); }
+  else { const day=d.getDate(); d.setMonth(d.getMonth()+1); if(d.getDate()<day) d.setDate(0); }
+  return d.toLocaleDateString('en-CA');
+}
+function recurringActualTotal(recId, year){
+  return cache.transactions.filter(t=>t.recurringId===recId && t.date.slice(0,4)===String(year)).reduce((s,t)=>s+t.amount,0);
+}
+function txFromRecurring(r, dateISO){
+  return { id:uid(), amount:r.amount, kind:r.kind, fromId:r.fromId||null, toId:r.toId||null,
+    categoryId:r.categoryId, date:dateISO||todayISO(), note:r.name, tags:['recurring'], recurringId:r.id, createdAt:new Date().toISOString() };
+}
+/* auto-post everything due for autoPost recurrings; returns list still pending (manual) */
+async function processRecurring(){
+  const today = todayISO();
+  let posted = false;
+  for(const r of cache.recurring){
+    if(!r.autoPost) continue;
+    let guard = 0;
+    while(r.nextDueDate && r.nextDueDate <= today && guard++ < 60){
+      await idbPut('transactions', txFromRecurring(r, r.nextDueDate));
+      r.nextDueDate = advanceDate(r.nextDueDate, r.frequency);
+      await idbPut('recurring', r);
+      posted = true;
+    }
+  }
+  if(posted) await reloadCache();
+}
+const pendingRecurring = ()=> cache.recurring.filter(r=>!r.autoPost && r.nextDueDate && r.nextDueDate <= todayISO());
+
+/* ============================================================
+   3. Seed data (first run)
+   ============================================================ */
+const SEED_ACCOUNTS = [
+  {name:'Cash',   type:'cash',   openingBalance:0},
+  {name:'Bank',   type:'bank',   openingBalance:0},
+  {name:'GPay',   type:'wallet', openingBalance:0}
+];
+const SEED_CATS = [
+  // name, kind, class, routine, fav, icon, color, priority
+  ['Salary','income','na',0,0,'💼','#1f7a54',''],
+  ['Freelance / Side','income','na',0,0,'🧾','#2f6b8a',''],
+  ['Interest / Dividends','income','na',0,0,'📈','#3f4fa0',''],
+  ['Refunds / Cashback','income','na',0,0,'↩️','#5a6b8a',''],
+  ['Gifts received','income','na',0,0,'🎁','#9a5a1e',''],
+  ['Rent / Housing','expense','need',1,0,'🏠','#8a5a2f','mandate'],
+  ['Electricity','expense','need',1,0,'💡','#b07d1f','need'],
+  ['Water / Gas','expense','need',1,0,'🚰','#2f8a8a','need'],
+  ['Internet / Mobile','expense','need',1,0,'📶','#3f6fa0','need'],
+  ['Groceries & Household','expense','need',1,1,'🛒','#5a7a2f','need'],
+  ['Food & Dining','expense','want',1,1,'🍽️','#b0472e','want'],
+  ['Snacks','expense','want',0,1,'🍿','#b07d1f','want'],
+  ['Transport / Fuel','expense','need',1,1,'⛽','#7a5230','need'],
+  ['Domestic help','expense','need',1,0,'🧹','#6a5a8a','need'],
+  ['School / Fees','expense','need',1,0,'📚','#3f4fa0','need'],
+  ['Health & Medical','expense','need',0,0,'💊','#a3384c','need'],
+  ['Insurance premium','expense','need',1,0,'🛡️','#45526e','mandate'],
+  ['Subscriptions','expense','want',1,0,'📺','#5a3f8f','want'],
+  ['Shopping','expense','want',0,0,'🛍️','#9a5a1e','want'],
+  ['Entertainment','expense','want',0,0,'🎬','#7a3f8f','wish'],
+  ['Travel','expense','want',0,0,'✈️','#1c6f8c','wish'],
+  ['Family & Gifts','expense','want',0,0,'🎀','#b04a7a','wish'],
+  ['Bank charges / Tax','expense','na',0,0,'🏦','#5a635e',''],
+  ['Loan EMI','expense','debt',1,0,'📆','#a3384c','mandate'],
+  ['Credit card payment','transfer','debt',1,0,'💳','#a3384c',''],
+  ['SIP / RD / Savings','transfer','saving',1,0,'🐖','#1f7a54','invest'],
+  ['Transfer','transfer','na',0,0,'🔁','#5a6b8a',''],
+  ['Miscellaneous / Cash','expense','na',0,0,'❓','#8b938d','extra']
+];
+// name -> default priority, used to backfill categories saved before this field existed
+const PRIORITY_BACKFILL = Object.fromEntries(SEED_CATS.map(([name,,,,,,,pri])=>[name,pri]));
+const PRIORITY_LABEL = {mandate:'Mandate',need:'Need',want:'Want',wish:'Wish',extra:'Extra',invest:'Invest','':'—'};
+const PRIORITY_COLOR = {mandate:'#a3384c',need:'#1f7a54',want:'#b07d1f',wish:'#3f6fa0',extra:'#8b938d',invest:'#5a3f8f'};
+const PRESET_ASSET_TYPES = [
+  {name:'Stocks / Shares',   quantityUnit:'shares', icon:'📈', fields:[{key:'ticker',label:'Ticker',kind:'text'},{key:'exchange',label:'Exchange',kind:'text'},{key:'sector',label:'Sector',kind:'text'}]},
+  {name:'Mutual Funds',      quantityUnit:'units',  icon:'📊', fields:[{key:'fund',label:'Fund name',kind:'text'},{key:'folio',label:'Folio no',kind:'text'}]},
+  {name:'Gold',              quantityUnit:'g',      icon:'🪙', fields:[{key:'form',label:'Form (jewellery / coin / bar)',kind:'text'},{key:'purity',label:'Purity (22K / 24K)',kind:'text'}]},
+  {name:'Land / Real estate',quantityUnit:'sqft',  icon:'🌾', fields:[{key:'location',label:'Location',kind:'text'},{key:'survey',label:'Survey / plot no',kind:'text'},{key:'regdate',label:'Registration date',kind:'date'}]},
+  {name:'FD / RD',           quantityUnit:'',       icon:'🏦', fields:[{key:'bank',label:'Bank',kind:'text'},{key:'rate',label:'Interest %',kind:'text'},{key:'maturity',label:'Maturity date',kind:'date'}]},
+  {name:'Crypto',            quantityUnit:'coins',  icon:'₿', fields:[{key:'asset',label:'Asset (BTC / ETH…)',kind:'text'},{key:'wallet',label:'Wallet / exchange',kind:'text'}]},
+  {name:'Money Chit',        quantityUnit:'',       icon:'🪔', fields:[{key:'group',label:'Chit group / company',kind:'text'},{key:'duration',label:'Duration (months)',kind:'text'},{key:'monthly',label:'Monthly contribution ₹',kind:'text'}]},
+  {name:'Gold Chit',         quantityUnit:'g',      icon:'🥇', fields:[{key:'group',label:'Chit group / company',kind:'text'},{key:'duration',label:'Duration (months)',kind:'text'},{key:'monthly',label:'Monthly instalment ₹',kind:'text'}]},
+  {name:'Other',             quantityUnit:'',       icon:'📦', fields:[]}
+];
+async function seedAssetTypesIfEmpty(){
+  if(cache.assetTypes.length) return;
+  let o=0;
+  for(const t of PRESET_ASSET_TYPES) await idbPut('assetTypes', {id:uid(), builtIn:true, order:o++, ...t});
+  cache.assetTypes = await idbGetAll('assetTypes');
+  cache.assetTypes.sort((a,b)=>(a.order||0)-(b.order||0));
+}
+async function migrateChitTypesV2IfNeeded(){
+  if(await metaGet('chitTypesV2Migrated')) return;
+  const existingChit = cache.assetTypes.find(t=>t.name==='Chit fund');
+  const hasMoneyChit = cache.assetTypes.some(t=>t.name==='Money Chit');
+  if(existingChit && !hasMoneyChit){
+    existingChit.name = 'Money Chit';
+    await idbPut('assetTypes', existingChit);
+  } else if(!hasMoneyChit){
+    const preset = PRESET_ASSET_TYPES.find(t=>t.name==='Money Chit');
+    await idbPut('assetTypes', {id:uid(), builtIn:true, order:cache.assetTypes.length, ...preset});
+  }
+  if(!cache.assetTypes.some(t=>t.name==='Gold Chit')){
+    cache.assetTypes = await idbGetAll('assetTypes');
+    const preset = PRESET_ASSET_TYPES.find(t=>t.name==='Gold Chit');
+    await idbPut('assetTypes', {id:uid(), builtIn:true, order:cache.assetTypes.length, ...preset});
+  }
+  cache.assetTypes = await idbGetAll('assetTypes');
+  cache.assetTypes.sort((a,b)=>(a.order||0)-(b.order||0));
+  await metaPut('chitTypesV2Migrated', true);
+}
+async function seedIfNeeded(){
+  if(await metaGet('seeded')) return;
+  let ao=0;
+  for(const a of SEED_ACCOUNTS) await idbPut('accounts',{id:uid(),archived:false,order:ao++,...a});
+  let ord=0;
+  for(const [name,kind,cls,routine,fav,icon,color,pri] of SEED_CATS){
+    await idbPut('categories',{id:uid(),name,kind,class:cls,priority:pri||'',isRoutine:!!routine,isFavourite:!!fav,icon,color,order:ord++,monthlyBudget:0});
+  }
+  await saveSettings({monthStartDay:1, theme: (localStorage.getItem('leofin-theme')||'day')});
+  await metaPut('seeded', true);
+}
+async function migratePrioritiesIfNeeded(){
+  if(await metaGet('priorityMigrated')) return;
+  for(const c of cache.categories){
+    if(c.priority===undefined){ c.priority = PRIORITY_BACKFILL[c.name] || ''; await idbPut('categories', c); }
+  }
+  cache.categories = await idbGetAll('categories');
+  await metaPut('priorityMigrated', true);
+}
+async function migrateSnackCategoryIfNeeded(){
+  if(await metaGet('snackCatMigrated')) return;
+  if(!cache.categories.some(c=>c.name==='Snacks')){
+    await idbPut('categories', {id:uid(), name:'Snacks', kind:'expense', class:'want', priority:'want',
+      isRoutine:false, isFavourite:true, icon:'🍿', color:'#b07d1f', order:cache.categories.length, monthlyBudget:0});
+    cache.categories = await idbGetAll('categories');
+  }
+  await metaPut('snackCatMigrated', true);
+}
+
+/* ============================================================
+   4. Views
+   ============================================================ */
+let currentTab = 'home';
+const view = $('#view');
+
+function render(){
+  $('#periodLabel').textContent = periodRangeText();
+  $$('#tabbar button').forEach(b=> b.classList.toggle('active', b.dataset.tab===currentTab));
+  ({home:renderHome, money:renderMoney, people:renderPeople, reports:renderReports}[currentTab]||renderHome)();
+}
+function periodRangeText(){
+  const b = periodBounds(settings.monthStartDay);
+  const opt={day:'numeric',month:'short'};
+  if(settings.monthStartDay===1) return b.start.toLocaleDateString('en-IN',{month:'long'});
+  const endd = new Date(b.end.getTime()-864e5);
+  return b.start.toLocaleDateString('en-IN',opt)+' – '+endd.toLocaleDateString('en-IN',opt);
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const P = periodTxns();
+  const inc = sumKind(P,'income'), exp = sumKind(P,'expense');
+  const nw = netWorthParts();
+  const today = todayISO();
+  const todayExp = cache.transactions.filter(t=>t.date===today && t.kind==='expense').reduce((s,t)=>s+t.amount,0);
+
+  // routine checklist (bills only — never income)
+  const routineCats = cache.categories.filter(c=>c.isRoutine && c.kind!=='income');
+  const paidRoutine = new Set(P.filter(t=>t.kind!=='income').flatMap(t=>splitsOf(t).map(s=>s.categoryId)));
+  const routineDone = routineCats.filter(c=>paidRoutine.has(c.id)).length;
+
+  const pending = pendingRecurring();
+  const dueSoon = dueSoonStatements();
+  const loansDue = loansDueSoon();
+  const recent = cache.transactions.slice(0,8);
+  const daysExp = daysSinceExport();
+  const showBackupNudge = daysExp===null || daysExp>=14;
+
+  view.innerHTML = `
+    ${showBackupNudge? `<div class="card" id="backupNudge" style="display:flex;align-items:center;gap:10px;justify-content:space-between">
+      <div><b>📦 Back up your data</b><div class="rsub">${daysExp===null?'Never exported yet':'Last exported '+daysExp+' days ago'} — data lives only on this device.</div></div>
+      <button class="btn sm" id="backupNudgeBtn">Export now</button>
+    </div>`:''}
+
+    ${dueSoon.length? `<div class="section-label">Bills due · ${dueSoon.length}</div>
+    <div class="card tight" id="dueSoonCard">
+      ${dueSoon.map(s=>{ const card=cardById(s.cardId); const left=daysUntil(s.dueDate); const bal=s.totalDue-(s.amountPaid||0);
+        const when = left<0?`Overdue ${Math.abs(left)}d`: left===0?'Due today':`Due in ${left}d`;
+        return `<div class="row">
+          <div class="ic">💳</div>
+          <div class="rmain"><div class="rtitle">${esc(card?card.name:'Card')}</div><div class="rsub">${when} · min ${moneyR(s.minDue)}</div></div>
+          <div class="ramt neg tnum">${money(bal)}<small><button class="btn sm" data-paystmt="${s.id}">Pay</button></small></div>
+        </div>`;
+      }).join('')}
+    </div>`:''}
+
+    ${loansDue.length? `<div class="section-label">Repayments due · ${loansDue.length}</div>
+    <div class="card tight" id="loansDueCard">
+      ${loansDue.map(l=>{ const left=daysUntil(l.dueDate); const bal=loanOutstanding(l.id);
+        const when = left<0?`Overdue ${Math.abs(left)}d`: left===0?'Due today':`Due in ${left}d`;
+        return `<div class="row">
+          <div class="ic">${l.direction==='lent'?'🤝':'📥'}</div>
+          <div class="rmain"><div class="rtitle">${esc(l.person)}</div><div class="rsub">${when} · ${l.direction==='lent'?'owes you':'you owe'}</div></div>
+          <div class="ramt ${l.direction==='lent'?'pos':'neg'} tnum">${money(bal)}<small><button class="btn sm" data-loandue="${l.id}">View</button></small></div>
+        </div>`;
+      }).join('')}
+    </div>`:''}
+
+    <div class="tiles">
+      <div class="tile"><div class="t-label">Income · ${esc(periodRangeText())}</div><div class="t-val pos tnum">${moneyR(inc)}</div></div>
+      <div class="tile"><div class="t-label">Expenses · this period</div><div class="t-val neg tnum">${moneyR(exp)}</div>
+        <div class="t-note">Today ${money(todayExp)}</div></div>
+      <div class="tile"><div class="t-label">Assets (liquid)</div><div class="t-val sm tnum">${moneyR(nw.assets)}</div>
+        <div class="t-note">cash ${moneyR(nw.cash)} · inv ${moneyR(nw.hold)} · lent ${moneyR(nw.lent)}</div></div>
+      <div class="tile"><div class="t-label">Net worth</div><div class="t-val sm tnum ${nw.net<0?'neg':''}">${moneyR(nw.net)}</div>
+        <div class="t-note">cards ${moneyR(nw.cards)} · people ${moneyR(nw.people)}</div></div>
+    </div>
+
+    ${pending.length? `<div class="section-label">Due now · ${pending.length}</div>
+    <div class="card tight" id="pendingCard">
+      ${pending.map(r=>`<div class="row">
+        <div class="ic">🔔</div>
+        <div class="rmain"><div class="rtitle">${esc(r.name)}</div>
+          <div class="rsub">${esc(catById(r.categoryId)?.name||r.kind)} · due ${fmtDay(r.nextDueDate)}</div></div>
+        <div class="ramt tnum">${money(r.amount)}
+          <small><button class="btn sm" data-conf="${r.id}">Confirm</button> <button class="btn sm ghost" data-skip="${r.id}">Skip</button></small></div>
+      </div>`).join('')}
+    </div>`:''}
+
+    <div class="section-label">Balance ${inc-exp>=0?'surplus':'shortfall'} this period</div>
+    <div class="card tight"><div class="row" style="border:0;padding:4px">
+      <div class="rmain"><div class="rtitle tnum ${inc-exp>=0?'pos':'neg'}">${money(inc-exp)}</div>
+      <div class="rsub">${moneyR(inc)} in − ${moneyR(exp)} out</div></div></div></div>
+
+    <div class="section-label">Routine this period · ${routineDone}/${routineCats.length}</div>
+    <div class="card tight" id="routineCard">
+      ${routineCats.length? routineCats.map(c=>{
+        const done = paidRoutine.has(c.id);
+        const spent = P.filter(t=>t.kind!=='income').reduce((s,t)=> s + splitsOf(t).filter(x=>x.categoryId===c.id).reduce((a,x)=>a+x.amount,0), 0);
+        return `<div class="row tappable" data-cat="${c.id}">
+          <div class="ic" style="background:${c.color}22">${c.icon}</div>
+          <div class="rmain"><div class="rtitle">${esc(c.name)}</div>
+            <div class="rsub">${done? 'Paid '+money(spent) : 'Not yet this period'}</div></div>
+          <div class="ramt ${done?'pos':'faint'}">${done?'✓':'—'}</div>
+        </div>`;
+      }).join('') : `<div class="empty">No routine categories flagged</div>`}
+    </div>
+
+    <div class="section-label">Recent</div>
+    <div class="card tight">${recent.length? recent.map(txRow).join('') : `<div class="empty"><span class="big">🧾</span>No transactions yet.<br>Tap <b>+</b> to add one.</div>`}</div>
+  `;
+  $$('#routineCard .row[data-cat]').forEach(r=> r.onclick = ()=> openAddSheet({categoryId:r.dataset.cat, kind:'expense'}));
+  $$('#pendingCard [data-conf]').forEach(b=> b.onclick = async ()=>{
+    const r = cache.recurring.find(x=>x.id===b.dataset.conf); if(!r) return;
+    await idbPut('transactions', txFromRecurring(r, r.nextDueDate));
+    r.nextDueDate = advanceDate(r.nextDueDate, r.frequency); await idbPut('recurring', r);
+    await reloadCache(); render(); toast('Posted '+r.name);
+  });
+  $$('#pendingCard [data-skip]').forEach(b=> b.onclick = async ()=>{
+    const r = cache.recurring.find(x=>x.id===b.dataset.skip); if(!r) return;
+    r.nextDueDate = advanceDate(r.nextDueDate, r.frequency); await idbPut('recurring', r);
+    await reloadCache(); render(); toast('Skipped '+r.name);
+  });
+  if($('#backupNudgeBtn')) $('#backupNudgeBtn').onclick = exportJSON;
+  $$('#dueSoonCard [data-paystmt]').forEach(b=> b.onclick = ()=>{
+    const s = cache.cardStatements.find(x=>x.id===b.dataset.paystmt); if(!s) return;
+    openCardPay(cardById(s.cardId), s);
+  });
+  $$('#loansDueCard [data-loandue]').forEach(b=> b.onclick = ()=> openLoanSheet(loanById(b.dataset.loandue)));
+  wireTxRows();
+}
+function daysUntil(iso){ return Math.ceil((new Date(iso+'T00:00:00') - new Date(todayISO()+'T00:00:00'))/864e5); }
+function dueSoonStatements(){
+  return cache.cardStatements.filter(s=> s.status!=='paid' && s.dueDate && daysUntil(s.dueDate)<=3)
+    .sort((a,b)=> a.dueDate.localeCompare(b.dueDate));
+}
+function loansDueSoon(){
+  return cache.loans.filter(l=> l.status!=='settled' && l.dueDate && daysUntil(l.dueDate)<=3 && loanOutstanding(l.id)>0)
+    .sort((a,b)=> a.dueDate.localeCompare(b.dueDate));
+}
+function checkDueNotifications(){
+  if(!settings.notifyDue || typeof Notification==='undefined' || Notification.permission!=='granted') return;
+  const today = todayISO();
+  for(const s of dueSoonStatements()){
+    const key = 'leofin-notified-card-'+s.id+'-'+today;
+    if(localStorage.getItem(key)) continue;
+    const card = cardById(s.cardId);
+    const left = daysUntil(s.dueDate);
+    const when = left<0?`overdue by ${Math.abs(left)}d`: left===0?'due today':`due in ${left}d`;
+    try{
+      new Notification('Card bill ' + when, { body: `${card?card.name:'Card'} · ${money(s.totalDue-(s.amountPaid||0))} remaining` });
+      localStorage.setItem(key, '1');
+    }catch(e){}
+  }
+  for(const l of loansDueSoon()){
+    const key = 'leofin-notified-loan-'+l.id+'-'+today;
+    if(localStorage.getItem(key)) continue;
+    const left = daysUntil(l.dueDate);
+    const when = left<0?`overdue by ${Math.abs(left)}d`: left===0?'due today':`due in ${left}d`;
+    try{
+      new Notification('Repayment ' + when, { body: `${l.person} · ${money(loanOutstanding(l.id))} ${l.direction==='lent'?'owed to you':'you owe'}` });
+      localStorage.setItem(key, '1');
+    }catch(e){}
+  }
+}
+
+function splitsOf(t){ return (t.splits && t.splits.length) ? t.splits : [{categoryId:t.categoryId, amount:t.amount}]; }
+function txRow(t){
+  const isSplit = t.splits && t.splits.length>1;
+  const c = isSplit ? {icon:'✂️',name:'Split',color:'#8b938d'} : (catById(t.categoryId) || {icon:'•',name:'—',color:'#8b938d'});
+  const sign = t.kind==='income' ? '+' : t.kind==='expense' ? '−' : '';
+  const cls  = t.kind==='income' ? 'pos' : t.kind==='expense' ? 'neg' : 'neu';
+  let sub;
+  if(isSplit) sub = t.splits.map(s=>{ const sc=catById(s.categoryId); return esc(sc?sc.name:'—')+' '+money(s.amount); }).join(' + ');
+  else if(t.kind==='transfer') sub = `${esc(nodeName(t.fromId)||'?')} → ${esc(nodeName(t.toId)||'?')}`;
+  else sub = esc(nodeName(t.kind==='income'?t.toId:t.fromId) || c.name);
+  if(t.note) sub += ' · ' + esc(t.note);
+  const userTags = (t.tags||[]).filter(tg=>tg!=='imported');
+  if(userTags.length) sub += ' · ' + userTags.map(tg=>'#'+esc(tg)).join(' ');
+  if(t.receipt) sub = '📎 ' + sub;
+  return `<div class="row tappable" data-tx="${t.id}">
+    <div class="ic" style="background:${c.color}22">${c.icon}</div>
+    <div class="rmain"><div class="rtitle">${esc(c.name)}</div><div class="rsub">${sub}</div></div>
+    <div class="ramt ${cls} tnum">${sign}${money(t.amount)}<small>${fmtDay(t.date)}</small></div>
+  </div>`;
+}
+function wireTxRows(){ $$('[data-tx]').forEach(r=> r.onclick = ()=> openAddSheet(cache.transactions.find(t=>t.id===r.dataset.tx))); }
+
+/* ---------- MONEY ---------- */
+function renderMoney(){
+  const nw = netWorthParts();
+  const accs = cache.accounts.filter(a=>!a.archived);
+  view.innerHTML = `
+    <div class="view-title">Money</div>
+    <div class="view-sub">Balance sheet · net worth ${moneyR(nw.net)}</div>
+
+    <div class="section-label">Accounts · ${moneyR(nw.cash)}</div>
+    <div class="card tight">
+      ${accs.map(a=>`<div class="row tappable" data-acc="${a.id}">
+        <div class="ic">${a.type==='bank'?'🏦':a.type==='wallet'?'📱':'💵'}</div>
+        <div class="rmain"><div class="rtitle">${esc(a.name)}</div><div class="rsub">${esc(a.type)}${a.note?' · '+esc(a.note):''}</div></div>
+        <div class="ramt tnum ${accountBalance(a.id)<0?'neg':''}">${money(accountBalance(a.id))}</div>
+      </div>`).join('')}
+      <div class="row"><button class="btn ghost" id="addAcc">+ Add account</button></div>
+    </div>
+
+    <div class="section-label">Investments · ${moneyR(holdingsCur())} <span class="faint">(cost ${moneyR(holdingsInv())})</span></div>
+    <div class="card tight">
+      ${cache.holdings.length? cache.holdings.map(h=>{
+        const g = (h.currentValue||0)-(h.investedValue||0);
+        const ht = holdingType(h);
+        return `<div class="row tappable" data-hold="${h.id}">
+          <div class="ic">${ht.icon||h.icon||'📊'}</div>
+          <div class="rmain"><div class="rtitle">${esc(h.label)}</div>
+            <div class="rsub">${esc(ht.name)}${h.quantity?' · '+esc(h.quantity)+(ht.quantityUnit?' '+esc(ht.quantityUnit):''):''}</div></div>
+          <div class="ramt tnum">${money(h.currentValue||0)}<small class="${g>=0?'pos':'neg'}">${g>=0?'+':''}${moneyR(g)}</small></div>
+        </div>`;
+      }).join('') : `<div class="empty">No holdings yet</div>`}
+      <div class="row"><button class="btn ghost" id="addHold">+ Add holding</button></div>
+    </div>
+
+    <div class="section-label">Fixed assets <span class="faint">(not in net worth)</span></div>
+    <div class="card tight">
+      ${cache.fixedAssets.length? cache.fixedAssets.map(f=>{
+        const g=(f.currentValue||0)-(f.investedValue||0);
+        return `<div class="row tappable" data-fixed="${f.id}">
+          <div class="ic">${f.kind==='vehicle'?'🚗':f.kind==='property'?'🏘️':'📦'}</div>
+          <div class="rmain"><div class="rtitle">${esc(f.name)}</div><div class="rsub">${esc(f.kind)}${f.note?' · '+esc(f.note):''}</div></div>
+          <div class="ramt tnum">${money(f.currentValue||0)}<small class="${g>=0?'pos':'neg'}">${g>=0?'+':''}${moneyR(g)}</small></div>
+        </div>`;
+      }).join('') : `<div class="empty">No fixed assets</div>`}
+      <div class="row"><button class="btn ghost" id="addFixed">+ Add fixed asset</button></div>
+    </div>
+
+    <div class="section-label">Credit cards · owe ${moneyR(totalCardDebt())}</div>
+    <div class="card tight">
+      ${cache.creditCards.filter(c=>!c.archived).length? cache.creditCards.filter(c=>!c.archived).map(c=>{
+        const os = cardOutstanding(c.id); const st = latestStatement(c.id);
+        const paidPill = st ? (st.status==='paid'?'<span class="badge pos">paid</span>' : st.status==='partial'?'<span class="badge">part</span>' : '<span class="badge neg">unpaid</span>') : '';
+        return `<div class="row tappable" data-card="${c.id}">
+          <div class="ic">💳</div>
+          <div class="rmain"><div class="rtitle">${esc(c.name)} ${paidPill}</div>
+            <div class="rsub">${st? 'bill '+moneyR(st.totalDue)+' · due '+fmtDay(st.dueDate) : 'no statement yet'}${c.note?' · '+esc(c.note):''}</div></div>
+          <div class="ramt tnum ${os>0?'neg':'faint'}">${money(os)}<small>outstanding</small></div>
+        </div>`;
+      }).join('') : `<div class="empty">No cards yet</div>`}
+      <div class="row"><button class="btn ghost" id="addCard">+ Add credit card</button></div>
+    </div>
+
+    <div class="section-label">Savings goals</div>
+    <div class="card tight">
+      ${cache.goals.length? cache.goals.map(g=>{
+        const pct = g.targetAmount? Math.min(100, Math.round((g.savedAmount||0)/g.targetAmount*100)) : 0;
+        const monthsLeft = g.targetDate? Math.max(1, Math.round((new Date(g.targetDate)-new Date())/2629800000)) : null;
+        const need = monthsLeft? Math.max(0, (g.targetAmount-(g.savedAmount||0))/monthsLeft) : null;
+        return `<div class="row tappable" data-goal="${g.id}" style="flex-wrap:wrap">
+          <div class="ic">🎯</div>
+          <div class="rmain"><div class="rtitle">${esc(g.name)}</div>
+            <div class="rsub">${moneyR(g.savedAmount||0)} of ${moneyR(g.targetAmount)}${need!=null? ' · '+moneyR(need)+'/mo needed':''}${g.note?' · '+esc(g.note):''}</div></div>
+          <div class="ramt tnum">${pct}%</div>
+          <div style="flex-basis:100%;height:6px;background:var(--panel-2);border-radius:4px;margin-top:6px">
+            <div style="width:${pct}%;height:100%;background:var(--accent);border-radius:4px"></div></div>
+        </div>`;
+      }).join('') : `<div class="empty">No goals yet</div>`}
+      <div class="row"><button class="btn ghost" id="addGoal">+ Add savings goal</button></div>
+    </div>
+  `;
+  $('#addAcc').onclick = ()=> openAccountSheet();
+  $('#addHold').onclick = ()=> openHoldingSheet();
+  $('#addFixed').onclick = ()=> openFixedSheet();
+  $('#addCard').onclick = ()=> openCardSheet();
+  $('#addGoal').onclick = ()=> openGoalSheet();
+  $$('[data-acc]').forEach(r=> r.onclick = ()=> openAccountSheet(accById(r.dataset.acc)));
+  $$('[data-hold]').forEach(r=> r.onclick = ()=> openHoldingSheet(cache.holdings.find(h=>h.id===r.dataset.hold)));
+  $$('[data-fixed]').forEach(r=> r.onclick = ()=> openFixedSheet(cache.fixedAssets.find(f=>f.id===r.dataset.fixed)));
+  $$('[data-card]').forEach(r=> r.onclick = ()=> openCardSheet(cardById(r.dataset.card)));
+  $$('[data-goal]').forEach(r=> r.onclick = ()=> openGoalSheet(goalById(r.dataset.goal)));
+}
+
+/* ---------- PEOPLE ---------- */
+function renderPeople(){
+  const lent = cache.loans.filter(l=>l.direction==='lent');
+  const bor  = cache.loans.filter(l=>l.direction==='borrowed');
+  const card = list => list.length ? list.map(l=>{
+    const os = loanOutstanding(l.id);
+    return `<div class="row tappable" data-loan="${l.id}" style="flex-wrap:wrap">
+      <div class="ic">${l.direction==='lent'?'🤝':'📥'}</div>
+      <div class="rmain"><div class="rtitle">${esc(l.person)}${l.status==='settled'?' <span class="badge">settled</span>':''}</div>
+        <div class="rsub">${esc(l.reason||'—')} · lent ${moneyR(l.principal)}${l.dueDate && l.status!=='settled'?' · due '+fmtDay(l.dueDate):''}</div></div>
+      <div class="ramt tnum ${os>0?(l.direction==='lent'?'pos':'neg'):'faint'}">${money(os)}<small>outstanding</small></div>
+      <button class="btn sm" data-settlel="${l.id}" style="flex-basis:100%;margin-top:6px">${l.status==='settled'?'Reopen':'Mark settled'}</button>
+    </div>`;
+  }).join('') : `<div class="empty">Nothing here</div>`;
+
+  view.innerHTML = `
+    <div class="view-title">People</div>
+    <div class="view-sub">Money lent out and borrowed</div>
+    <div class="tiles">
+      <div class="tile"><div class="t-label">Total lent out</div><div class="t-val pos sm tnum">${moneyR(totalLent())}</div></div>
+      <div class="tile"><div class="t-label">Owed to people</div><div class="t-val neg sm tnum">${moneyR(totalOwed())}</div></div>
+    </div>
+    <div class="section-label">Lent out</div>
+    <div class="card tight">${card(lent)}<div class="row"><button class="btn ghost" id="addLent">+ Record money lent</button></div></div>
+    <div class="section-label">Borrowed</div>
+    <div class="card tight">${card(bor)}<div class="row"><button class="btn ghost" id="addBor">+ Record money borrowed</button></div></div>
+  `;
+  $('#addLent').onclick = ()=> openLoanSheet({direction:'lent'});
+  $('#addBor').onclick  = ()=> openLoanSheet({direction:'borrowed'});
+  $$('[data-loan]').forEach(r=> r.onclick = ()=> openLoanSheet(loanById(r.dataset.loan)));
+  $$('[data-settlel]').forEach(b=> b.onclick = async (e)=>{
+    e.stopPropagation();
+    const l = loanById(b.dataset.settlel);
+    l.status = l.status==='settled' ? 'open' : 'settled';
+    await idbPut('loans', l); await reloadCache(); render();
+    toast(l.status==='settled' ? 'Marked settled' : 'Reopened');
+  });
+}
+
+/* ---------- REPORTS ---------- */
+function renderReports(){
+  const P = periodTxns();
+  const exp = P.filter(t=>t.kind==='expense');
+  const total = exp.reduce((s,t)=>s+t.amount,0);
+  const b = periodBounds(settings.monthStartDay);
+  const daysElapsed = Math.max(1, Math.ceil((Date.now()-b.start.getTime())/864e5));
+  const daysInPeriod = Math.round((b.end-b.start)/864e5);
+  const avg = total/daysElapsed;
+  const projected = avg*daysInPeriod;
+
+  // last period comparison
+  const prevRef = new Date(b.start.getTime()-864e5).toLocaleDateString('en-CA');
+  const prevTotal = periodTxns(prevRef).filter(t=>t.kind==='expense').reduce((s,t)=>s+t.amount,0);
+  const delta = prevTotal? Math.round((total-prevTotal)/prevTotal*100) : 0;
+
+  // by category
+  const byCat = {}, byCatN = {};
+  exp.forEach(t=> splitsOf(t).forEach(s=>{ byCat[s.categoryId]=(byCat[s.categoryId]||0)+s.amount; byCatN[s.categoryId]=(byCatN[s.categoryId]||0)+1; }));
+  const cats = Object.entries(byCat).map(([id,amt])=>({c:catById(id)||{name:'Uncategorised',color:'#8b938d',icon:'•'},amt,n:byCatN[id]||0}))
+                 .sort((a,b)=>b.amt-a.amt);
+  let acc=0; const stops = cats.map(x=>{ const from=acc/total*360; acc+=x.amt; const to=acc/total*360; return `${x.c.color} ${from}deg ${to}deg`; });
+  const donutBG = total>0 ? `conic-gradient(${stops.join(',')})` : 'var(--panel-2)';
+
+  // needs/wants/savings
+  const cls = {need:0,want:0,saving:0,debt:0,na:0};
+  P.filter(t=>t.kind!=='income').forEach(t=> splitsOf(t).forEach(s=>{ const c=catById(s.categoryId); if(c) cls[c.class]=(cls[c.class]||0)+s.amount; }));
+  const clsTotal = Object.values(cls).reduce((a,b)=>a+b,0)||1;
+  const clsColor = {need:'var(--pos)',want:'var(--neg)',saving:'var(--neu)',debt:'var(--warn)',na:'var(--border-strong)'};
+
+  // spend priority (Mandate/Need/Want/Wish/Extra)
+  const pri = {mandate:0,need:0,want:0,wish:0,extra:0};
+  exp.forEach(t=> splitsOf(t).forEach(s=>{ const c=catById(s.categoryId); if(c && pri[c.priority]!==undefined) pri[c.priority]+=s.amount; }));
+  const priTotal = Object.values(pri).reduce((a,b)=>a+b,0)||1;
+
+  // daily bars + calendar heatmap
+  const dayMap = {};
+  exp.forEach(t=>{ dayMap[t.date]=(dayMap[t.date]||0)+t.amount; });
+  const days=[]; for(let d=new Date(b.start); d<b.end && d<=new Date(); d.setDate(d.getDate()+1)){ const iso=d.toLocaleDateString('en-CA'); days.push([iso, dayMap[iso]||0]); }
+  const maxDay = Math.max(1, ...days.map(d=>d[1]));
+
+  // full calendar grid for the period (Sun-first weeks)
+  const calCells=[]; { const first=new Date(b.start); const lead=first.getDay();
+    for(let i=0;i<lead;i++) calCells.push(null);
+    for(let d=new Date(b.start); d<b.end; d.setDate(d.getDate()+1)){ const iso=d.toLocaleDateString('en-CA'); calCells.push([iso, dayMap[iso]||0, d.getDate()]); } }
+  const calMax = Math.max(1, ...calCells.filter(Boolean).map(c=>c[1]));
+
+  // 6-month comparison (period totals)
+  const months=[]; let ref=todayISO();
+  for(let i=0;i<6;i++){
+    const mb = periodBounds(settings.monthStartDay, ref);
+    const mt = cache.transactions.filter(t=>t.kind==='expense' && inRange(t.date,mb)).reduce((s,t)=>s+t.amount,0);
+    months.unshift([mb.start.toLocaleDateString('en-IN',{month:'short'}), mt, i===0]);
+    ref = new Date(mb.start.getTime()-864e5).toLocaleDateString('en-CA');
+  }
+  const monthsMax = Math.max(1, ...months.map(m=>m[1]));
+
+  // net worth trend (one point/day since this feature shipped)
+  const nwHistory = [...cache.netWorth].sort((a,b)=>a.date.localeCompare(b.date)).slice(-90);
+  const nwVals = nwHistory.map(s=>s.net);
+  const nwMaxAbs = Math.max(1, ...nwVals.map(v=>Math.abs(v)));
+
+  // planned expenses (recurring items) — year over year
+  const planYear = new Date().getFullYear(), planLastYear = planYear-1;
+
+  // budgets
+  const budgets = cache.categories.filter(c=>c.monthlyBudget>0).map(c=>({c, spent: byCat[c.id]||0}))
+                    .sort((a,b)=> (b.spent/b.c.monthlyBudget) - (a.spent/a.c.monthlyBudget));
+
+  view.innerHTML = `
+    <div class="view-title" style="display:flex;align-items:center;justify-content:space-between">Reports
+      <button class="btn sm" id="printStmtBtn">🖨 Print statement</button>
+    </div>
+    <div class="view-sub">${esc(periodRangeText())}</div>
+
+    <div class="tiles">
+      <div class="tile"><div class="t-label">Spent</div><div class="t-val neg sm tnum">${moneyR(total)}</div>
+        <div class="t-note">${prevTotal? (delta>=0?'▲ ':'▼ ')+Math.abs(delta)+'% vs last' : 'no prior period'}</div></div>
+      <div class="tile"><div class="t-label">Daily average</div><div class="t-val sm tnum">${moneyR(avg)}</div>
+        <div class="t-note">projected ${moneyR(projected)}</div></div>
+    </div>
+
+    <div class="section-label">Where it went</div>
+    <div class="card">
+      ${total>0 ? `<div class="donut-wrap">
+        <div class="donut" style="background:${donutBG}"><div class="center"><div style="text-align:center"><div class="faint" style="font-size:.62rem;text-transform:uppercase;letter-spacing:.08em">Total</div><b class="tnum" style="font-size:.9rem">${moneyR(total)}</b></div></div></div>
+        <div class="legend">${cats.slice(0,7).map(x=>`<div class="lg"><span class="sw" style="background:${x.c.color}"></span>${esc(x.c.name)}<span class="pc">${Math.round(x.amt/total*100)}%</span><b class="tnum">${moneyR(x.amt)}</b></div>`).join('')}</div>
+      </div>` : `<div class="empty"><span class="big">📊</span>No expenses in this period yet</div>`}
+    </div>
+
+    ${total>0?`<div class="section-label">Needs · Wants · Savings</div>
+    <div class="card">
+      <div class="nws">
+        ${['need','want','saving','debt','na'].map(k=> cls[k]>0? `<span style="width:${cls[k]/clsTotal*100}%;background:${clsColor[k]}"></span>`:'').join('')}
+      </div>
+      <div class="nws-key">
+        <span><i style="background:var(--pos)"></i>Needs ${Math.round(cls.need/clsTotal*100)}%</span>
+        <span><i style="background:var(--neg)"></i>Wants ${Math.round(cls.want/clsTotal*100)}%</span>
+        <span><i style="background:var(--neu)"></i>Savings ${Math.round(cls.saving/clsTotal*100)}%</span>
+        ${cls.debt>0?`<span><i style="background:var(--warn)"></i>Debt ${Math.round(cls.debt/clsTotal*100)}%</span>`:''}
+      </div>
+    </div>`:''}
+
+    ${priTotal>1?`<div class="section-label">Spend priority</div>
+    <div class="card">
+      <div class="nws">
+        ${['mandate','need','want','wish','extra'].map(k=> pri[k]>0? `<span style="width:${pri[k]/priTotal*100}%;background:${PRIORITY_COLOR[k]}"></span>`:'').join('')}
+      </div>
+      <div class="nws-key">
+        ${['mandate','need','want','wish','extra'].filter(k=>pri[k]>0).map(k=>
+          `<span><i style="background:${PRIORITY_COLOR[k]}"></i>${PRIORITY_LABEL[k]} ${Math.round(pri[k]/priTotal*100)}%</span>`).join('')}
+      </div>
+      <p class="hintline">Set a category's priority in Settings → Category manager.</p>
+    </div>`:''}
+
+    ${budgets.length?`<div class="section-label">Budgets</div>
+    <div class="card tight">
+      ${budgets.map(({c,spent})=>{ const pct=Math.round(spent/c.monthlyBudget*100); const over=spent>c.monthlyBudget;
+        return `<div class="row" style="flex-wrap:wrap" data-catdrill="${c.id}">
+          <div class="ic" style="background:${c.color}22">${c.icon}</div>
+          <div class="rmain"><div class="rtitle">${esc(c.name)}</div>
+            <div class="rsub">${moneyR(spent)} of ${moneyR(c.monthlyBudget)}${over?' · over by '+moneyR(spent-c.monthlyBudget):''}</div></div>
+          <div class="ramt tnum ${over?'neg':''}">${pct}%</div>
+          <div style="flex-basis:100%;height:6px;background:var(--panel-2);border-radius:4px;margin-top:6px">
+            <div style="width:${Math.min(100,pct)}%;height:100%;background:${over?'var(--neg)':'var(--accent)'};border-radius:4px"></div></div>
+        </div>`; }).join('')}
+    </div>`:''}
+
+    ${total>0?`<div class="section-label">Daily spend</div>
+    <div class="card">
+      <div class="bars">${days.map(([iso,v])=>`<div class="b ${iso===todayISO()?'today':''}" style="height:${Math.max(2,Math.round(v/maxDay*96))}px" title="${fmtDay(iso)} ${money(v)}"></div>`).join('')}</div>
+      <div class="bars-x"><span>${days.length?fmtDay(days[0][0]):''}</span><span>${days.length?fmtDay(days[days.length-1][0]):''}</span></div>
+    </div>
+
+    <div class="section-label">Calendar</div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+        ${['S','M','T','W','T','F','S'].map(d=>`<div class="faint" style="text-align:center;font-size:.62rem">${d}</div>`).join('')}
+        ${calCells.map(cell=> cell===null ? `<div></div>` : (()=>{ const [iso,v,dn]=cell; const int=v/calMax;
+          const bg = v>0 ? `color-mix(in srgb, var(--accent) ${Math.round(20+int*80)}%, var(--panel-2))` : 'var(--panel-2)';
+          return `<div ${v>0?`class="calday" data-calday="${iso}"`:''} style="aspect-ratio:1;border-radius:5px;background:${bg};display:grid;place-items:center;font-size:.6rem;color:${int>.5?'var(--on-accent)':'var(--text-faint)'}" title="${fmtDay(iso)} ${money(v)}">${dn}</div>`; })()).join('')}
+      </div>
+    </div>
+
+    <div class="section-label">Last 6 months</div>
+    <div class="card">
+      <div class="bars" style="height:80px">${months.map(([lbl,v,cur])=>`<div class="b ${cur?'today':''}" style="height:${Math.max(2,Math.round(v/monthsMax*80))}px" title="${lbl} ${money(v)}"></div>`).join('')}</div>
+      <div class="bars-x">${months.map(([lbl])=>`<span>${lbl}</span>`).join('')}</div>
+    </div>`:''}
+
+    <div class="section-label">Net worth trend</div>
+    <div class="card">
+      ${nwHistory.length>1 ? `
+        <div class="bars" style="height:80px">${nwHistory.map(s=>`<div class="b" style="height:${Math.max(2,Math.round(Math.abs(s.net)/nwMaxAbs*80))}px;background:${s.net<0?'var(--neg)':'var(--accent-soft)'}" title="${fmtDay(s.date)} ${money(s.net)}"></div>`).join('')}</div>
+        <div class="bars-x"><span>${fmtDay(nwHistory[0].date)}</span><span>${fmtDay(nwHistory[nwHistory.length-1].date)}</span></div>
+        <p class="hintline">Now ${moneyR(nwHistory[nwHistory.length-1].net)}${nwHistory.length>1? ' · started tracking '+moneyR(nwHistory[0].net):''}</p>
+      ` : `<div class="empty">Tracking starts today — check back after a few days to see a trend.</div>`}
+    </div>
+
+    ${cache.recurring.length? `<div class="section-label">Planned expenses</div>
+    <div class="card tight">
+      ${cache.recurring.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(r=>{
+        const cur = recurringActualTotal(r.id, planYear), prev = recurringActualTotal(r.id, planLastYear);
+        const delta = prev? Math.round((cur-prev)/prev*100) : null;
+        const pending = r.nextDueDate && r.nextDueDate<=todayISO();
+        return `<div class="row tappable" data-planrec="${r.id}">
+          <div class="ic">${r.frequency==='yearly'?'📅':r.autoPost?'⚙️':'🔔'}</div>
+          <div class="rmain"><div class="rtitle">${esc(r.name)}</div>
+            <div class="rsub">${planYear}: ${moneyR(cur)}${prev?` · ${planLastYear}: ${moneyR(prev)}`:''}${delta!==null?` · ${delta>=0?'▲':'▼'}${Math.abs(delta)}%`:''}</div></div>
+          <div class="ramt tnum ${pending?'neg':'faint'}">${fmtDay(r.nextDueDate)}<small>${pending?'pending':'next'}</small></div>
+        </div>`;
+      }).join('')}
+    </div>
+    <p class="hintline">Tap an item for its full year-by-year and month-by-month history.</p>`:''}
+
+    <div class="section-label">By category</div>
+    <div class="card tight">
+      ${cats.length? cats.map(x=>`<div class="row tappable" data-catdrill="${x.c.id||''}">
+        <div class="ic" style="background:${x.c.color}22">${x.c.icon}</div>
+        <div class="rmain"><div class="rtitle">${esc(x.c.name)}</div><div class="rsub">${x.n} txn${x.n===1?'':'s'}</div></div>
+        <div class="ramt tnum">${money(x.amt)}</div>
+      </div>`).join('') : `<div class="empty">—</div>`}
+    </div>
+  `;
+  $$('[data-catdrill]').forEach(r=> r.onclick = ()=> openCatDrill(r.dataset.catdrill));
+  $$('[data-calday]').forEach(r=> r.onclick = ()=> openDayDrill(r.dataset.calday));
+  $('#printStmtBtn').onclick = printStatement;
+  $$('[data-planrec]').forEach(r=> r.onclick = ()=> openPlannedDetail(r.dataset.planrec));
+}
+function printStatement(){
+  const P = periodTxns();
+  const inc = sumKind(P,'income'), exp = sumKind(P,'expense');
+  const rows = [...P].sort((a,b)=> a.date.localeCompare(b.date));
+  $('#printArea').innerHTML = `
+    <h1 style="margin:0 0 4px;font-size:1.3rem">Leo Finance — Statement</h1>
+    <div style="margin-bottom:14px;color:#444">${esc(periodRangeText())}</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr style="border-bottom:2px solid #000;text-align:left">
+        <th style="padding:4px">Date</th><th style="padding:4px">Category</th><th style="padding:4px">Note</th><th style="padding:4px;text-align:right">Amount</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(t=>{ const sign=t.kind==='income'?'+':t.kind==='expense'?'-':'';
+          const catLabel = t.splits && t.splits.length>1 ? t.splits.map(s=>{ const sc=catById(s.categoryId); return (sc?sc.name:'—')+' '+money(s.amount); }).join(', ') : (catById(t.categoryId)?catById(t.categoryId).name:'—');
+          return `<tr style="border-bottom:1px solid #ccc"><td style="padding:4px">${fmtDay(t.date)}</td><td style="padding:4px">${esc(catLabel)}</td><td style="padding:4px">${esc(t.note||'')}</td><td style="padding:4px;text-align:right">${sign}${money(t.amount)}</td></tr>`;
+        }).join('') || '<tr><td colspan="4" style="padding:8px">No transactions this period</td></tr>'}
+      </tbody>
+    </table>
+    <div style="margin-top:16px;font-weight:bold">
+      Income: ${moneyR(inc)} &nbsp;&nbsp; Expenses: ${moneyR(exp)} &nbsp;&nbsp; Net: ${money(inc-exp)}
+    </div>
+  `;
+  setTimeout(()=>window.print(), 50);
+}
+function openPlannedDetail(recId){
+  const r = cache.recurring.find(x=>x.id===recId); if(!r) return;
+  const txns = cache.transactions.filter(t=>t.recurringId===recId).sort((a,b)=>a.date.localeCompare(b.date));
+  const byYear = {};
+  txns.forEach(t=>{ const y=t.date.slice(0,4); byYear[y]=(byYear[y]||0)+t.amount; });
+  const years = Object.keys(byYear).sort();
+  const maxY = Math.max(1, ...years.map(y=>byYear[y]));
+  const thisYear = new Date().getFullYear();
+  const byMonth = {};
+  txns.filter(t=>t.date.slice(0,4)===String(thisYear)).forEach(t=>{ const m=+t.date.slice(5,7); byMonth[m]=(byMonth[m]||0)+t.amount; });
+  const maxM = Math.max(1, ...Object.values(byMonth));
+  openSheet(`
+    <h2>${esc(r.name)}</h2>
+    <div class="view-sub">${moneyR(r.amount)} planned · ${r.frequency} · next due ${fmtDay(r.nextDueDate)}</div>
+    ${years.length? `<div class="section-label">Year over year</div>
+    <div class="card">
+      <div class="bars" style="height:70px">${years.map(y=>`<div class="b" style="height:${Math.max(2,Math.round(byYear[y]/maxY*70))}px" title="${y} ${money(byYear[y])}"></div>`).join('')}</div>
+      <div class="bars-x">${years.map(y=>`<span>${y}</span>`).join('')}</div>
+    </div>` : '<div class="empty">No settled payments recorded yet</div>'}
+    ${r.frequency!=='yearly'? `<div class="section-label">${thisYear} by month</div>
+    <div class="card">
+      <div class="bars" style="height:70px">${Array.from({length:12},(_,i)=>i+1).map(m=>`<div class="b" style="height:${byMonth[m]?Math.max(2,Math.round(byMonth[m]/maxM*70)):2}px" title="${m}/${thisYear} ${money(byMonth[m]||0)}"></div>`).join('')}</div>
+      <div class="bars-x">${['J','F','M','A','M','J','J','A','S','O','N','D'].map(l=>`<span>${l}</span>`).join('')}</div>
+    </div>`:''}
+    <div class="section-label">History</div>
+    <div class="card tight">${txns.length? txns.slice().reverse().map(txRow).join('') : '<div class="empty">No settled payments yet</div>'}</div>
+  `);
+  wireTxRows();
+}
+function openDayDrill(iso){
+  const list = cache.transactions.filter(t=>t.date===iso).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  openSheet(`<h2>${fmtDay(iso)}</h2>
+    <div class="view-sub">${list.length} transactions · spent ${money(list.filter(t=>t.kind==='expense').reduce((s,t)=>s+t.amount,0))}</div>
+    <div class="card tight">${list.map(txRow).join('')||'<div class="empty">None</div>'}</div>`);
+  wireTxRows();
+}
+function openCatDrill(catId){
+  const c = catById(catId)||{name:'—'};
+  const list = periodTxns().filter(t=>splitsOf(t).some(s=>s.categoryId===catId)).sort((a,b)=>b.date.localeCompare(a.date));
+  openSheet(`<h2>${esc(c.icon||'')} ${esc(c.name)}</h2>
+    <div class="view-sub">${list.length} transactions · ${money(list.reduce((s,t)=>s+t.amount,0))}</div>
+    <div class="card tight">${list.map(txRow).join('')||'<div class="empty">None</div>'}</div>`);
+  wireTxRows();
+}
+
+/* ============================================================
+   5. Sheets — Add transaction
+   ============================================================ */
+function openSheet(html){
+  $('#sheet').innerHTML = `<div class="grab"></div>` + html;
+  $('#scrim').classList.add('open');
+  armSheetBackGuard();
+}
+function closeSheet(){ $('#scrim').classList.remove('open'); disarmSheetBackGuard(); }
+$('#scrim').addEventListener('click', e=>{
+  if(e.target.id!=='scrim') return;
+  if(isAddSheetDirty() && !confirm('Discard this unsaved transaction?')) return;
+  closeSheet();
+});
+// Android's back button/gesture doesn't trigger the scrim click above, so it bypassed
+// the discard confirmation entirely. Trap it the same way modal sheets commonly do:
+// push one history entry while any sheet is open, and treat a back-triggered pop as
+// an attempt to close that sheet, running it through the same dirty-check.
+let sheetBackGuardArmed = false;
+function armSheetBackGuard(){
+  if(!sheetBackGuardArmed){ history.pushState({sheetGuard:true}, ''); sheetBackGuardArmed = true; }
+}
+function disarmSheetBackGuard(){
+  // Deliberately does NOT call history.back() here: this app's code very often does
+  // closeSheet() immediately followed by opening a different sheet (which pushes a
+  // fresh guard entry). Pairing an async history.back() with an immediate synchronous
+  // pushState() right after it corrupts the history stack over repeated cycles. Just
+  // disarm the flag and leave the now-inert pushed entry behind — harmless in a
+  // single-page app since it carries no real navigation, just bookkeeping.
+  sheetBackGuardArmed = false;
+}
+window.addEventListener('popstate', ()=>{
+  if(!sheetBackGuardArmed) return;
+  sheetBackGuardArmed = false;
+  if(isAddSheetDirty() && !confirm('Discard this unsaved transaction?')){ armSheetBackGuard(); return; }
+  $('#scrim').classList.remove('open');
+});
+
+let addDraft = null;
+function openAddSheet(seed){
+  const editing = seed && seed.id;
+  addDraft = Object.assign({ id:uid(), kind:'expense', amount:0, fromId:null, toId:null, categoryId:null, date:todayISO(), note:'', tags:[], createdAt:new Date().toISOString() }, seed||{});
+  // default account = last used
+  if(!editing){
+    const last = cache.transactions[0];
+    if(addDraft.kind==='expense' && !addDraft.fromId) addDraft.fromId = (last && last.fromId) || (cache.accounts[0]&&cache.accounts[0].id);
+    if(addDraft.kind==='income'  && !addDraft.toId)   addDraft.toId   = (last && last.toId) || (cache.accounts[0]&&cache.accounts[0].id);
+  }
+  addDraftBaseline = JSON.stringify(addDraft);
+  drawAddSheet(editing);
+}
+let addDraftBaseline = null;
+function isAddSheetDirty(){
+  if(!$('#saveTx') || addDraftBaseline===null) return false;
+  syncDraftFromInputs();
+  return JSON.stringify(addDraft) !== addDraftBaseline;
+}
+function splitRowHtml(s, cats){
+  return `<div class="btnrow" data-splitrow style="align-items:center">
+    <select class="splitCat" style="flex:2">${cats.map(c=>`<option value="${c.id}" ${s.categoryId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+    <input class="splitAmt" inputmode="decimal" style="flex:1" value="${s.amount?(s.amount/100):''}" placeholder="₹">
+    <button class="btn sm danger splitDel" type="button">✕</button>
+  </div>`;
+}
+function drawAddSheet(editing){
+  const d = addDraft;
+  const accOpts = (sel,withCards) => {
+    let o = cache.accounts.filter(a=>!a.archived).map(a=>`<option value="${a.id}" ${sel===a.id?'selected':''}>${esc(a.name)} · ${money(accountBalance(a.id))}</option>`).join('');
+    if(withCards && cache.creditCards.filter(c=>!c.archived).length)
+      o += `<optgroup label="Credit cards">` + cache.creditCards.filter(c=>!c.archived).map(c=>`<option value="${c.id}" ${sel===c.id?'selected':''}>${esc(c.name)} · owe ${money(cardOutstanding(c.id))}</option>`).join('') + `</optgroup>`;
+    return o;
+  };
+  const cats = cache.categories.filter(c=> d.kind==='transfer' ? (c.kind==='transfer') : c.kind===d.kind || (d.kind==='expense'&&c.kind==='transfer'&&c.class==='debt'));
+  const favs = cats.filter(c=>c.isFavourite);
+
+  openSheet(`
+    <h2>${editing?'Edit':'Add'} ${d.kind}</h2>
+    <div class="seg kind" id="segKind">
+      ${['expense','income','transfer'].map(k=>`<button data-k="${k}" class="${d.kind===k?'on':''}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}
+    </div>
+
+    <label class="fld" style="margin-top:14px">
+      <span class="lbl">Amount (₹)</span>
+      <input id="amt" class="amount-input" inputmode="decimal" placeholder="0" value="${d.amount? (d.amount/100).toString():''}">
+    </label>
+
+    ${d.kind==='transfer' ? `
+      <label class="fld"><span class="lbl">From</span><select id="fromId">${accOpts(d.fromId,true)}</select></label>
+      <label class="fld"><span class="lbl">To</span><select id="toId">${accOpts(d.toId,true)}</select></label>
+    ` : d.kind==='income' ? `
+      <label class="fld"><span class="lbl">Into account</span><select id="toId">${accOpts(d.toId)}</select></label>
+    ` : `
+      <label class="fld"><span class="lbl">Paid from</span><select id="fromId">${accOpts(d.fromId,true)}</select></label>
+      ${!cache.creditCards.filter(c=>!c.archived).length ? `<p class="hintline">No credit cards yet — <a href="javascript:void(0)" id="addCardLink">add one</a> to pay from a card.</p>` : ''}
+    `}
+
+    ${favs.length && !editing ? `<div class="lbl">Quick pick</div><div class="chips" style="margin-bottom:12px" id="favChips">
+      ${favs.map(c=>`<button class="chip ${d.categoryId===c.id?'on':''}" data-c="${c.id}"><span class="cx">${c.icon}</span>${esc(c.name)}</button>`).join('')}
+    </div>`:''}
+
+    <div class="lbl" style="display:flex;justify-content:space-between;align-items:center">Category
+      <label style="font-size:.7rem;font-weight:500;display:flex;align-items:center;gap:4px;cursor:pointer">
+        <input type="checkbox" id="splitToggle" ${d.splits&&d.splits.length?'checked':''} style="width:auto"> Split across categories
+      </label>
+    </div>
+    <div id="catSingleWrap"${d.splits&&d.splits.length?' style="display:none"':''}>
+      <div class="catgrid" id="catGrid">
+        ${cats.map(c=>`<button data-c="${c.id}" class="${d.categoryId===c.id?'on':''}"><span class="ce">${c.icon}</span>${esc(c.name)}</button>`).join('')}
+        <button data-cnew class="cat-new"><span class="ce">+</span>Other</button>
+      </div>
+    </div>
+    <div id="catSplitWrap"${!(d.splits&&d.splits.length)?' style="display:none"':''}>
+      <div id="splitRows">
+        ${(d.splits&&d.splits.length?d.splits:[{categoryId:cats[0]&&cats[0].id,amount:0}]).map(s=>splitRowHtml(s,cats)).join('')}
+      </div>
+      <div class="btnrow" style="align-items:center">
+        <button class="btn sm" id="addSplitRow" type="button">+ Add split</button>
+        <span class="hintline" id="splitTotal" style="margin-left:auto;margin-top:0"></span>
+      </div>
+    </div>
+
+    <label class="fld" style="margin-top:14px"><span class="lbl">Date</span>
+      <input type="date" id="date" value="${d.date}" max="${todayISO()}"></label>
+    <label class="fld"><span class="lbl">Note (optional)</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input id="note" value="${esc(d.note)}" placeholder="what / why" style="flex:1">
+        <button class="btn sm" id="noteMic" type="button" title="Dictate note">🎤</button>
+      </div>
+      <div class="hintline" id="noteMicMsg" style="display:none"></div>
+    </label>
+
+    <label class="fld"><span class="lbl">Tags (optional, comma separated)</span>
+      <input id="tags" value="${esc((d.tags||[]).filter(t=>t!=='imported').join(', '))}" placeholder="e.g. goa trip, diwali" list="tagList"></label>
+    <datalist id="tagList">${allTags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+
+    <div class="fld"><span class="lbl">Receipt (optional)</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        ${d.receipt ? `<img src="${d.receipt}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+          <button class="btn sm" id="rcptClear" type="button">Remove</button>` : `<button class="btn sm" id="rcptPick" type="button">📎 Add photo</button>`}
+      </div>
+      <input type="file" id="rcptFile" accept="image/*" capture="environment" hidden>
+    </div>
+
+    <div class="btnrow" style="margin-top:6px">
+      <button class="btn primary wide" id="saveTx">${editing?'Save changes':'Add'}</button>
+    </div>
+    ${editing?`<div class="btnrow" style="margin-top:10px"><button class="btn danger wide" id="delTx">Delete</button></div>`:''}
+  `);
+
+  $('#segKind').onclick = e=>{ const btn=e.target.closest('button'); if(!btn) return;
+    addDraft.kind = btn.dataset.k; addDraft.categoryId=null; addDraft.splits=null;
+    if(addDraft.kind==='expense'){ addDraft.fromId = addDraft.fromId || (cache.accounts[0]&&cache.accounts[0].id); addDraft.toId=null; }
+    if(addDraft.kind==='income'){ addDraft.toId = addDraft.toId || (cache.accounts[0]&&cache.accounts[0].id); addDraft.fromId=null; }
+    if(addDraft.kind==='transfer'){ addDraft.fromId = addDraft.fromId||(cache.accounts[0]&&cache.accounts[0].id); addDraft.toId = addDraft.toId||(cache.accounts[1]&&cache.accounts[1].id); }
+    syncDraftFromInputs(); drawAddSheet(editing);
+  };
+  const pick = id=>{ addDraft.categoryId = id; $$('#catGrid button,#favChips button').forEach(b=>b.classList.toggle('on', b.dataset.c===id)); };
+  $('#catGrid').onclick = e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.hasAttribute('data-cnew')){ syncDraftFromInputs(); openQuickCategorySheet(d.kind, nc=>{ addDraft.categoryId = nc.id; closeSheet(); drawAddSheet(editing); toast('Category added'); }); return; }
+    pick(b.dataset.c);
+  };
+  if($('#favChips')) $('#favChips').onclick = e=>{ const b=e.target.closest('button'); if(b) pick(b.dataset.c); };
+  const wireSplitRows = ()=>{
+    $$('#splitRows [data-splitrow]').forEach(row=>{
+      row.querySelector('.splitDel').onclick = ()=>{ if($$('#splitRows [data-splitrow]').length>1){ row.remove(); updateSplitTotal(); } };
+      row.querySelector('.splitAmt').oninput = updateSplitTotal;
+    });
+  };
+  const updateSplitTotal = ()=>{
+    const rowsNow = $$('#splitRows [data-splitrow]');
+    const sum = rowsNow.reduce((s,row)=> s+parseAmount(row.querySelector('.splitAmt').value), 0);
+    const total = parseAmount($('#amt').value);
+    const el = $('#splitTotal'); if(!el) return;
+    el.textContent = money(sum) + ' of ' + money(total);
+    el.style.color = (sum===total && total>0) ? 'var(--pos)' : 'var(--neg)';
+  };
+  if($('#splitToggle')){
+    $('#splitToggle').onchange = e=>{
+      syncDraftFromInputs();
+      if(e.target.checked){ if(!addDraft.splits || !addDraft.splits.length) addDraft.splits=[{categoryId:addDraft.categoryId||(cats[0]&&cats[0].id), amount:addDraft.amount||0}]; }
+      else addDraft.splits = null;
+      drawAddSheet(editing);
+    };
+    wireSplitRows(); updateSplitTotal();
+    $('#amt').addEventListener('input', updateSplitTotal);
+    if($('#addSplitRow')) $('#addSplitRow').onclick = ()=>{
+      const wrap = $('#splitRows');
+      const tmp = document.createElement('div'); tmp.innerHTML = splitRowHtml({categoryId:cats[0]&&cats[0].id, amount:0}, cats);
+      wrap.appendChild(tmp.firstElementChild);
+      wireSplitRows(); updateSplitTotal();
+    };
+  }
+  if($('#addCardLink')) $('#addCardLink').onclick = ()=>{ syncDraftFromInputs(); returnToAddAfterCard = editing; openCardSheet(); };
+  if($('#rcptPick')) $('#rcptPick').onclick = ()=> $('#rcptFile').click();
+  if($('#rcptClear')) $('#rcptClear').onclick = ()=>{ syncDraftFromInputs(); addDraft.receipt=null; drawAddSheet(editing); };
+  if($('#rcptFile')) $('#rcptFile').onchange = async e=>{
+    const file = e.target.files[0]; if(!file) return;
+    syncDraftFromInputs();
+    try{ addDraft.receipt = await downscaleImage(file); }catch(err){ toast('Could not read that image'); }
+    drawAddSheet(editing);
+  };
+  if($('#noteMic')) wireNoteMic();
+  $('#saveTx').onclick = saveTx;
+  if($('#delTx')) $('#delTx').onclick = ()=> delTx(editing);
+}
+function wireNoteMic(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = $('#noteMic'), msg = $('#noteMicMsg'), inp = $('#note');
+  if(!SR){ btn.style.display='none'; return; }
+  let rec = null, listening = false;
+  btn.onclick = ()=>{
+    if(listening){ rec && rec.stop(); return; }
+    rec = new SR();
+    rec.lang = 'en-IN'; rec.interimResults = true; rec.continuous = false;
+    rec.addEventListener('start', ()=>{ listening=true; btn.textContent='⏺'; msg.style.display='block'; msg.textContent='Listening…'; });
+    rec.addEventListener('result', e=>{
+      let t=''; for(let i=e.resultIndex;i<e.results.length;i++) t+=e.results[i][0].transcript;
+      inp.value = t;
+    });
+    rec.addEventListener('error', e=>{
+      if(e.error==='aborted') return;
+      const reasons = {
+        'not-allowed':'Microphone permission blocked.', 'service-not-allowed':'Microphone permission blocked.',
+        'no-speech':'Didn’t catch that — try again.', 'audio-capture':'No microphone found on this device.',
+        'network':'Needs an internet connection.', 'language-not-supported':'Not available in this language on your browser.'
+      };
+      msg.textContent = reasons[e.error] || ('Voice unavailable (' + (e.error||'unknown error') + ').');
+    });
+    rec.addEventListener('end', ()=>{
+      listening=false; btn.textContent='🎤';
+      setTimeout(()=>{ if(msg) msg.style.display='none'; }, 1500);
+    });
+    try{ rec.start(); }catch(e){}
+  };
+}
+function downscaleImage(file, maxDim=1000, quality=0.7){
+  return new Promise((resolve,reject)=>{
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = ()=>{
+      let w=img.width, h=img.height;
+      if(w>maxDim || h>maxDim){ const r=Math.min(maxDim/w, maxDim/h); w=Math.round(w*r); h=Math.round(h*r); }
+      const canvas = document.createElement('canvas'); canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error('Could not read image')); };
+    img.src = url;
+  });
+}
+let returnToAddAfterCard = null;
+function openQuickCategorySheet(kind, onSaved){
+  let color = CAT_COLORS[Math.floor(Math.random()*CAT_COLORS.length)];
+  openSheet(`
+    <h2>New category</h2>
+    <div class="btnrow">
+      <label class="fld" style="flex:2"><span class="lbl">Name</span><input id="qcName" placeholder="e.g. Pet care"></label>
+      <label class="fld" style="flex:1"><span class="lbl">Icon</span><input id="qcIcon" value="•" maxlength="2"></label>
+    </div>
+    <div class="lbl">Pick an icon (or type your own above)</div>
+    <div class="chips" id="qcIcons" style="margin-bottom:14px">
+      ${CATEGORY_ICONS.map(ic=>`<button class="chip" data-icon="${ic}">${ic}</button>`).join('')}
+    </div>
+    <div class="lbl">Colour</div>
+    <div class="chips" id="qcColors" style="margin-bottom:14px">
+      ${CAT_COLORS.map(col=>`<button class="chip" data-col="${col}" style="border-color:${col};${color===col?`background:${col};color:#fff`:''}"><span style="width:12px;height:12px;border-radius:3px;background:${col};display:inline-block"></span></button>`).join('')}
+    </div>
+    <button class="btn primary wide" id="qcSave">Add category</button>
+  `);
+  $('#qcIcons').onclick = e=>{ const b=e.target.closest('button'); if(!b) return; $('#qcIcon').value = b.dataset.icon; };
+  $('#qcColors').onclick = e=>{ const b=e.target.closest('button'); if(!b) return; color=b.dataset.col;
+    $$('#qcColors button').forEach(x=>{ const on=x.dataset.col===color; x.style.background=on?color:''; x.style.color=on?'#fff':''; }); };
+  $('#qcSave').onclick = async ()=>{
+    const name = $('#qcName').value.trim(); if(!name) return toast('Enter a name');
+    const c = {id:uid(), name, kind, class:'na', priority:'', isRoutine:false, isFavourite:false, icon:($('#qcIcon').value.trim()||'•'), color, order:cache.categories.length, monthlyBudget:0};
+    await idbPut('categories', c); await reloadCache();
+    onSaved(c);
+  };
+}
+function syncDraftFromInputs(){
+  if($('#amt')) addDraft.amount = parseAmount($('#amt').value);
+  if($('#fromId')) addDraft.fromId = $('#fromId').value;
+  if($('#toId')) addDraft.toId = $('#toId').value;
+  if($('#date')) addDraft.date = $('#date').value || todayISO();
+  if($('#note')) addDraft.note = $('#note').value.trim();
+  if($('#tags')){
+    const typed = $('#tags').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const keepImported = (addDraft.tags||[]).includes('imported') ? ['imported'] : [];
+    addDraft.tags = [...new Set([...keepImported, ...typed])];
+  }
+}
+function allTags(){ return [...new Set(cache.transactions.flatMap(t=>(t.tags||[]).filter(tg=>tg!=='imported')))].sort(); }
+async function saveTx(){
+  syncDraftFromInputs();
+  const d = addDraft;
+  // normalise endpoints so a stale id from a previous kind can't linger
+  if(d.kind==='income'){ d.fromId = null; }
+  else if(d.kind==='expense'){ d.toId = null; }
+  if(!d.amount || d.amount<=0) return toast('Enter an amount');
+  const splitMode = $('#splitToggle') && $('#splitToggle').checked;
+  if(splitMode){
+    const splits = $$('#splitRows [data-splitrow]').map(row=>({
+      categoryId: row.querySelector('.splitCat').value,
+      amount: parseAmount(row.querySelector('.splitAmt').value)
+    })).filter(s=>s.amount>0);
+    if(!splits.length) return toast('Add at least one split');
+    const sum = splits.reduce((s,x)=>s+x.amount,0);
+    if(sum !== d.amount) return toast('Splits must add up to '+money(d.amount));
+    d.splits = splits;
+    d.categoryId = splits.slice().sort((a,b)=>b.amount-a.amount)[0].categoryId;
+  } else {
+    d.splits = null;
+    if(!d.categoryId) return toast('Pick a category');
+  }
+  if(d.kind!=='income' && !d.fromId) return toast('Pick an account');
+  if(d.kind==='income' && !d.toId) return toast('Pick an account');
+  if(d.kind==='transfer' && d.fromId===d.toId) return toast('From and To must differ');
+  await idbPut('transactions', d);
+  await reloadCache();
+  closeSheet(); render();
+  toast('Saved');
+}
+async function delTx(){
+  await idbDel('transactions', addDraft.id);
+  const removed = addDraft;
+  await reloadCache(); closeSheet(); render();
+  toast('Deleted', 'Undo', async ()=>{ await idbPut('transactions', removed); await reloadCache(); render(); });
+}
+
+/* ============================================================
+   6. Sheets — Account / Holding / Fixed asset / Loan
+   ============================================================ */
+function openAccountSheet(a){
+  const e = !!a; a = a || {id:uid(), name:'', type:'bank', openingBalance:0, note:'', archived:false, order:cache.accounts.length};
+  openSheet(`
+    <h2>${e?'Edit account':'New account'}</h2>
+    <label class="fld"><span class="lbl">Name</span><input id="an" value="${esc(a.name)}" placeholder="e.g. HDFC Savings"></label>
+    <label class="fld"><span class="lbl">Type</span><select id="at">
+      ${['bank','cash','wallet'].map(t=>`<option ${a.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
+    <label class="fld"><span class="lbl">Opening balance (₹)</span><input id="ao" inputmode="decimal" value="${a.openingBalance? (a.openingBalance/100):''}" placeholder="0"></label>
+    <label class="fld"><span class="lbl">Note (optional)</span><input id="an2" value="${esc(a.note||'')}" placeholder="e.g. account number, branch, IFSC"></label>
+    <button class="btn primary wide" id="sv">${e?'Save':'Add'}</button>
+    ${e?`<div class="btnrow" style="margin-top:10px"><button class="btn danger wide" id="dl">Delete account</button></div>
+        <p class="hintline">Deleting does not remove its transactions.</p>`:''}
+  `);
+  $('#sv').onclick = async ()=>{
+    a.name = $('#an').value.trim() || 'Account';
+    a.type = $('#at').value;
+    a.openingBalance = parseAmount($('#ao').value);
+    a.note = $('#an2').value.trim();
+    await idbPut('accounts', a); await reloadCache(); closeSheet(); render(); toast('Saved');
+  };
+  if(e) $('#dl').onclick = async ()=>{ await idbDel('accounts', a.id); await reloadCache(); closeSheet(); render(); toast('Deleted'); };
+}
+
+function sparkline(vals, w=220, ht=40){
+  if(vals.length<2) return '';
+  const mn=Math.min(...vals), mx=Math.max(...vals), rng=(mx-mn)||1;
+  const pts = vals.map((v,i)=>`${(i/(vals.length-1)*w).toFixed(1)},${(ht-(v-mn)/rng*ht).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${ht}" width="100%" height="${ht}" preserveAspectRatio="none">
+    <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+let holdingDraft = null;
+function openHoldingSheet(h){
+  const editing = !!(h && h.id && cache.holdings.some(x=>x.id===h.id));
+  holdingDraft = h ? JSON.parse(JSON.stringify(h)) : {id:uid(), label:'', assetTypeId:(cache.assetTypes[0]||{}).id, quantity:'', investedValue:0, currentValue:0, attributes:{}, buyDate:todayISO(), note:''};
+  if(!holdingDraft.attributes) holdingDraft.attributes = {};
+  if(!holdingDraft.assetTypeId) holdingDraft.assetTypeId = holdingType(holdingDraft).id;
+  drawHoldingSheet(editing);
+}
+function readHoldingForm(){
+  const d = holdingDraft;
+  if($('#hl')) d.label = $('#hl').value.trim();
+  if($('#hq')) d.quantity = $('#hq').value.trim();
+  if($('#hi')) d.investedValue = parseAmount($('#hi').value);
+  if($('#hc')) d._curInput = $('#hc').value;
+  if($('#hn')) d.note = $('#hn').value.trim();
+  $$('[data-attr]').forEach(inp=>{ d.attributes[inp.dataset.attr] = inp.value.trim(); });
+}
+function drawHoldingSheet(editing){
+  const d = holdingDraft;
+  const type = holdingType(d);
+  const hist = editing ? cache.valuations.filter(v=>v.holdingId===d.id).sort((a,b)=>a.date.localeCompare(b.date)) : [];
+  const accOpts = cache.accounts.filter(a=>!a.archived).map(a=>`<option value="${a.id}">${esc(a.name)} · ${money(accountBalance(a.id))}</option>`).join('');
+  const curInput = d._curInput!=null ? d._curInput : (d.currentValue? (d.currentValue/100):'');
+  openSheet(`
+    <h2>${editing?'Edit holding':'Add holding'}</h2>
+    <label class="fld"><span class="lbl">Type</span><select id="ht">
+      ${cache.assetTypes.map(t=>`<option value="${t.id}" ${d.assetTypeId===t.id?'selected':''}>${t.icon||''} ${esc(t.name)}</option>`).join('')}
+      <option value="__new">＋ New type…</option></select></label>
+    <label class="fld"><span class="lbl">Label</span><input id="hl" value="${esc(d.label)}" placeholder="e.g. HDFC Bank shares"></label>
+    <label class="fld"><span class="lbl">Quantity${type.quantityUnit?' ('+esc(type.quantityUnit)+')':' (optional)'}</span><input id="hq" value="${esc(d.quantity)}" placeholder="e.g. 50"></label>
+    <label class="fld"><span class="lbl">Invested / cost value (₹)</span><input id="hi" inputmode="decimal" value="${d.investedValue? (d.investedValue/100):''}" placeholder="0"></label>
+    <label class="fld"><span class="lbl">Current value (₹)</span><input id="hc" inputmode="decimal" value="${curInput}" placeholder="0"></label>
+    ${(type.fields||[]).map(f=>`<label class="fld"><span class="lbl">${esc(f.label)}</span>
+      <input data-attr="${esc(f.key)}" type="${f.kind==='date'?'date':f.kind==='number'?'number':'text'}" value="${esc(d.attributes[f.key]||'')}"></label>`).join('')}
+    <label class="fld"><span class="lbl">Note</span><input id="hn" value="${esc(d.note||'')}"></label>
+    <button class="btn primary wide" id="sv">${editing?'Save':'Add'}</button>
+    <p class="hintline">Current value feeds Net Worth. Saving a new current value records a dated point.</p>
+    ${editing?`
+      ${hist.length>1?`<div class="section-label" style="margin:14px 0 4px">Value history</div>
+      <div class="card tight">${sparkline(hist.map(v=>v.value))}
+        <div class="bars-x"><span>${fmtDay(hist[0].date)}</span><span>${money(hist[hist.length-1].value)}</span></div></div>`:''}
+      <div class="divider"></div>
+      <div class="section-label" style="margin:0 0 6px">Buy more / sell</div>
+      <div class="btnrow">
+        <input id="bsQty" placeholder="qty" style="max-width:80px">
+        <input id="bsAmt" inputmode="decimal" placeholder="₹ amount" style="flex:1">
+        <select id="bsAcc" style="max-width:110px">${accOpts}</select>
+      </div>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn sm" id="buyBtn">Buy more</button>
+        <button class="btn sm" id="sellBtn">Sell</button>
+        <button class="btn sm danger" id="dl" style="margin-left:auto">Delete</button>
+      </div>
+    `:''}
+  `);
+  $('#ht').onchange = ()=>{
+    readHoldingForm();
+    if($('#ht').value==='__new'){
+      openAssetTypeSheet(null, t=>{ holdingDraft.assetTypeId = t.id; drawHoldingSheet(editing); });
+      return;
+    }
+    holdingDraft.assetTypeId = $('#ht').value;
+    holdingDraft.attributes = {}; // fields differ per type
+    drawHoldingSheet(editing);
+  };
+  const h = d;
+  const commit = async (writeValuation)=>{
+    readHoldingForm();
+    const t = holdingType(h);
+    h.assetTypeId = t.id; h.typeName = t.name; h.icon = t.icon || '📦';
+    if(!h.label) h.label = t.name;
+    h.investedValue = h.investedValue||0;
+    const newCur = parseAmount(h._curInput||'0'); delete h._curInput;
+    const changed = newCur !== (h.currentValue||0);
+    h.currentValue = newCur;
+    await idbPut('holdings', h);
+    if(writeValuation && changed && newCur>0) await idbPut('valuations', {id:uid(), holdingId:h.id, date:todayISO(), value:newCur});
+  };
+  $('#sv').onclick = async ()=>{ await commit(true); await reloadCache(); closeSheet(); render(); toast('Saved'); };
+  if(editing){
+    $('#buyBtn').onclick = async ()=>{
+      const amt=parseAmount($('#bsAmt').value); if(amt<=0) return toast('Enter amount');
+      const acc=$('#bsAcc').value;
+      await idbPut('transactions', {id:uid(), amount:amt, kind:'transfer', fromId:acc, toId:h.id,
+        categoryId:(cache.categories.find(c=>c.class==='saving')||{}).id, date:todayISO(), note:'Buy · '+h.label, tags:['invest'], createdAt:new Date().toISOString()});
+      h.investedValue=(h.investedValue||0)+amt; h.currentValue=(h.currentValue||0)+amt;
+      const q=parseFloat($('#bsQty').value); if(!isNaN(q)) h.quantity=String((parseFloat(h.quantity)||0)+q);
+      await idbPut('holdings',h); await reloadCache(); closeSheet(); render(); toast('Bought');
+    };
+    $('#sellBtn').onclick = async ()=>{
+      const amt=parseAmount($('#bsAmt').value); if(amt<=0) return toast('Enter proceeds');
+      const acc=$('#bsAcc').value;
+      const frac = h.currentValue? Math.min(1, amt/h.currentValue) : 1;
+      const costOut = Math.round((h.investedValue||0)*frac);
+      await idbPut('transactions', {id:uid(), amount:amt, kind:'transfer', fromId:h.id, toId:acc,
+        categoryId:(cache.categories.find(c=>c.class==='saving')||{}).id, date:todayISO(),
+        note:'Sell · '+h.label+' (realised '+moneyR(amt-costOut)+')', tags:['invest'], createdAt:new Date().toISOString()});
+      h.investedValue=Math.max(0,(h.investedValue||0)-costOut); h.currentValue=Math.max(0,(h.currentValue||0)-amt);
+      const q=parseFloat($('#bsQty').value); if(!isNaN(q)) h.quantity=String(Math.max(0,(parseFloat(h.quantity)||0)-q));
+      await idbPut('holdings',h);
+      if(h.currentValue<=0 && h.investedValue<=0) await idbDel('holdings',h.id);
+      await reloadCache(); closeSheet(); render(); toast('Sold');
+    };
+    $('#dl').onclick = async ()=>{
+      await idbDel('holdings', h.id);
+      for(const v of cache.valuations.filter(v=>v.holdingId===h.id)) await idbDel('valuations', v.id);
+      await reloadCache(); closeSheet(); render(); toast('Deleted');
+    };
+  }
+}
+
+/* ---- asset types (user-editable) ---- */
+let typeDraft = null;
+function openAssetTypeSheet(t, after){
+  const editing = !!(t && t.id);
+  typeDraft = t ? JSON.parse(JSON.stringify(t)) : {id:uid(), name:'', quantityUnit:'', icon:'📦', fields:[], builtIn:false, order:cache.assetTypes.length};
+  if(!typeDraft.fields) typeDraft.fields = [];
+  drawAssetTypeSheet(editing, after);
+}
+function readTypeForm(){
+  const d = typeDraft;
+  if($('#tyName')) d.name = $('#tyName').value.trim();
+  if($('#tyUnit')) d.quantityUnit = $('#tyUnit').value.trim();
+  if($('#tyIcon')) d.icon = $('#tyIcon').value.trim() || '📦';
+  $$('[data-fl]').forEach(inp=>{ const i=+inp.dataset.fl; d.fields[i] = d.fields[i]||{}; d.fields[i].label = inp.value; });
+  $$('[data-fk]').forEach(sel=>{ const i=+sel.dataset.fk; d.fields[i] = d.fields[i]||{}; d.fields[i].kind = sel.value; });
+}
+function drawAssetTypeSheet(editing, after){
+  const d = typeDraft;
+  openSheet(`
+    <h2>${editing?'Edit asset type':'New asset type'}</h2>
+    <div class="btnrow">
+      <label class="fld" style="flex:2"><span class="lbl">Name</span><input id="tyName" value="${esc(d.name)}" placeholder="e.g. PPF"></label>
+      <label class="fld" style="flex:1"><span class="lbl">Icon</span><input id="tyIcon" value="${esc(d.icon)}" maxlength="2"></label>
+    </div>
+    <label class="fld"><span class="lbl">Quantity unit (optional)</span><input id="tyUnit" value="${esc(d.quantityUnit)}" placeholder="e.g. shares, g, sqft"></label>
+    <div class="section-label" style="margin:6px 0">Extra fields</div>
+    <div id="flds">
+      ${d.fields.map((f,i)=>`<div class="btnrow" style="margin-bottom:8px">
+        <input data-fl="${i}" value="${esc(f.label||'')}" placeholder="Field label" style="flex:2">
+        <select data-fk="${i}" style="flex:1">
+          ${['text','number','date'].map(k=>`<option ${f.kind===k?'selected':''}>${k}</option>`).join('')}
+        </select>
+        <button class="btn sm danger" data-flx="${i}">✕</button>
+      </div>`).join('')}
+    </div>
+    <button class="btn sm" id="addFld">＋ Add field</button>
+    <div class="btnrow" style="margin-top:14px">
+      <button class="btn primary wide" id="tySave">${editing?'Save':'Add type'}</button>
+    </div>
+    ${editing && !d.builtIn?`<div class="btnrow" style="margin-top:10px"><button class="btn danger wide" id="tyDel">Delete type</button></div>`:''}
+    ${d.builtIn?`<p class="hintline">Built-in type — you can rename it and change its fields, but not delete it.</p>`:''}
+  `);
+  $('#addFld').onclick = ()=>{ readTypeForm(); typeDraft.fields.push({key:'f'+Date.now().toString(36), label:'', kind:'text'}); drawAssetTypeSheet(editing, after); };
+  $$('[data-flx]').forEach(b=> b.onclick = ()=>{ readTypeForm(); typeDraft.fields.splice(+b.dataset.flx,1); drawAssetTypeSheet(editing, after); });
+  $('#tySave').onclick = async ()=>{
+    readTypeForm();
+    if(!d.name) return toast('Name the type');
+    d.fields = d.fields.filter(f=>f.label && f.label.trim()).map(f=>({key:f.key||('f'+Math.random().toString(36).slice(2,7)), label:f.label.trim(), kind:f.kind||'text'}));
+    await idbPut('assetTypes', d);
+    await reloadCache();
+    closeSheet();
+    if(after) after(d); else openAssetTypeManager();
+    toast('Saved');
+  };
+  if(editing && !d.builtIn) $('#tyDel').onclick = async ()=>{
+    if(cache.holdings.some(h=>h.assetTypeId===d.id)) return toast('In use by a holding');
+    await idbDel('assetTypes', d.id); await reloadCache(); closeSheet(); openAssetTypeManager(); toast('Deleted');
+  };
+}
+function openAssetTypeManager(){
+  openSheet(`
+    <h2>Asset types</h2>
+    <div class="card tight" style="margin:12px 0">
+      ${cache.assetTypes.map(t=>`<div class="row tappable" data-ty="${t.id}">
+        <div class="ic">${t.icon||'📦'}</div>
+        <div class="rmain"><div class="rtitle">${esc(t.name)}${t.builtIn?' <span class="badge">built-in</span>':''}</div>
+          <div class="rsub">${t.quantityUnit?'unit: '+esc(t.quantityUnit)+' · ':''}${(t.fields||[]).length} field${(t.fields||[]).length===1?'':'s'}</div></div>
+      </div>`).join('')}
+      <div class="row"><button class="btn ghost" id="addTy">＋ Add asset type</button></div>
+    </div>
+  `);
+  $('#addTy').onclick = ()=> openAssetTypeSheet(null);
+  $$('[data-ty]').forEach(r=> r.onclick = ()=> openAssetTypeSheet(cache.assetTypes.find(t=>t.id===r.dataset.ty)));
+}
+
+function openFixedSheet(f){
+  const e = !!f; f = f || {id:uid(), name:'', kind:'vehicle', investedValue:0, currentValue:0, acquiredDate:todayISO(), note:''};
+  openSheet(`
+    <h2>${e?'Edit fixed asset':'Add fixed asset'}</h2>
+    <label class="fld"><span class="lbl">Name</span><input id="fn" value="${esc(f.name)}" placeholder="e.g. Honda Activa"></label>
+    <label class="fld"><span class="lbl">Kind</span><select id="fk">
+      ${['vehicle','property','other'].map(k=>`<option ${f.kind===k?'selected':''}>${k}</option>`).join('')}</select></label>
+    <label class="fld"><span class="lbl">Invested (₹)</span><input id="fi" inputmode="decimal" value="${f.investedValue? (f.investedValue/100):''}"></label>
+    <label class="fld"><span class="lbl">Current estimate (₹)</span><input id="fc" inputmode="decimal" value="${f.currentValue? (f.currentValue/100):''}"></label>
+    <label class="fld"><span class="lbl">Note (optional)</span><input id="fn2" value="${esc(f.note||'')}" placeholder="e.g. registration number, location"></label>
+    <button class="btn primary wide" id="sv">${e?'Save':'Add'}</button>
+    ${e?`<div class="btnrow" style="margin-top:10px"><button class="btn danger wide" id="dl">Delete</button></div>`:''}
+    <p class="hintline">Tracked for completeness — excluded from the Net Worth figure.</p>
+  `);
+  $('#sv').onclick = async ()=>{
+    f.name = $('#fn').value.trim() || 'Asset';
+    f.kind = $('#fk').value;
+    f.investedValue = parseAmount($('#fi').value);
+    f.currentValue = parseAmount($('#fc').value);
+    f.note = $('#fn2').value.trim();
+    await idbPut('fixedAssets', f); await reloadCache(); closeSheet(); render(); toast('Saved');
+  };
+  if(e) $('#dl').onclick = async ()=>{ await idbDel('fixedAssets', f.id); await reloadCache(); closeSheet(); render(); toast('Deleted'); };
+}
+
+function openLoanSheet(l){
+  const e = l && l.id;
+  l = Object.assign({id:uid(), direction:'lent', person:'', principal:0, date:todayISO(), reason:'', status:'open', dueDate:''}, l||{});
+  const os = e ? loanOutstanding(l.id) : 0;
+  const accOpts = cache.accounts.filter(a=>!a.archived).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  openSheet(`
+    <h2>${e?'':'Record '}${l.direction==='lent'?'money lent':'money borrowed'}</h2>
+    <label class="fld"><span class="lbl">Person</span><input id="lp" value="${esc(l.person)}" placeholder="Name"></label>
+    <label class="fld"><span class="lbl">${l.direction==='lent'?'Amount lent':'Amount borrowed'} (₹)</span>
+      <input id="lpr" inputmode="decimal" value="${l.principal? (l.principal/100):''}" ${e?'disabled':''}></label>
+    <label class="fld"><span class="lbl">Reason / note</span><input id="lr" value="${esc(l.reason)}"></label>
+    <label class="fld"><span class="lbl">Date</span><input type="date" id="ld" value="${l.date}" max="${todayISO()}"></label>
+    <label class="fld"><span class="lbl">${l.direction==='lent'?'They should repay by':'You should repay by'} (optional)</span><input type="date" id="lDue" value="${l.dueDate||''}"></label>
+    ${!e?`<label class="fld"><span class="lbl">${l.direction==='lent'?'Money went out of':'Money came into'} (optional — posts a transfer)</span>
+      <select id="lacc"><option value="">— don't post a transfer —</option>${accOpts}</select></label>`:''}
+    <button class="btn primary wide" id="sv">${e?'Save':'Record'}</button>
+    ${e?`
+      <div class="divider"></div>
+      <div class="view-sub">Outstanding <b class="tnum">${money(os)}</b></div>
+      <div class="inline-add">
+        <input id="repayAmt" inputmode="decimal" placeholder="Repayment ₹">
+        <select id="repayAcc" style="max-width:140px"><option value="">no transfer</option>${accOpts}</select>
+        <button class="btn sm" id="repayBtn">Add</button>
+      </div>
+      <div class="card tight" style="margin-top:10px">
+        ${cache.loanEntries.filter(x=>x.loanId===l.id).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`
+          <div class="row"><div class="rmain"><div class="rtitle">${x.kind==='repay'?'Repayment':'Disbursed'}</div><div class="rsub">${fmtDay(x.date)}</div></div>
+          <div class="ramt tnum">${money(x.amount)}</div></div>`).join('')||'<div class="empty">No entries</div>'}
+      </div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn sm" id="settleBtn">${l.status==='settled'?'Reopen':'Mark settled'}</button>
+        <button class="btn sm danger" id="dl">Delete</button>
+      </div>`:''}
+  `);
+  $('#sv').onclick = async ()=>{
+    l.person = $('#lp').value.trim() || 'Someone';
+    l.reason = $('#lr').value.trim();
+    l.date = $('#ld').value || todayISO();
+    l.dueDate = $('#lDue').value || '';
+    if(!e){
+      l.principal = parseAmount($('#lpr').value);
+      if(l.principal<=0) return toast('Enter an amount');
+      await idbPut('loans', l);
+      await idbPut('loanEntries', {id:uid(), loanId:l.id, kind:'disburse', amount:l.principal, date:l.date, note:''});
+      const acc = $('#lacc').value;
+      if(acc){
+        const cat = cache.categories.find(c=>c.kind==='transfer' && c.class==='na') || cache.categories.find(c=>c.kind==='transfer');
+        await idbPut('transactions', {id:uid(), amount:l.principal, kind:'transfer',
+          fromId: l.direction==='lent'? acc : l.id,
+          toId:   l.direction==='lent'? l.id : acc,
+          categoryId: cat && cat.id, date:l.date, note:(l.direction==='lent'?'Lent to ':'Borrowed from ')+l.person, tags:[], createdAt:new Date().toISOString()});
+      }
+    } else {
+      await idbPut('loans', l);
+    }
+    await reloadCache(); closeSheet(); render(); toast('Saved');
+  };
+  if(e){
+    $('#repayBtn').onclick = async ()=>{
+      const amt = parseAmount($('#repayAmt').value); if(amt<=0) return toast('Enter repayment');
+      await idbPut('loanEntries', {id:uid(), loanId:l.id, kind:'repay', amount:amt, date:todayISO(), note:''});
+      const acc = $('#repayAcc').value;
+      if(acc){
+        const cat = cache.categories.find(c=>c.kind==='transfer' && c.class==='na') || cache.categories.find(c=>c.kind==='transfer');
+        await idbPut('transactions', {id:uid(), amount:amt, kind:'transfer',
+          fromId: l.direction==='lent'? l.id : acc,
+          toId:   l.direction==='lent'? acc : l.id,
+          categoryId: cat && cat.id, date:todayISO(), note:'Repayment · '+l.person, tags:[], createdAt:new Date().toISOString()});
+      }
+      if(loanOutstanding(l.id)-amt<=0) l.status='settled', await idbPut('loans',l);
+      await reloadCache(); closeSheet(); render(); toast('Repayment added');
+    };
+    $('#settleBtn').onclick = async ()=>{ l.status = l.status==='settled'?'open':'settled'; await idbPut('loans',l); await reloadCache(); closeSheet(); render(); };
+    $('#dl').onclick = async ()=>{
+      await idbDel('loans', l.id);
+      for(const x of cache.loanEntries.filter(x=>x.loanId===l.id)) await idbDel('loanEntries', x.id);
+      await reloadCache(); closeSheet(); render(); toast('Deleted');
+    };
+  }
+}
+
+/* ============================================================
+   6b. Sheets — Credit card + statements
+   ============================================================ */
+function openCardSheet(c){
+  const e = c && c.id;
+  c = Object.assign({id:uid(), name:'', creditLimit:0, billingCycleDay:1, dueDay:18, note:'', archived:false, order:cache.creditCards.length}, c||{});
+  const os = e ? cardOutstanding(c.id) : 0;
+  const stmts = e ? cache.cardStatements.filter(s=>s.cardId===c.id).sort((a,b)=>(b.statementDate||'').localeCompare(a.statementDate||'')) : [];
+  const accOpts = cache.accounts.filter(a=>!a.archived).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  openSheet(`
+    <h2>${e?'Credit card':'Add credit card'}</h2>
+    <label class="fld"><span class="lbl">Name</span><input id="cn" value="${esc(c.name)}" placeholder="e.g. HDFC Millennia"></label>
+    <div class="btnrow">
+      <label class="fld" style="flex:1"><span class="lbl">Credit limit (₹)</span><input id="cl" inputmode="decimal" value="${c.creditLimit? (c.creditLimit/100):''}"></label>
+      <label class="fld" style="flex:1"><span class="lbl">Bill day</span><input id="cb" inputmode="numeric" value="${c.billingCycleDay}"></label>
+      <label class="fld" style="flex:1"><span class="lbl">Due day</span><input id="cd" inputmode="numeric" value="${c.dueDay}"></label>
+    </div>
+    <label class="fld"><span class="lbl">Note (optional)</span><input id="cn2" value="${esc(c.note||'')}" placeholder="e.g. secondary card for travel"></label>
+    <button class="btn primary wide" id="sv">${e?'Save':'Add'}</button>
+    ${e?`
+      <div class="divider"></div>
+      <div class="view-sub">Current outstanding <b class="tnum ${os>0?'neg':''}">${money(os)}</b> · limit ${moneyR(c.creditLimit)}</div>
+
+      <div class="section-label" style="margin:12px 0 6px">Statements</div>
+      <div class="card tight" style="margin:0 0 12px">
+        ${stmts.length? stmts.map(s=>`<div class="row">
+          <div class="rmain"><div class="rtitle tnum">${money(s.totalDue)} <span class="badge ${s.status==='paid'?'pos':s.status==='partial'?'':'neg'}">${s.status}</span></div>
+            <div class="rsub">stmt ${fmtDay(s.statementDate)} · due ${fmtDay(s.dueDate)} · min ${moneyR(s.minDue)} · paid ${moneyR(s.amountPaid||0)}</div></div>
+          <button class="btn sm" data-pay="${s.id}">Pay</button>
+        </div>`).join('') : '<div class="empty">No statements</div>'}
+      </div>
+
+      <div class="section-label" style="margin:0 0 6px">Add statement (from bank message)</div>
+      <div class="btnrow">
+        <label class="fld" style="flex:1"><span class="lbl">Total due ₹</span><input id="stTot" inputmode="decimal"></label>
+        <label class="fld" style="flex:1"><span class="lbl">Min due ₹</span><input id="stMin" inputmode="decimal"></label>
+      </div>
+      <div class="btnrow">
+        <label class="fld" style="flex:1"><span class="lbl">Statement date</span><input type="date" id="stDate" value="${todayISO()}"></label>
+        <label class="fld" style="flex:1"><span class="lbl">Due date</span><input type="date" id="stDue"></label>
+      </div>
+      <button class="btn wide" id="addStmt">Save statement</button>
+
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn sm danger" id="dl">Delete card</button>
+      </div>
+    `:''}
+  `);
+  $('#sv').onclick = async ()=>{
+    c.name = $('#cn').value.trim() || 'Card';
+    c.creditLimit = parseAmount($('#cl').value);
+    c.billingCycleDay = Math.min(28, Math.max(1, +$('#cb').value||1));
+    c.dueDay = Math.min(28, Math.max(1, +$('#cd').value||18));
+    c.note = $('#cn2').value.trim();
+    await idbPut('creditCards', c); await reloadCache();
+    if(!e && returnToAddAfterCard!==null){ const ed=returnToAddAfterCard; returnToAddAfterCard=null; closeSheet(); drawAddSheet(ed); toast('Card added'); return; }
+    closeSheet(); render(); toast('Saved');
+  };
+  if(e){
+    $('#addStmt').onclick = async ()=>{
+      const tot = parseAmount($('#stTot').value); if(tot<=0) return toast('Enter total due');
+      await idbPut('cardStatements', { id:uid(), cardId:c.id, statementDate:$('#stDate').value||todayISO(),
+        periodStart:'', periodEnd:'', totalDue:tot, minDue:parseAmount($('#stMin').value),
+        dueDate:$('#stDue').value||'', amountPaid:0, status:'unpaid' });
+      await reloadCache(); closeSheet(); openCardSheet(cardById(c.id)); toast('Statement saved');
+    };
+    $$('[data-pay]').forEach(b=> b.onclick = ()=> openCardPay(c, cache.cardStatements.find(s=>s.id===b.dataset.pay)));
+    $('#dl').onclick = async ()=>{
+      if(!confirm('Delete this card? Its transactions stay.')) return;
+      await idbDel('creditCards', c.id);
+      for(const s of cache.cardStatements.filter(s=>s.cardId===c.id)) await idbDel('cardStatements', s.id);
+      await reloadCache(); closeSheet(); render(); toast('Deleted');
+    };
+  }
+}
+function openCardPay(card, st){
+  const accOpts = cache.accounts.filter(a=>!a.archived).map(a=>`<option value="${a.id}">${esc(a.name)} · ${money(accountBalance(a.id))}</option>`).join('');
+  const remain = st.totalDue - (st.amountPaid||0);
+  openSheet(`
+    <h2>Pay ${esc(card.name)}</h2>
+    <div class="view-sub">Statement ${money(st.totalDue)} · already paid ${moneyR(st.amountPaid||0)} · remaining ${money(remain)}</div>
+    <label class="fld"><span class="lbl">Pay from</span><select id="pf">${accOpts}</select></label>
+    <label class="fld"><span class="lbl">Amount ₹</span><input id="pa" class="amount-input" inputmode="decimal" value="${remain>0?(remain/100):''}"></label>
+    <div class="chips" style="margin-bottom:12px">
+      <button class="chip" data-set="${remain}">Remaining</button>
+      <button class="chip" data-set="${st.totalDue}">Full bill</button>
+      <button class="chip" data-set="${st.minDue}">Minimum</button>
+    </div>
+    <button class="btn primary wide" id="doPay">Pay</button>
+  `);
+  $$('[data-set]').forEach(b=> b.onclick = ()=> $('#pa').value = (+b.dataset.set/100));
+  $('#doPay').onclick = async ()=>{
+    const amt = parseAmount($('#pa').value); if(amt<=0) return toast('Enter amount');
+    const cat = cache.categories.find(x=>x.name==='Credit card payment') || cache.categories.find(x=>x.kind==='transfer');
+    await idbPut('transactions', { id:uid(), amount:amt, kind:'transfer', fromId:$('#pf').value, toId:card.id,
+      categoryId: cat && cat.id, date:todayISO(), note:'Bill payment · '+card.name, tags:[], createdAt:new Date().toISOString() });
+    st.amountPaid = (st.amountPaid||0) + amt;
+    st.status = st.amountPaid >= st.totalDue ? 'paid' : 'partial';
+    await idbPut('cardStatements', st);
+    await reloadCache(); closeSheet(); render(); toast('Payment recorded');
+  };
+}
+
+/* ============================================================
+   6c. Sheets — Savings goal
+   ============================================================ */
+function openGoalSheet(g){
+  const e = g && g.id;
+  g = Object.assign({id:uid(), name:'', targetAmount:0, targetDate:'', savedAmount:0, note:'', createdAt:new Date().toISOString()}, g||{});
+  openSheet(`
+    <h2>${e?'Savings goal':'Add savings goal'}</h2>
+    <label class="fld"><span class="lbl">Name</span><input id="gn" value="${esc(g.name)}" placeholder="e.g. Emergency fund"></label>
+    <label class="fld"><span class="lbl">Target amount (₹)</span><input id="gt" inputmode="decimal" value="${g.targetAmount? (g.targetAmount/100):''}"></label>
+    <label class="fld"><span class="lbl">Target date (optional)</span><input type="date" id="gd" value="${g.targetDate||''}"></label>
+    <label class="fld"><span class="lbl">Already saved (₹)</span><input id="gs" inputmode="decimal" value="${g.savedAmount? (g.savedAmount/100):''}"></label>
+    <label class="fld"><span class="lbl">Note (optional)</span><input id="gn2" value="${esc(g.note||'')}" placeholder="e.g. Europe trip 2027"></label>
+    <button class="btn primary wide" id="sv">${e?'Save':'Add'}</button>
+    ${e?`
+      <div class="divider"></div>
+      <div class="inline-add">
+        <input id="addAmt" inputmode="decimal" placeholder="Add to goal ₹">
+        <button class="btn sm" id="contrib">Add</button>
+      </div>
+      <p class="hintline">Tracks progress only. Log the actual money move as a <b>SIP / RD / Savings</b> transfer into a holding.</p>
+      <div class="btnrow" style="margin-top:10px"><button class="btn sm danger" id="dl">Delete goal</button></div>
+    `:''}
+  `);
+  $('#sv').onclick = async ()=>{
+    g.name = $('#gn').value.trim() || 'Goal';
+    g.targetAmount = parseAmount($('#gt').value);
+    g.targetDate = $('#gd').value || '';
+    g.savedAmount = parseAmount($('#gs').value);
+    g.note = $('#gn2').value.trim();
+    await idbPut('goals', g); await reloadCache(); closeSheet(); render(); toast('Saved');
+  };
+  if(e){
+    $('#contrib').onclick = async ()=>{
+      const amt = parseAmount($('#addAmt').value); if(amt<=0) return toast('Enter amount');
+      g.savedAmount = (g.savedAmount||0) + amt; await idbPut('goals', g);
+      await reloadCache(); closeSheet(); render(); toast('Added to '+g.name);
+    };
+    $('#dl').onclick = async ()=>{ await idbDel('goals', g.id); await reloadCache(); closeSheet(); render(); toast('Deleted'); };
+  }
+}
+
+/* ============================================================
+   6d. Sheets — Recurring
+   ============================================================ */
+function openRecurringManager(){
+  openSheet(`
+    <h2>Recurring & routines</h2>
+    <p class="hintline">Auto-post fires silently on the due date. Otherwise it waits as a &ldquo;Due now&rdquo; card on Home.</p>
+    <div class="card tight" style="margin:12px 0">
+      ${cache.recurring.length? cache.recurring.slice().sort((a,b)=>(a.nextDueDate||'').localeCompare(b.nextDueDate||'')).map(r=>`
+        <div class="row tappable" data-rec="${r.id}">
+          <div class="ic">${r.autoPost?'⚙️':'🔔'}</div>
+          <div class="rmain"><div class="rtitle">${esc(r.name)}</div>
+            <div class="rsub">${moneyR(r.amount)} · ${r.frequency} · next ${fmtDay(r.nextDueDate)} · ${r.autoPost?'auto':'manual'}${r.note?' · '+esc(r.note):''}</div></div>
+        </div>`).join('') : '<div class="empty">Nothing recurring yet</div>'}
+      <div class="row"><button class="btn ghost" id="addRec">+ Add recurring item</button></div>
+    </div>
+  `);
+  $('#addRec').onclick = ()=> openRecurringSheet();
+  $$('[data-rec]').forEach(r=> r.onclick = ()=> openRecurringSheet(cache.recurring.find(x=>x.id===r.dataset.rec)));
+}
+function openRecurringSheet(r){
+  const e = r && r.id;
+  r = Object.assign({id:uid(), name:'', kind:'expense', amount:0, isAmountFixed:true, categoryId:null,
+    fromId:(cache.accounts[0]||{}).id||null, toId:null, frequency:'monthly', dayOfMonth:1,
+    nextDueDate:todayISO(), autoPost:false, note:''}, r||{});
+  const accOpts = (sel,withCards)=>{
+    let o = `<option value="">—</option>` + cache.accounts.filter(a=>!a.archived).map(a=>`<option value="${a.id}" ${sel===a.id?'selected':''}>${esc(a.name)}</option>`).join('');
+    if(withCards) o += cache.creditCards.map(c=>`<option value="${c.id}" ${sel===c.id?'selected':''}>${esc(c.name)} (card)</option>`).join('');
+    return o;
+  };
+  const catOpts = cache.categories.filter(c=> r.kind==='transfer'?c.kind==='transfer':c.kind===r.kind)
+    .map(c=>`<option value="${c.id}" ${r.categoryId===c.id?'selected':''}>${c.icon} ${esc(c.name)}</option>`).join('');
+  openSheet(`
+    <h2>${e?'Edit recurring':'Add recurring'}</h2>
+    <label class="fld"><span class="lbl">Name</span><input id="rn" value="${esc(r.name)}" placeholder="e.g. House rent"></label>
+    <label class="fld"><span class="lbl">Type</span><select id="rk">
+      ${['expense','income','transfer'].map(k=>`<option ${r.kind===k?'selected':''}>${k}</option>`).join('')}</select></label>
+    <label class="fld"><span class="lbl">Amount (₹)</span><input id="ra" inputmode="decimal" value="${r.amount?(r.amount/100):''}"></label>
+    <label class="fld"><span class="lbl">Category</span><select id="rc">${catOpts}</select></label>
+    ${r.kind!=='income'?`<label class="fld"><span class="lbl">From</span><select id="rf">${accOpts(r.fromId,true)}</select></label>`:''}
+    ${r.kind!=='expense'?`<label class="fld"><span class="lbl">To</span><select id="rt">${accOpts(r.toId,r.kind==='transfer')}</select></label>`:''}
+    <div class="btnrow">
+      <label class="fld" style="flex:1"><span class="lbl">Frequency</span><select id="rfr">
+        <option ${r.frequency==='monthly'?'selected':''}>monthly</option><option ${r.frequency==='weekly'?'selected':''}>weekly</option><option ${r.frequency==='yearly'?'selected':''}>yearly</option></select></label>
+      <label class="fld" style="flex:1"><span class="lbl">Next due</span><input type="date" id="rd" value="${r.nextDueDate}"></label>
+    </div>
+    <label class="fld"><span class="lbl" style="display:flex;justify-content:space-between">Auto-post on due date
+      <input type="checkbox" id="rap" ${r.autoPost?'checked':''} style="width:auto"></span></label>
+    <label class="fld"><span class="lbl">Note (optional)</span><input id="rn2" value="${esc(r.note||'')}" placeholder="e.g. policy number, landlord contact"></label>
+    <button class="btn primary wide" id="sv">${e?'Save':'Add'}</button>
+    ${e?`<div class="btnrow" style="margin-top:10px"><button class="btn danger wide" id="dl">Delete</button></div>`:''}
+  `);
+  $('#rk').onchange = ()=>{ r.kind = $('#rk').value; r.categoryId=null; openRecurringSheet(r); };
+  $('#sv').onclick = async ()=>{
+    r.name = $('#rn').value.trim() || 'Recurring';
+    r.kind = $('#rk').value;
+    r.amount = parseAmount($('#ra').value);
+    r.categoryId = $('#rc').value || null;
+    r.fromId = $('#rf') ? ($('#rf').value||null) : null;
+    r.toId = $('#rt') ? ($('#rt').value||null) : null;
+    r.frequency = $('#rfr').value;
+    r.nextDueDate = $('#rd').value || todayISO();
+    r.autoPost = $('#rap').checked;
+    r.note = $('#rn2').value.trim();
+    if(r.amount<=0) return toast('Enter an amount');
+    await idbPut('recurring', r);
+    await processRecurring();
+    await reloadCache(); closeSheet(); render(); toast('Saved');
+  };
+  if(e) $('#dl').onclick = async ()=>{ await idbDel('recurring', r.id); await reloadCache(); closeSheet(); render(); toast('Deleted'); };
+}
+
+/* ============================================================
+   7. Settings sheet
+   ============================================================ */
+const THEMES = [['day','Day'],['sepia','Sepia'],['dark','Dark'],['night','Night']];
+function applyTheme(t){
+  if(t==='day') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  try{ localStorage.setItem('leofin-theme', t); }catch(e){}
+  const meta = { day:'#1f7a54', sepia:'#1f7a54', dark:'#58b48d', night:'#c7a86a' }[t] || '#1f7a54';
+  $('meta[name=theme-color]').setAttribute('content', meta);
+}
+function openSettings(){
+  openSheet(`
+    <h2>Settings</h2>
+    <label class="fld"><span class="lbl">Reading theme</span>
+      <div class="seg" id="thSeg">${THEMES.map(([v,n])=>`<button data-t="${v}" class="${settings.theme===v?'on':''}">${n}</button>`).join('')}</div>
+    </label>
+    <label class="fld"><span class="lbl">Month starts on day</span>
+      <select id="msd">${Array.from({length:28},(_,i)=>i+1).map(d=>`<option ${settings.monthStartDay===d?'selected':''}>${d}</option>`).join('')}</select>
+    </label>
+    <div class="divider"></div>
+    <div class="section-label" style="margin:0 0 8px">App version</div>
+    <div class="btnrow">
+      <button class="btn sm" id="checkUpdateBtn">🔄 Check for updates</button>
+      <button class="btn sm" id="changelogBtn">ℹ️ What's new (v${APP_VERSION})</button>
+    </div>
+    <p class="hintline">Pulls the latest version of the app now, instead of waiting for it to update in the background.</p>
+    <div class="divider"></div>
+    <div class="section-label" style="margin:0 0 8px">Backup</div>
+    <div class="btnrow">
+      <button class="btn" id="expBtn">⬇ Export JSON</button>
+      <button class="btn" id="impBtn">⬆ Import JSON</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="shareBtn">📤 Share backup (e.g. to Gmail)</button>
+    </div>
+    <p class="hintline">Share opens your phone's share sheet so you can send the backup file straight to Gmail (or any app) in one go.</p>
+    <input type="file" id="impFile" accept="application/json" hidden>
+    <p class="hintline">Export regularly — data lives only on this device. Import replaces everything.
+      ${daysSinceExport()!==null?`Last export: ${daysSinceExport()===0?'today':daysSinceExport()+' days ago'}.`:'Never exported yet.'}</p>
+    <div class="btnrow">
+      <button class="btn sm" id="csvBtn">🏦 Import bank statement (CSV)</button>
+      <button class="btn sm" id="csvExportBtn">⬇ Export transactions (CSV)</button>
+    </div>
+    <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+    <p class="hintline">Bulk-add transactions from a bank CSV export — you map the columns yourself, nothing is auto-detected from your bank. Export is a plain spreadsheet-friendly CSV of every transaction, for Excel/Sheets.</p>
+    <div class="divider"></div>
+    <div class="section-label" style="margin:0 0 8px">Reminders</div>
+    <label class="fld"><span class="lbl" style="display:flex;justify-content:space-between">Browser alerts for card bills &amp; repayments due soon
+      <input type="checkbox" id="notifyDue" ${settings.notifyDue?'checked':''} style="width:auto"></span></label>
+    <p class="hintline">Only fires while the app is open on this device — this is a browser notification, not a push alert that wakes your phone.</p>
+    <div class="divider"></div>
+    <div class="section-label" style="margin:0 0 8px">Google Drive backup <span class="faint" style="font-weight:400">(manual, between your devices)</span></div>
+    ${!settings.gdriveClientId ? `
+      <p class="hintline">One-time setup: create a free Google OAuth Client ID so this device can talk to your own Drive.</p>
+      <details style="margin:4px 0 10px">
+        <summary class="hintline" style="cursor:pointer">How do I get a Client ID?</summary>
+        <ol style="font-size:.74rem; color:var(--text-soft); padding-left:18px; line-height:1.6; margin:6px 0">
+          <li>Go to <b>console.cloud.google.com</b>, create or pick a project.</li>
+          <li><b>APIs &amp; Services → Library</b> → enable "Google Drive API".</li>
+          <li><b>APIs &amp; Services → OAuth consent screen</b> → External → add your own email as a test user.</li>
+          <li><b>APIs &amp; Services → Credentials → Create Credentials → OAuth client ID</b> → type "Web application".</li>
+          <li>Under "Authorized JavaScript origins" add: <code>https://leojai23.github.io</code></li>
+          <li>Copy the Client ID and paste it below.</li>
+        </ol>
+      </details>
+      <div class="btnrow">
+        <input id="gdClientId" placeholder="Paste your Client ID here" style="flex:1">
+        <button class="btn sm" id="gdSaveId">Save</button>
+      </div>
+    ` : `
+      <div class="btnrow">
+        <button class="btn sm" id="gdConnect">${gdriveToken?'Reconnect':'Connect Google account'}</button>
+        <button class="btn sm" id="gdBackup">⬆ Backup to Drive</button>
+        <button class="btn sm" id="gdRestore">⬇ Restore from Drive</button>
+      </div>
+      <p class="hintline">${settings.gdriveLastBackup ? 'Last Drive backup: '+fmtDay(settings.gdriveLastBackup.slice(0,10)) : 'Never backed up to Drive yet.'} · <a href="javascript:void(0)" id="gdForget">remove Client ID</a></p>
+    `}
+    <div class="divider"></div>
+    <div class="section-label" style="margin:0 0 8px">App lock</div>
+    ${!settings.lockEnabled ? `
+      <div class="btnrow"><button class="btn sm" id="lockSetup">🔒 Enable app lock</button></div>
+      <p class="hintline">Require a PIN to open the app on this device.</p>
+    ` : `
+      <div class="btnrow">
+        <button class="btn sm" id="lockChange">Change PIN</button>
+        <button class="btn sm danger" id="lockDisable">Disable app lock</button>
+      </div>
+      ${settings.lockCredId ? `
+        <p class="hintline">Biometric unlock is on. <a href="javascript:void(0)" id="bioOff">Turn off</a></p>
+      ` : `
+        <div class="btnrow"><button class="btn sm" id="bioOn">+ Add biometric unlock</button></div>
+        <p class="hintline">Uses your device's fingerprint/face unlock, where available, instead of typing the PIN.</p>
+      `}
+    `}
+    <div class="divider"></div>
+    <div class="section-label" style="margin:0 0 8px">Manage</div>
+    <div class="btnrow">
+      <button class="btn sm" id="mgRec">Recurring & routines</button>
+      <button class="btn sm" id="mgCats">Categories & budgets</button>
+      <button class="btn sm" id="mgTypes">Asset types</button>
+      <button class="btn sm danger" id="wipeBtn">Erase all data</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn sm" id="closeAppBtn">🚪 Close app</button>
+    </div>
+    <p class="hintline">Leo Finance · single user · INR · offline. Full spec implemented.</p>
+  `);
+  $('#thSeg').onclick = e=>{ const b=e.target.closest('button'); if(!b) return;
+    $$('#thSeg button').forEach(x=>x.classList.toggle('on',x===b));
+    applyTheme(b.dataset.t); saveSettings({theme:b.dataset.t});
+  };
+  $('#msd').onchange = ()=>{ saveSettings({monthStartDay:+$('#msd').value}).then(()=>{ render(); }); };
+  $('#checkUpdateBtn').onclick = checkForUpdate;
+  $('#changelogBtn').onclick = openChangelogSheet;
+  $('#expBtn').onclick = exportJSON;
+  $('#impBtn').onclick = ()=> $('#impFile').click();
+  $('#impFile').onchange = importJSON;
+  $('#shareBtn').onclick = shareJSON;
+  $('#csvBtn').onclick = ()=> $('#csvFile').click();
+  $('#csvExportBtn').onclick = exportTransactionsCSV;
+  $('#csvFile').onchange = onCsvFileChosen;
+  $('#notifyDue').onchange = async e=>{
+    if(e.target.checked){
+      if(typeof Notification==='undefined'){ toast('Notifications not supported in this browser'); e.target.checked=false; return; }
+      const perm = await Notification.requestPermission();
+      if(perm!=='granted'){ toast('Permission denied'); e.target.checked=false; return; }
+    }
+    await saveSettings({notifyDue:e.target.checked}); toast('Saved');
+  };
+  if($('#gdSaveId')) $('#gdSaveId').onclick = async ()=>{
+    const v = $('#gdClientId').value.trim(); if(!v) return;
+    await saveSettings({gdriveClientId:v}); openSettings();
+  };
+  if($('#gdConnect')) $('#gdConnect').onclick = gdriveConnect;
+  if($('#gdBackup')) $('#gdBackup').onclick = gdriveBackup;
+  if($('#gdRestore')) $('#gdRestore').onclick = gdriveRestore;
+  if($('#gdForget')) $('#gdForget').onclick = async ()=>{
+    if(!confirm('Remove the saved Client ID? You can paste it again any time.')) return;
+    gdriveToken = null; await saveSettings({gdriveClientId:'', gdriveFileId:''}); openSettings();
+  };
+  if($('#lockSetup')) $('#lockSetup').onclick = openPinSetupSheet;
+  if($('#lockChange')) $('#lockChange').onclick = openPinChangeSheet;
+  if($('#lockDisable')) $('#lockDisable').onclick = openPinDisableSheet;
+  if($('#bioOn')) $('#bioOn').onclick = enableBiometricUnlock;
+  if($('#bioOff')) $('#bioOff').onclick = disableBiometricUnlock;
+  $('#mgRec').onclick = openRecurringManager;
+  $('#mgCats').onclick = openCategoryManager;
+  $('#mgTypes').onclick = openAssetTypeManager;
+  $('#wipeBtn').onclick = wipeAll;
+  $('#closeAppBtn').onclick = ()=> window.__confirmAppClose();
+}
+
+async function exportJSON(){
+  const dump = { app:'leo-finance', version:1, exportedAt:new Date().toISOString(), settings };
+  for(const s of STORES) dump[s] = cache[s];
+  const blob = new Blob([JSON.stringify(dump,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `leo-finance-${todayISO()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  lastExportAt = new Date().toISOString();
+  await metaPut('lastExport', lastExportAt);
+  toast('Exported'); render();
+}
+async function shareJSON(){
+  const dump = { app:'leo-finance', version:1, exportedAt:new Date().toISOString(), settings };
+  for(const s of STORES) dump[s] = cache[s];
+  const filename = `leo-finance-${todayISO()}.json`;
+  const file = new File([JSON.stringify(dump,null,2)], filename, {type:'application/json'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({files:[file], title:'Leo Finance backup', text:'Leo Finance backup '+todayISO()});
+      lastExportAt = new Date().toISOString();
+      await metaPut('lastExport', lastExportAt);
+      render();
+    }catch(err){ if(err.name!=='AbortError') toast('Share failed'); }
+  } else {
+    toast('Sharing not supported here — exporting instead');
+    exportJSON();
+  }
+}
+let lastExportAt = null;
+function daysSinceExport(){
+  if(!lastExportAt) return null;
+  return Math.floor((Date.now() - new Date(lastExportAt).getTime())/864e5);
+}
+async function importJSON(e){
+  const file = e.target.files[0]; if(!file) return;
+  try{
+    const data = JSON.parse(await file.text());
+    if(data.app!=='leo-finance') return toast('Not a Leo Finance file');
+    if(!confirm('Replace ALL current data with this file?')) return;
+    for(const s of [...STORES]){
+      for(const row of cache[s]) await idbDel(s, row.id);
+      for(const row of (data[s]||[])) await idbPut(s, row);
+    }
+    if(data.settings) await metaPut('settings', data.settings);
+    await metaPut('seeded', true);
+    await reloadCache();
+    await seedAssetTypesIfEmpty(); await reloadCache();
+    applyTheme(settings.theme||'day');
+    closeSheet(); render(); toast('Imported');
+  }catch(err){ toast('Import failed — bad file'); }
+  finally{ e.target.value=''; }
+}
+function csvEscape(s){
+  s = String(s==null?'':s);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+}
+function exportTransactionsCSV(){
+  const rows = [['Date','Type','From','To','Category','Amount','Note','Tags']];
+  [...cache.transactions].sort((a,b)=> (a.date+a.createdAt).localeCompare(b.date+b.createdAt)).forEach(t=>{
+    splitsOf(t).forEach(s=>{
+      const c = catById(s.categoryId);
+      rows.push([
+        t.date, t.kind, nodeName(t.fromId)||'', nodeName(t.toId)||'', c?c.name:'',
+        (s.amount/100).toFixed(2), t.note||'', (t.tags||[]).filter(tg=>tg!=='imported').join('; ')
+      ]);
+    });
+  });
+  const csv = rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download = `leo-finance-transactions-${todayISO()}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  toast('CSV exported');
+}
+/* ============================================================
+   7b. CSV bank-statement import
+   ============================================================ */
+let csvImportState = null;
+function parseCSV(text){
+  const rows = []; let row = []; let field = ''; let inQ = false;
+  for(let i=0;i<text.length;i++){
+    const ch = text[i];
+    if(inQ){
+      if(ch === '"'){ if(text[i+1]==='"'){ field+='"'; i++; } else inQ=false; }
+      else field += ch;
+    } else {
+      if(ch === '"') inQ = true;
+      else if(ch === ','){ row.push(field); field=''; }
+      else if(ch === '\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+      else if(ch === '\r'){ /* skip, \n follows */ }
+      else field += ch;
+    }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r=> r.some(c=>c.trim()!==''));
+}
+function guessCsvMap(headers){
+  const find = (...keys) => headers.findIndex(h => keys.some(k => h.toLowerCase().includes(k)));
+  return { date: find('date'), desc: find('narration','description','particulars','details','remark'),
+    debit: find('debit','withdrawal'), credit: find('credit','deposit') };
+}
+function parseCsvDate(s, fmt){
+  s = (s||'').trim(); if(!s) return null;
+  const m1 = s.match(/^(\d{1,4})[-\/](\d{1,2})[-\/](\d{1,4})/); if(!m1) return null;
+  let y,m,d;
+  if(fmt==='ymd'){ y=m1[1]; m=m1[2]; d=m1[3]; }
+  else if(fmt==='mdy'){ m=m1[1]; d=m1[2]; y=m1[3]; }
+  else { d=m1[1]; m=m1[2]; y=m1[3]; }
+  if(y.length!==4) return null;
+  const iso = `${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+  const dt = new Date(iso+'T00:00:00'); if(isNaN(dt.getTime())) return null;
+  return iso;
+}
+async function onCsvFileChosen(e){
+  const file = e.target.files[0]; if(!file) return;
+  const text = await file.text();
+  const rows = parseCSV(text);
+  e.target.value = '';
+  if(rows.length<2) return toast('Could not read any rows from that file');
+  const headers = rows[0];
+  csvImportState = { headers, dataRows: rows.slice(1), map: guessCsvMap(headers) };
+  openCsvMapSheet();
+}
+function openCsvMapSheet(){
+  const { headers, dataRows, map } = csvImportState;
+  const opt = sel => headers.map((h,i)=>`<option value="${i}" ${sel===i?'selected':''}>${esc(h)}</option>`).join('');
+  const expCats = cache.categories.filter(c=>c.kind==='expense');
+  const incCats = cache.categories.filter(c=>c.kind==='income');
+  const defExp = expCats.find(c=>c.name==='Miscellaneous / Cash') || expCats[0];
+  const defInc = incCats.find(c=>c.name==='Refunds / Cashback') || incCats[0];
+  openSheet(`
+    <h2>Import bank CSV</h2>
+    <p class="hintline">${dataRows.length} rows found. Map the columns from your statement — defaults are guessed from the header names.</p>
+    <div class="btnrow">
+      <label class="fld" style="flex:1"><span class="lbl">Date column</span><select id="mapDate">${opt(map.date)}</select></label>
+      <label class="fld" style="flex:1"><span class="lbl">Date format</span><select id="mapFmt">
+        <option value="dmy">DD/MM/YYYY</option><option value="ymd">YYYY-MM-DD</option><option value="mdy">MM/DD/YYYY</option>
+      </select></label>
+    </div>
+    <label class="fld"><span class="lbl">Description column</span><select id="mapDesc">${opt(map.desc)}</select></label>
+    <div class="btnrow">
+      <label class="fld" style="flex:1"><span class="lbl">Debit / money out</span><select id="mapDebit">${opt(map.debit)}</select></label>
+      <label class="fld" style="flex:1"><span class="lbl">Credit / money in</span><select id="mapCredit">${opt(map.credit)}</select></label>
+    </div>
+    <label class="fld"><span class="lbl">Import into account</span><select id="mapAcc">${cache.accounts.filter(a=>!a.archived).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></label>
+    <div class="btnrow">
+      <label class="fld" style="flex:1"><span class="lbl">Default expense category</span><select id="mapExpCat">${expCats.map(c=>`<option value="${c.id}" ${defExp&&defExp.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+      <label class="fld" style="flex:1"><span class="lbl">Default income category</span><select id="mapIncCat">${incCats.map(c=>`<option value="${c.id}" ${defInc&&defInc.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+    </div>
+    <button class="btn wide" id="csvPreviewBtn">Preview</button>
+    <div id="csvPreviewArea"></div>
+  `);
+  $('#csvPreviewBtn').onclick = renderCsvPreview;
+}
+function buildCsvRows(){
+  const { dataRows } = csvImportState;
+  const iDate = +$('#mapDate').value, fmt = $('#mapFmt').value, iDesc = +$('#mapDesc').value;
+  const iDebit = $('#mapDebit').value===''? -1 : +$('#mapDebit').value;
+  const iCredit = $('#mapCredit').value===''? -1 : +$('#mapCredit').value;
+  const accId = $('#mapAcc').value, expCatId = $('#mapExpCat').value, incCatId = $('#mapIncCat').value;
+  const valid = []; let skipped = 0;
+  for(const r of dataRows){
+    const iso = parseCsvDate(r[iDate], fmt);
+    const desc = (r[iDesc]||'').trim();
+    const debit = iDebit>=0 ? parseAmount(r[iDebit]) : 0;
+    const credit = iCredit>=0 ? parseAmount(r[iCredit]) : 0;
+    if(!iso || (debit<=0 && credit<=0) || (debit>0 && credit>0)){ skipped++; continue; }
+    if(debit>0) valid.push({kind:'expense', amount:debit, date:iso, note:desc.slice(0,140), fromId:accId, toId:null, categoryId:expCatId});
+    else valid.push({kind:'income', amount:credit, date:iso, note:desc.slice(0,140), toId:accId, fromId:null, categoryId:incCatId});
+  }
+  return { valid, skipped };
+}
+function renderCsvPreview(){
+  const { valid, skipped } = buildCsvRows();
+  csvImportState.built = valid;
+  $('#csvPreviewArea').innerHTML = `
+    <div class="divider"></div>
+    <p class="hintline">${valid.length} rows ready to import${skipped?`, ${skipped} skipped (bad date or amount)`:''}.</p>
+    <div class="card tight" style="max-height:30vh;overflow:auto">
+      ${valid.slice(0,5).map(v=>`<div class="row"><div class="rmain"><div class="rtitle">${esc(v.note||'(no description)')}</div>
+        <div class="rsub">${v.date} · ${v.kind}</div></div><div class="ramt ${v.kind==='income'?'pos':'neg'} tnum">${money(v.amount)}</div></div>`).join('')}
+      ${valid.length>5?`<div class="empty">+ ${valid.length-5} more</div>`:''}
+      ${!valid.length?`<div class="empty">No valid rows — check your column mapping</div>`:''}
+    </div>
+    <button class="btn primary wide" id="csvConfirmBtn" ${valid.length?'':'disabled'}>Import ${valid.length} transactions</button>
+  `;
+  $('#csvConfirmBtn').onclick = confirmCsvImport;
+}
+async function confirmCsvImport(){
+  const rows = csvImportState.built || [];
+  for(const v of rows) await idbPut('transactions', { id:uid(), ...v, tags:['imported'], createdAt:new Date().toISOString() });
+  await reloadCache(); closeSheet(); currentTab='home'; render();
+  toast(`Imported ${rows.length} transactions`);
+  csvImportState = null;
+}
+/* ============================================================
+   7c. Google Drive manual backup/restore
+   ============================================================ */
+let gisClient = null, gdriveToken = null;
+const DRIVE_FILENAME = 'leo-finance-backup.json';
+function loadGis(){
+  return new Promise((resolve,reject)=>{
+    if(window.google && google.accounts && google.accounts.oauth2) return resolve();
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.onload = ()=> resolve();
+    s.onerror = ()=> reject(new Error('Could not reach Google — check your internet connection'));
+    document.head.appendChild(s);
+  });
+}
+async function gdriveConnect(){
+  if(!settings.gdriveClientId) return false;
+  try{ await loadGis(); }catch(err){ toast(err.message); return false; }
+  return new Promise(resolve=>{
+    gisClient = google.accounts.oauth2.initTokenClient({
+      client_id: settings.gdriveClientId,
+      scope: 'https://www.googleapis.com/auth/drive.file',
+      callback: resp=>{
+        if(resp.error){ toast('Google sign-in failed'); resolve(false); return; }
+        gdriveToken = resp.access_token;
+        toast('Connected to Google Drive');
+        resolve(true);
+      }
+    });
+    gisClient.requestAccessToken();
+  });
+}
+async function gdriveFindOrCreateFile(){
+  if(settings.gdriveFileId) return settings.gdriveFileId;
+  const q = encodeURIComponent(`name='${DRIVE_FILENAME}' and trashed=false`);
+  const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, { headers:{ Authorization:'Bearer '+gdriveToken } });
+  const data = await res.json();
+  if(data.files && data.files.length){ await saveSettings({gdriveFileId:data.files[0].id}); return data.files[0].id; }
+  const boundary = 'leofinboundary';
+  const meta = { name: DRIVE_FILENAME, mimeType:'application/json' };
+  const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n{}\r\n--${boundary}--`;
+  const createRes = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+    method:'POST', headers:{ Authorization:'Bearer '+gdriveToken, 'Content-Type':`multipart/related; boundary=${boundary}` }, body
+  });
+  const created = await createRes.json();
+  await saveSettings({gdriveFileId: created.id});
+  return created.id;
+}
+async function gdriveBackup(){
+  if(!gdriveToken){ const ok = await gdriveConnect(); if(!ok) return; }
+  try{
+    const fileId = await gdriveFindOrCreateFile();
+    const dump = { app:'leo-finance', version:1, exportedAt:new Date().toISOString(), settings };
+    for(const s of STORES) dump[s] = cache[s];
+    const res = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`, {
+      method:'PATCH', headers:{ Authorization:'Bearer '+gdriveToken, 'Content-Type':'application/json' },
+      body: JSON.stringify(dump)
+    });
+    if(!res.ok) throw new Error('upload failed');
+    lastExportAt = new Date().toISOString(); await metaPut('lastExport', lastExportAt);
+    await saveSettings({gdriveLastBackup:lastExportAt});
+    render(); toast('Backed up to Drive');
+  }catch(err){ toast('Drive backup failed'); }
+}
+async function gdriveRestore(){
+  if(!gdriveToken){ const ok = await gdriveConnect(); if(!ok) return; }
+  try{
+    const fileId = await gdriveFindOrCreateFile();
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, { headers:{ Authorization:'Bearer '+gdriveToken } });
+    if(!res.ok) throw new Error('download failed');
+    const data = await res.json();
+    if(data.app!=='leo-finance') return toast('Drive file is not a Leo Finance backup');
+    if(!confirm('Replace ALL current data on this device with the Drive backup?')) return;
+    for(const s of [...STORES]){
+      for(const row of cache[s]) await idbDel(s, row.id);
+      for(const row of (data[s]||[])) await idbPut(s, row);
+    }
+    if(data.settings) await metaPut('settings', Object.assign({}, data.settings, {gdriveClientId:settings.gdriveClientId, gdriveFileId:settings.gdriveFileId}));
+    await metaPut('seeded', true);
+    await reloadCache(); await seedAssetTypesIfEmpty(); await reloadCache();
+    applyTheme(settings.theme||'day'); closeSheet(); render(); toast('Restored from Drive');
+  }catch(err){ toast('Drive restore failed'); }
+}
+async function wipeAll(){
+  if(!confirm('Erase everything on this device? Export first if unsure.')) return;
+  for(const s of STORES){ for(const row of cache[s]) await idbDel(s,row.id); }
+  await metaPut('seeded', false);
+  await seedIfNeeded(); await reloadCache(); await seedAssetTypesIfEmpty(); await reloadCache();
+  closeSheet(); render(); toast('Data erased');
+}
+
+function openCategoryManager(){
+  const rows = cache.categories.slice().sort((a,b)=>(a.kind).localeCompare(b.kind)||(a.order||0)-(b.order||0));
+  openSheet(`
+    <h2>Categories &amp; budgets</h2>
+    <div class="inline-add">
+      <input id="ncName" placeholder="New category name">
+      <select id="ncKind" style="max-width:120px"><option value="expense">Expense</option><option value="income">Income</option><option value="transfer">Transfer</option></select>
+      <button class="btn sm" id="ncAdd">Add</button>
+    </div>
+    <div class="card tight" style="margin-top:12px; max-height:52vh; overflow:auto">
+      ${rows.map(c=>`<div class="row" style="flex-wrap:wrap">
+        <div class="ic" style="background:${c.color}22">${c.icon}</div>
+        <div class="rmain tappable" data-editc="${c.id}" style="cursor:pointer"><div class="rtitle">${esc(c.name)}</div>
+          <div class="rsub">${c.kind} · ${c.class}${c.priority?' · '+PRIORITY_LABEL[c.priority]:''}${c.isRoutine?' · routine':''}${c.isFavourite?' · ★':''}</div></div>
+        <button class="btn sm" data-favc="${c.id}">${c.isFavourite?'★':'☆'}</button>
+        <button class="btn sm" data-rtc="${c.id}">${c.isRoutine?'R':'r'}</button>
+        <button class="btn sm danger" data-delc="${c.id}">✕</button>
+        ${c.kind!=='income'?`<div style="flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap">
+          <span class="lbl" style="margin:0">Class</span>
+          <select data-clsc="${c.id}" style="max-width:120px;padding:6px 8px">
+            ${['need','want','saving','debt','na'].map(k=>`<option ${c.class===k?'selected':''}>${k}</option>`).join('')}
+          </select>
+          <span class="lbl" style="margin:0">Priority</span>
+          <select data-pric="${c.id}" style="max-width:120px;padding:6px 8px">
+            ${['','mandate','need','want','wish','extra','invest'].map(k=>`<option value="${k}" ${(c.priority||'')===k?'selected':''}>${PRIORITY_LABEL[k]}</option>`).join('')}
+          </select>
+        </div>`:''}
+        ${c.kind==='expense'?`<div style="flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:6px">
+          <span class="lbl" style="margin:0">Budget/mo ₹</span>
+          <input data-budc="${c.id}" inputmode="decimal" value="${c.monthlyBudget?(c.monthlyBudget/100):''}" placeholder="0" style="max-width:120px;padding:6px 8px">
+        </div>`:''}
+      </div>`).join('')}
+    </div>
+    <p class="hintline">Tap a name to rename / recolour. ★ = quick-pick on Add. R = routine checklist.</p>
+  `);
+  $('#ncAdd').onclick = async ()=>{
+    const name = $('#ncName').value.trim(); if(!name) return;
+    await idbPut('categories', {id:uid(), name, kind:$('#ncKind').value, class:'na', priority:'', isRoutine:false, isFavourite:false, icon:'•', color:'#8b938d', order:99, monthlyBudget:0});
+    await reloadCache(); openCategoryManager();
+  };
+  $$('[data-editc]').forEach(el=> el.onclick = ()=> openCategorySheet(catById(el.dataset.editc)));
+  $$('[data-favc]').forEach(b=> b.onclick = async ()=>{ const c=catById(b.dataset.favc); c.isFavourite=!c.isFavourite; await idbPut('categories',c); await reloadCache(); openCategoryManager(); });
+  $$('[data-rtc]').forEach(b=> b.onclick = async ()=>{ const c=catById(b.dataset.rtc); c.isRoutine=!c.isRoutine; await idbPut('categories',c); await reloadCache(); openCategoryManager(); });
+  $$('[data-budc]').forEach(inp=> inp.onchange = async ()=>{ const c=catById(inp.dataset.budc); c.monthlyBudget=parseAmount(inp.value); await idbPut('categories',c); await reloadCache(); toast('Budget set'); });
+  $$('[data-clsc]').forEach(sel=> sel.onchange = async ()=>{ const c=catById(sel.dataset.clsc); c.class=sel.value; await idbPut('categories',c); await reloadCache(); openCategoryManager(); toast('Class updated'); });
+  $$('[data-pric]').forEach(sel=> sel.onchange = async ()=>{ const c=catById(sel.dataset.pric); c.priority=sel.value; await idbPut('categories',c); await reloadCache(); openCategoryManager(); toast('Priority updated'); });
+  $$('[data-delc]').forEach(b=> b.onclick = async ()=>{
+    if(cache.transactions.some(t=>splitsOf(t).some(s=>s.categoryId===b.dataset.delc))) return toast('In use — cannot delete');
+    await idbDel('categories', b.dataset.delc); await reloadCache(); openCategoryManager();
+  });
+}
+const CAT_COLORS = ['#1f7a54','#2f6b8a','#3f4fa0','#5a3f8f','#7a3f8f','#b04a7a','#a3384c','#b0472e','#b07d1f','#7a5230','#5a7a2f','#2f8a8a','#45526e','#5a635e','#8b938d'];
+const CATEGORY_ICONS = ['🍽️','🍿','☕','🍕','🛒','🏠','💡','🚰','📶','⛽','🧹','📚','💊','🛡️','📺','🛍️','🎬','✈️','🎀','🏦','📆','💳','🐖','💼','🧾','📈','↩️','🎁','🪔','🪙','🌾','₿','📦','🎯','🤝','📥','🔔','⚙️','🚗','🏥','📱','🐾','🎓','❓'];
+const APP_VERSION = 24;
+const APP_CHANGELOG = [
+  {v:24, date:'2026-10-05', notes:['"Close app" button in Settings with a confirmation prompt','Warns before accidentally closing the tab/app with a native leave-site prompt']},
+  {v:23, date:'2026-10-05', notes:['Inline Priority dropdown in the category list (next to Class)','Inline "Mark settled / Reopen" button for loans in the People tab']},
+  {v:22, date:'2026-10-05', notes:['Inline Class (Need/Want/Saving/Debt) dropdown right in the category list — no need to open a separate edit screen just to change it']},
+  {v:21, date:'2026-10-05', notes:['Fixed: Android back button could close out of an unsaved transaction without asking','Added this "What\'s new" changelog']},
+  {v:20, date:'2026-10-05', notes:['Manual "Check for updates" button in Settings']},
+  {v:19, date:'2026-10-05', notes:['Confirm before discarding an unsaved transaction','Snacks category','Gold Chit / Money Chit asset types (replacing the old generic Chit fund)','Icon picker for custom categories']},
+  {v:18, date:'2026-10-03', notes:['Home-screen "Add expense" quick shortcut']},
+  {v:17, date:'2026-10-03', notes:['Voice note dictation on transactions','PIN / biometric app lock']},
+  {v:16, date:'2026-10-03', notes:['Note field added to Credit cards, Savings goals, Fixed assets, Recurring items']},
+  {v:15, date:'2026-10-03', notes:['Note field added to Accounts']},
+  {v:14, date:'2026-10-03', notes:['Yearly recurring items','Planned Expenses report (year-on-year / month-on-month)']},
+  {v:13, date:'2026-10-03', notes:['Split one transaction across multiple categories','CSV export of transactions']},
+  {v:12, date:'2026-10-03', notes:['"Update ready" prompt when a new version has installed']},
+  {v:11, date:'2026-10-03', notes:['Custom tags on transactions','Net worth trend chart','Chit fund asset type']},
+  {v:10, date:'2026-10-03', notes:['Transaction search','Loan repayment due-date reminders']},
+  {v:9,  date:'2026-10-03', notes:['Printable period statement','Receipt photo attachments','Manual Google Drive backup/restore']},
+  {v:8,  date:'2026-10-02', notes:['"Share backup" button (send the backup file via Gmail or any app)']},
+  {v:7,  date:'2026-10-02', notes:['Backup reminder','Bank statement CSV import','Due-bill browser notifications']},
+  {v:6,  date:'2026-10-02', notes:['Add a credit card or a custom category without leaving the Add-transaction screen']},
+  {v:5,  date:'2026-10-02', notes:['Mandate / Need / Want / Wish / Extra spend-priority tag on categories']},
+  {v:4,  date:'2026-08-30', notes:['Categories fully editable (rename, icon, colour)']},
+  {v:3,  date:'2026-08-30', notes:['Asset types for Holdings: Stocks, Mutual Funds, Gold, Land, FD/RD, Crypto, custom types']},
+  {v:2,  date:'2026-08-30', notes:['Credit cards & statements','Recurring bills & routines','Budgets','Savings goals','Calendar heatmap + 6-month trend in Reports']},
+  {v:1,  date:'2026-08-30', notes:['First release: accounts, categories, transactions, net worth, JSON export/import']},
+];
+function openCategorySheet(c){
+  if(!c) return;
+  openSheet(`
+    <h2>Edit category</h2>
+    <div class="btnrow">
+      <label class="fld" style="flex:2"><span class="lbl">Name</span><input id="ceName" value="${esc(c.name)}"></label>
+      <label class="fld" style="flex:1"><span class="lbl">Icon</span><input id="ceIcon" value="${esc(c.icon)}" maxlength="2"></label>
+    </div>
+    <div class="lbl">Pick an icon (or type your own above)</div>
+    <div class="chips" id="ceIcons" style="margin-bottom:14px">
+      ${CATEGORY_ICONS.map(ic=>`<button class="chip" data-icon="${ic}">${ic}</button>`).join('')}
+    </div>
+    <label class="fld"><span class="lbl">Class (for the Needs / Wants / Savings split)</span><select id="ceClass">
+      ${['need','want','saving','debt','na'].map(k=>`<option ${c.class===k?'selected':''}>${k}</option>`).join('')}</select></label>
+    <label class="fld"><span class="lbl">Priority (Mandate / Need / Want / Wish / Extra)</span><select id="cePriority">
+      ${['','mandate','need','want','wish','extra','invest'].map(k=>`<option value="${k}" ${(c.priority||'')===k?'selected':''}>${PRIORITY_LABEL[k]}</option>`).join('')}</select></label>
+    <div class="lbl">Colour</div>
+    <div class="chips" id="ceColors" style="margin-bottom:14px">
+      ${CAT_COLORS.map(col=>`<button class="chip" data-col="${col}" style="border-color:${col};${c.color===col?`background:${col};color:#fff`:''}"><span style="width:12px;height:12px;border-radius:3px;background:${col};display:inline-block"></span></button>`).join('')}
+    </div>
+    <button class="btn primary wide" id="ceSave">Save</button>
+  `);
+  let color = c.color;
+  $('#ceIcons').onclick = e=>{ const b=e.target.closest('button'); if(!b) return; $('#ceIcon').value = b.dataset.icon; };
+  $('#ceColors').onclick = e=>{ const b=e.target.closest('button'); if(!b) return; color=b.dataset.col;
+    $$('#ceColors button').forEach(x=>{ const on=x.dataset.col===color; x.style.background=on?color:''; x.style.color=on?'#fff':''; }); };
+  $('#ceSave').onclick = async ()=>{
+    c.name = $('#ceName').value.trim() || c.name;
+    c.icon = $('#ceIcon').value.trim() || c.icon;
+    c.class = $('#ceClass').value;
+    c.priority = $('#cePriority').value;
+    c.color = color;
+    await idbPut('categories', c); await reloadCache(); closeSheet(); openCategoryManager(); toast('Saved');
+  };
+}
+
+/* ============================================================
+   8. Boot + navigation
+   ============================================================ */
+$('#tabbar').addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  if(btn.dataset.tab==='add'){ openAddSheet(); return; }
+  currentTab = btn.dataset.tab;
+  render();
+  window.scrollTo(0,0);
+});
+$('#btnSettings').addEventListener('click', openSettings);
+$('#btnSearch').addEventListener('click', openSearchSheet);
+function openSearchSheet(){
+  openSheet(`
+    <h2>Search transactions</h2>
+    <label class="fld"><span class="lbl">Text (note or category)</span><input id="sqText" placeholder="e.g. swiggy, rent"></label>
+    <div class="btnrow">
+      <label class="fld" style="flex:1"><span class="lbl">From</span><input type="date" id="sqFrom"></label>
+      <label class="fld" style="flex:1"><span class="lbl">To</span><input type="date" id="sqTo" value="${todayISO()}"></label>
+    </div>
+    <div class="btnrow">
+      <label class="fld" style="flex:1"><span class="lbl">Min ₹</span><input id="sqMin" inputmode="decimal"></label>
+      <label class="fld" style="flex:1"><span class="lbl">Max ₹</span><input id="sqMax" inputmode="decimal"></label>
+    </div>
+    <div class="btnrow">
+      <label class="fld" style="flex:1"><span class="lbl">Type</span><select id="sqKind">
+        <option value="">All</option><option value="expense">Expense</option><option value="income">Income</option><option value="transfer">Transfer</option>
+      </select></label>
+      <label class="fld" style="flex:1"><span class="lbl">Tag</span><input id="sqTag" placeholder="e.g. goa" list="tagList"></label>
+    </div>
+    <datalist id="tagList">${allTags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+    <div class="section-label" id="sqCount">Type to search</div>
+    <div class="card tight" id="sqResults" style="max-height:48vh;overflow:auto"></div>
+  `);
+  const run = ()=>{
+    const text = $('#sqText').value.trim().toLowerCase();
+    const from = $('#sqFrom').value, to = $('#sqTo').value;
+    const min = parseAmount($('#sqMin').value), max = parseAmount($('#sqMax').value);
+    const kind = $('#sqKind').value;
+    const tagQ = $('#sqTag').value.trim().toLowerCase();
+    let results = cache.transactions.filter(t=>{
+      if(kind && t.kind!==kind) return false;
+      if(from && t.date<from) return false;
+      if(to && t.date>to) return false;
+      if(min>0 && t.amount<min) return false;
+      if(max>0 && t.amount>max) return false;
+      if(tagQ && !(t.tags||[]).some(tg=>tg.toLowerCase().includes(tagQ))) return false;
+      if(text){
+        const catNames = splitsOf(t).map(s=>{ const sc=catById(s.categoryId); return sc?sc.name:''; }).join(' ');
+        const hay = ((t.note||'')+' '+catNames).toLowerCase();
+        if(!hay.includes(text)) return false;
+      }
+      return true;
+    });
+    results.sort((a,b)=>(b.date+b.createdAt).localeCompare(a.date+a.createdAt));
+    const spent = results.filter(t=>t.kind==='expense').reduce((s,t)=>s+t.amount,0);
+    $('#sqCount').textContent = results.length + ' result' + (results.length===1?'':'s') + (spent? ' · ' + money(spent) + ' spent' : '');
+    $('#sqResults').innerHTML = results.slice(0,200).map(txRow).join('') || '<div class="empty">No matches</div>';
+    wireTxRows();
+  };
+  ['sqText','sqFrom','sqTo','sqMin','sqMax','sqTag'].forEach(id=> $('#'+id).oninput = run);
+  $('#sqKind').onchange = run;
+  run();
+}
+
+/* ============================================================
+   9. App lock (PIN + optional biometric)
+   ============================================================ */
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function showLockScreen(){
+  $('#lockScreen').style.display = 'flex';
+  $('.app').style.display = 'none';
+  $('#tabbar').style.display = 'none';
+  $('#lockPinInput').value = ''; $('#lockMsg').textContent = '';
+  $('#lockUnlockBtn').onclick = tryPinUnlock;
+  $('#lockPinInput').onkeydown = e=>{ if(e.key==='Enter') tryPinUnlock(); };
+  if(settings.lockCredId && window.PublicKeyCredential){
+    $('#lockBioBtn').style.display = 'block';
+    $('#lockBioBtn').onclick = tryBiometricUnlock;
+    tryBiometricUnlock();
+  } else {
+    $('#lockBioBtn').style.display = 'none';
+    setTimeout(()=> $('#lockPinInput').focus(), 100);
+  }
+}
+async function tryPinUnlock(){
+  const hash = await sha256Hex($('#lockPinInput').value.trim());
+  if(hash === settings.lockPinHash) unlockApp();
+  else { $('#lockMsg').textContent = 'Wrong PIN'; $('#lockPinInput').value=''; }
+}
+async function tryBiometricUnlock(){
+  try{
+    const credIdBytes = Uint8Array.from(atob(settings.lockCredId), c=>c.charCodeAt(0));
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const assertion = await navigator.credentials.get({ publicKey: {
+      challenge, allowCredentials:[{id:credIdBytes, type:'public-key'}], userVerification:'required', timeout:60000
+    }});
+    if(assertion) unlockApp();
+  }catch(err){ /* cancelled or failed — stay locked, PIN still works */ }
+}
+function unlockApp(){
+  $('#lockScreen').style.display = 'none';
+  $('.app').style.display = '';
+  $('#tabbar').style.display = '';
+  $('#lockPinInput').value = '';
+  runPendingShortcutAction();
+}
+let pendingShortcutAction = new URLSearchParams(location.search).get('action');
+if(pendingShortcutAction) history.replaceState(null, '', location.pathname + location.hash);
+function runPendingShortcutAction(){
+  if(pendingShortcutAction==='add-expense'){ openAddSheet({kind:'expense'}); }
+  pendingShortcutAction = null;
+}
+function openPinSetupSheet(){
+  openSheet(`
+    <h2>Set a PIN</h2>
+    <p class="hintline">4–6 digits. You'll need this to open the app each time.</p>
+    <label class="fld"><span class="lbl">New PIN</span><input id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="••••"></label>
+    <label class="fld"><span class="lbl">Confirm PIN</span><input id="pinConfirm" type="password" inputmode="numeric" maxlength="6" placeholder="••••"></label>
+    <button class="btn primary wide" id="pinSave">Save PIN</button>
+  `);
+  $('#pinSave').onclick = async ()=>{
+    const p1 = $('#pinNew').value.trim(), p2 = $('#pinConfirm').value.trim();
+    if(p1.length<4 || p1.length>6 || !/^\d+$/.test(p1)) return toast('PIN must be 4–6 digits');
+    if(p1!==p2) return toast('PINs do not match');
+    await saveSettings({lockEnabled:true, lockPinHash: await sha256Hex(p1)});
+    closeSheet(); openSettings(); toast('App lock enabled');
+  };
+}
+function openPinChangeSheet(){
+  openSheet(`
+    <h2>Change PIN</h2>
+    <label class="fld"><span class="lbl">Current PIN</span><input id="pinCur" type="password" inputmode="numeric" maxlength="6"></label>
+    <label class="fld"><span class="lbl">New PIN</span><input id="pinNew" type="password" inputmode="numeric" maxlength="6"></label>
+    <label class="fld"><span class="lbl">Confirm new PIN</span><input id="pinConfirm" type="password" inputmode="numeric" maxlength="6"></label>
+    <button class="btn primary wide" id="pinSave">Save</button>
+  `);
+  $('#pinSave').onclick = async ()=>{
+    const curHash = await sha256Hex($('#pinCur').value.trim());
+    if(curHash !== settings.lockPinHash) return toast('Current PIN is wrong');
+    const p1 = $('#pinNew').value.trim(), p2 = $('#pinConfirm').value.trim();
+    if(p1.length<4 || p1.length>6 || !/^\d+$/.test(p1)) return toast('PIN must be 4–6 digits');
+    if(p1!==p2) return toast('PINs do not match');
+    await saveSettings({lockPinHash: await sha256Hex(p1)});
+    closeSheet(); openSettings(); toast('PIN changed');
+  };
+}
+function openPinDisableSheet(){
+  openSheet(`
+    <h2>Disable app lock</h2>
+    <label class="fld"><span class="lbl">Enter current PIN</span><input id="pinCheck" type="password" inputmode="numeric" maxlength="6"></label>
+    <button class="btn danger wide" id="pinOff">Disable</button>
+  `);
+  $('#pinOff').onclick = async ()=>{
+    const hash = await sha256Hex($('#pinCheck').value.trim());
+    if(hash !== settings.lockPinHash) return toast('Wrong PIN');
+    await saveSettings({lockEnabled:false, lockPinHash:'', lockCredId:''});
+    closeSheet(); openSettings(); toast('App lock disabled');
+  };
+}
+async function enableBiometricUnlock(){
+  try{
+    const available = window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+    if(!available) return toast('Biometric unlock not available on this device');
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge, rp:{name:'Leo Finance'},
+      user:{ id: crypto.getRandomValues(new Uint8Array(16)), name:'leo-finance-user', displayName:'Leo Finance' },
+      pubKeyCredParams:[{type:'public-key', alg:-7}],
+      authenticatorSelection:{ authenticatorAttachment:'platform', userVerification:'required' },
+      timeout:60000
+    }});
+    if(!cred) return toast('Could not set up biometric unlock');
+    const rawId = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+    await saveSettings({lockCredId: rawId});
+    toast('Biometric unlock enabled'); openSettings();
+  }catch(err){ toast('Could not set up biometric unlock'); }
+}
+async function disableBiometricUnlock(){
+  await saveSettings({lockCredId:''}); openSettings(); toast('Biometric unlock removed');
+}
+
+async function checkForUpdate(){
+  if(!('serviceWorker' in navigator)) return toast('Not supported in this browser');
+  const reg = await navigator.serviceWorker.getRegistration();
+  if(!reg) return toast('No service worker registered yet');
+  toast('Checking for updates…');
+  let foundUpdate = false;
+  const onUpdateFound = ()=>{ foundUpdate = true; };
+  reg.addEventListener('updatefound', onUpdateFound);
+  try{ await reg.update(); }catch(err){}
+  reg.removeEventListener('updatefound', onUpdateFound);
+  setTimeout(()=>{ if(!foundUpdate) toast('You already have the latest version'); }, 800);
+}
+function openChangelogSheet(){
+  openSheet(`
+    <h2>What's new</h2>
+    <div class="card tight" style="max-height:60vh;overflow:auto">
+      ${APP_CHANGELOG.map(e=>`<div class="row" style="flex-wrap:wrap;align-items:flex-start">
+        <div class="rmain">
+          <div class="rtitle">v${e.v} <span class="faint" style="font-weight:400">· ${fmtDay(e.date)}</span></div>
+          <div class="rsub"><ul style="margin:4px 0 0; padding-left:18px">${e.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>
+        </div>
+      </div>`).join('')}
+    </div>
+  `);
+}
+
+(function(){
+  var __intentionalClose = false;
+  window.addEventListener('beforeunload', function(e){
+    if (__intentionalClose) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
+  window.__confirmAppClose = function(){
+    if (confirm('Close Leo-Finance? Your data is already saved automatically.')) {
+      __intentionalClose = true;
+      window.close();
+    }
+  };
+})();
+
+(async function boot(){
+  try{
+    await openDB();
+    await seedIfNeeded();
+    await reloadCache();
+    await migratePrioritiesIfNeeded();
+    await migrateSnackCategoryIfNeeded();
+    await seedAssetTypesIfEmpty();
+    await migrateChitTypesV2IfNeeded();
+    await snapshotNetWorthIfNeeded();
+    lastExportAt = await metaGet('lastExport');
+    checkDueNotifications();
+    await processRecurring();
+    applyTheme(settings.theme || localStorage.getItem('leofin-theme') || 'day');
+    render();
+    if(settings.lockEnabled) showLockScreen(); else runPendingShortcutAction();
+  }catch(err){
+    view.innerHTML = `<div class="card"><h3>Could not start</h3><p class="view-sub">${esc(err.message||err)}</p>
+      <p>This app needs IndexedDB. If you're in a private window, try a normal one.</p></div>`;
+  }
+  if('serviceWorker' in navigator){
+    try{
+      await navigator.serviceWorker.register('sw.js');
+      let refreshed = false;
+      navigator.serviceWorker.addEventListener('controllerchange', ()=>{
+        if(refreshed) return; refreshed = true;
+        toast('Update ready', 'Reload', ()=> location.reload());
+      });
+    }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
