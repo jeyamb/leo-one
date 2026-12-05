@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9822b">
+<meta name="description" content="Leo-Focus — office notes where daily targets cascade up through sprint, quarter and end-goal targets.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Leo-Focus</title>
+<style>
+:root{
+  --bg:#f6f5f1; --bg-2:#fffdf9; --panel:#ffffff; --ink:#2b2a26; --ink-soft:#615d54;
+  --line:#e5e0d3; --accent:#d9822b; --accent-ink:#fff;
+  --chip:#f3ede2; --chip-ink:#8a5a1f; --good:#3f9142; --good-bg:#e7f3e7;
+  --warn:#c94f4f; --warn-bg:#fbeaea; --mid:#c98a2f; --mid-bg:#f7edd9;
+  --shadow:0 1px 3px rgba(40,35,25,.08),0 8px 24px rgba(40,35,25,.06);
+  --maxw:52rem;
+}
+[data-theme="dark"]{
+  --bg:#181a1d; --bg-2:#1f2226; --panel:#23272c; --ink:#e6e4df; --ink-soft:#a7a49c;
+  --line:#333941; --accent:#e79a4c; --accent-ink:#181a1d;
+  --chip:#2c2620; --chip-ink:#e0b27a; --good:#6fbf73; --good-bg:#1c2b1e;
+  --warn:#e08080; --warn-bg:#332020; --mid:#e0ac5c; --mid-bg:#332a1a;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--accent); text-decoration:none}
+button{font:inherit}
+input,textarea,select{font:inherit; color:inherit}
+
+.app{display:flex; min-height:100vh}
+.sidebar{
+  width:15.5rem; flex:0 0 15.5rem; background:var(--bg-2); border-right:1px solid var(--line);
+  position:sticky; top:0; height:100vh; overflow-y:auto; padding:1rem .6rem 4rem;
+}
+.side-head{display:flex; align-items:center; gap:.6rem; padding:.4rem .6rem 1.1rem}
+.side-head .logo{
+  width:2.1rem;height:2.1rem;border-radius:50%;flex:0 0 2.1rem;
+  background:radial-gradient(circle at center, var(--bg-2) 0 18%, var(--accent) 20% 34%, var(--bg-2) 36% 52%, var(--accent) 54% 100%);
+  border:1px solid var(--line);
+}
+.side-head b{font-size:1.05rem}
+.side-head small{display:block; color:var(--ink-soft); font-size:.74rem; font-weight:500}
+
+nav.tabs{display:flex; flex-direction:column; gap:.15rem; font-size:.92rem}
+nav.tabs button{
+  display:flex; align-items:center; gap:.6rem; width:100%; text-align:left; background:none; border:0;
+  color:var(--ink); padding:.55rem .65rem; border-radius:.55rem; cursor:pointer; font-weight:600;
+}
+nav.tabs button:hover{background:var(--chip)}
+nav.tabs button.on{background:var(--accent); color:var(--accent-ink)}
+nav.tabs button .ico{width:1.1rem; text-align:center; opacity:.85}
+nav.tabs .sep{height:1px; background:var(--line); margin:.6rem .3rem}
+
+.main{flex:1; min-width:0; display:flex; flex-direction:column}
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:.6rem;
+  padding:.6rem 1rem; background:color-mix(in srgb, var(--bg-2) 90%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+}
+.topbar .spacer{flex:1}
+.icon-btn{
+  border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer;
+  width:2.2rem; height:2.2rem; border-radius:.6rem; display:grid; place-items:center; font-size:1rem;
+}
+.icon-btn:hover{border-color:var(--accent); color:var(--accent)}
+.crumb{font-size:.86rem; color:var(--ink-soft); display:flex; align-items:center; gap:.35rem; flex-wrap:wrap}
+.crumb b{color:var(--ink); font-weight:700}
+.crumb .sep{opacity:.5}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:1.6rem 1.2rem 6rem; width:100%}
+.wrap h1{font-size:1.55rem; margin:.1rem 0 .9rem; letter-spacing:-.01em}
+.wrap h2{font-size:1.05rem; margin:1.6rem 0 .6rem}
+
+.banner{
+  display:flex; align-items:center; gap:.6rem; background:var(--mid-bg); color:var(--mid);
+  border:1px solid var(--mid); border-radius:.7rem; padding:.65rem .9rem; margin-bottom:1rem; font-size:.88rem;
+}
+.banner button{margin-left:auto; background:var(--mid); color:#fff; border:0; border-radius:.4rem; padding:.3rem .7rem; cursor:pointer; font-size:.82rem; font-weight:600}
+
+.card{background:var(--panel); border:1px solid var(--line); border-radius:.85rem; padding:1.1rem 1.2rem; box-shadow:var(--shadow); margin-bottom:1rem}
+.card h3{margin:0 0 .5rem; font-size:.98rem}
+.card-muted{color:var(--ink-soft); font-size:.85rem}
+
+.list{display:flex; flex-direction:column; gap:.6rem}
+.item-card{background:var(--panel); border:1px solid var(--line); border-radius:.75rem; padding:.9rem 1rem; box-shadow:var(--shadow); cursor:pointer}
+.item-card:hover{border-color:var(--accent)}
+.item-card .row1{display:flex; align-items:center; gap:.6rem}
+.item-card .title{font-weight:700; flex:1}
+.item-card .meta{color:var(--ink-soft); font-size:.8rem; margin-top:.2rem}
+.item-card.archived{opacity:.55}
+
+.pbar{height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:.5rem}
+.pbar span{display:block; height:100%; background:var(--good)}
+.pbar.mid span{background:var(--mid)}
+.pct{font-size:.76rem; color:var(--ink-soft); margin-top:.25rem}
+
+.taskrow{display:flex; align-items:center; gap:.6rem; padding:.45rem .1rem; border-bottom:1px solid var(--line)}
+.taskrow:last-child{border-bottom:0}
+.taskrow input[type=checkbox]{width:1.05rem; height:1.05rem; accent-color:var(--accent); flex:0 0 auto}
+.taskrow .txt{flex:1}
+.taskrow.done .txt{text-decoration:line-through; color:var(--ink-soft)}
+.taskrow .del{background:none; border:0; color:var(--ink-soft); cursor:pointer; font-size:1rem; padding:.15rem .4rem}
+.taskrow .del:hover{color:var(--warn)}
+
+.addrow{display:flex; gap:.5rem; margin-top:.6rem}
+.addrow input{flex:1; padding:.55rem .7rem; border:1px solid var(--line); border-radius:.55rem; background:var(--bg-2); color:var(--ink)}
+.addrow button, .btn{padding:.55rem .9rem; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); border-radius:.55rem; cursor:pointer; font-weight:600; white-space:nowrap}
+.btn.ghost{background:none; color:var(--ink); border-color:var(--line)}
+.btn.danger{background:var(--warn); border-color:var(--warn); color:#fff}
+.btn.sm{padding:.35rem .6rem; font-size:.82rem}
+
+textarea.notes{width:100%; min-height:5.5rem; padding:.7rem .8rem; border:1px solid var(--line); border-radius:.6rem; background:var(--bg-2); color:var(--ink); resize:vertical}
+.field{margin:.7rem 0}
+.field label{display:block; font-size:.8rem; font-weight:700; color:var(--ink-soft); margin-bottom:.3rem; text-transform:uppercase; letter-spacing:.03em}
+.field input[type=text], .field input[type=date], .field input[type=time], .field select{
+  width:100%; padding:.55rem .7rem; border:1px solid var(--line); border-radius:.55rem; background:var(--bg-2); color:var(--ink);
+}
+
+.tags{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem}
+.tag{background:var(--chip); color:var(--chip-ink); border-radius:99px; padding:.25rem .7rem; font-size:.78rem; font-weight:600; cursor:pointer; border:1px solid transparent}
+.tag button{background:none; border:0; color:inherit; cursor:pointer; margin-left:.3rem; font-weight:700}
+.tag.clickable:hover{border-color:var(--accent)}
+
+.calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:.35rem; margin-top:.6rem}
+.calgrid .dow{text-align:center; font-size:.72rem; color:var(--ink-soft); font-weight:700; text-transform:uppercase}
+.calcell{aspect-ratio:1; border:1px solid var(--line); border-radius:.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; background:var(--panel); font-size:.82rem; gap:.25rem}
+.calcell:hover{border-color:var(--accent)}
+.calcell.empty{visibility:hidden; cursor:default}
+.calcell.today{border-color:var(--accent); border-width:2px}
+.calcell .dot{width:.4rem; height:.4rem; border-radius:50%}
+.dot.good{background:var(--good)} .dot.mid{background:var(--mid)} .dot.none{background:var(--line)}
+
+.switcher{display:flex; align-items:center; gap:.5rem; margin:1rem 0}
+.switcher select{flex:1}
+
+.modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:50; padding:1rem}
+.modal-bg.show{display:flex}
+.modal{background:var(--panel); border-radius:.9rem; padding:1.3rem 1.4rem; max-width:28rem; width:100%; box-shadow:var(--shadow)}
+.modal h3{margin-top:0}
+.modal .row{display:flex; gap:.6rem; justify-content:flex-end; margin-top:1rem}
+
+.empty-state{text-align:center; padding:2.5rem 1rem; color:var(--ink-soft)}
+
+@media(max-width:760px){
+  .sidebar{position:fixed; left:0; top:0; bottom:0; z-index:40; transform:translateX(-100%); transition:transform .2s; box-shadow:var(--shadow)}
+  .sidebar.open{transform:translateX(0)}
+  .menu-btn{display:grid !important}
+}
+.menu-btn{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <div class="logo"></div>
+      <div><b>Leo-Focus</b><small>Work target cascade</small></div>
+    </div>
+    <nav class="tabs" id="navtabs"></nav>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" title="Menu">≡</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button>
+    </div>
+    <div class="wrap" id="view"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- storage ---------- */
+var KEY = "leoFocusDB_v1";
+function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function pad(n){ return n<10 ? "0"+n : ""+n; }
+function dstr(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function todayStr(){ return dstr(new Date()); }
+function fmtDate(s){
+  var p=s.split("-"); var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+}
+
+function seed(){
+  var g1=uid(), q1=uid(), s1=uid();
+  var db={
+    version:1,
+    goals:[{id:g1,title:"Get promoted to Senior Engineer by end of FY26",notes:"",archived:false,createdAt:todayStr()}],
+    quarters:[{id:q1,goalId:g1,title:"Own and ship the payments migration project",period:"Q3 2026",notes:"",archived:false,createdAt:todayStr()}],
+    sprints:[{id:s1,quarterId:q1,title:"Complete API integration testing for payments module",startDate:todayStr(),endDate:todayStr(),notes:"",archived:false,createdAt:todayStr()}],
+    days:{},
+    settings:{theme:"day",currentSprintId:s1,reminders:{enabled:false,dailyTime:"09:30",eodTime:"17:30"},lastFired:{}}
+  };
+  return db;
+}
+
+var DB = load();
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return seed();
+    var d = JSON.parse(raw);
+    if(!d.settings) d.settings={theme:"day",currentSprintId:null,reminders:{enabled:false,dailyTime:"09:30",eodTime:"17:30"},lastFired:{}};
+    if(!d.settings.reminders) d.settings.reminders={enabled:false,dailyTime:"09:30",eodTime:"17:30"};
+    if(!d.settings.lastFired) d.settings.lastFired={};
+    return d;
+  }catch(e){ return seed(); }
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(DB)); }
+
+/* ---------- data helpers ---------- */
+function byId(arr,id){ for(var i=0;i<arr.length;i++) if(arr[i].id===id) return arr[i]; return null; }
+function getDay(date){
+  if(!DB.days[date]) DB.days[date]={date:date,sprintId:DB.settings.currentSprintId,tasks:[],notes:"",tags:[],eodReview:null};
+  return DB.days[date];
+}
+function sprintsForQuarter(qid){ return DB.sprints.filter(function(s){return s.quarterId===qid;}); }
+function quartersForGoal(gid){ return DB.quarters.filter(function(q){return q.goalId===gid;}); }
+function daysForSprint(sid){ var out=[]; for(var k in DB.days) if(DB.days[k].sprintId===sid) out.push(DB.days[k]); return out; }
+function tasksForSprint(sid){ var out=[]; daysForSprint(sid).forEach(function(d){ out=out.concat(d.tasks); }); return out; }
+function tasksForQuarter(qid){ var out=[]; sprintsForQuarter(qid).forEach(function(s){ out=out.concat(tasksForSprint(s.id)); }); return out; }
+function tasksForGoal(gid){ var out=[]; quartersForGoal(gid).forEach(function(q){ out=out.concat(tasksForQuarter(q.id)); }); return out; }
+function pct(tasks){ if(!tasks.length) return null; return Math.round(100*tasks.filter(function(t){return t.done;}).length/tasks.length); }
+function chainFor(sprintId){
+  var s=byId(DB.sprints,sprintId); if(!s) return {s:null,q:null,g:null};
+  var q=byId(DB.quarters,s.quarterId);
+  var g=q?byId(DB.goals,q.goalId):null;
+  return {s:s,q:q,g:g};
+}
+function allTags(){
+  var set={};
+  for(var k in DB.days) DB.days[k].tags.forEach(function(t){ set[t]=(set[t]||0)+1; });
+  return set;
+}
+
+/* ---------- nav ---------- */
+var TABS = [
+  {id:"day", label:"Today", ico:"◎"},
+  {id:"sprints", label:"Sprints", ico:"▤"},
+  {id:"quarters", label:"Quarters", ico:"▦"},
+  {id:"goals", label:"Goals", ico:"★"},
+  {id:"calendar", label:"Calendar", ico:"▦"},
+  {id:"tags", label:"Tags", ico:"#"},
+  {id:"settings", label:"Settings", ico:"⚙"}
+];
+var state = { view:"day", params:{date:todayStr()}, calMonth:new Date() };
+
+function navigate(view, params){
+  state.view=view; state.params=params||{};
+  if(view==="day" && !state.params.date) state.params.date=todayStr();
+  render();
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo(0,0);
+}
+
+function renderNav(){
+  var el=document.getElementById("navtabs");
+  var html="";
+  TABS.forEach(function(t){
+    var on = (state.view===t.id) || (t.id==="day" && state.view==="day");
+    html += '<button data-nav="'+t.id+'" class="'+(on?"on":"")+'"><span class="ico">'+t.ico+'</span>'+t.label+'</button>';
+  });
+  el.innerHTML=html;
+}
+
+function renderCrumb(){
+  var el=document.getElementById("crumb");
+  if(state.view==="day"){
+    var day=getDay(state.params.date);
+    var chain=chainFor(day.sprintId);
+    var parts=[];
+    if(chain.g) parts.push(esc(chain.g.title));
+    if(chain.q) parts.push(esc(chain.q.title));
+    if(chain.s) parts.push("<b>"+esc(chain.s.title)+"</b>");
+    el.innerHTML = parts.length ? parts.join(' <span class="sep">›</span> ') : '<span class="card-muted">No sprint linked yet — set one in Settings or Sprints</span>';
+  } else {
+    el.innerHTML="";
+  }
+}
+
+/* ---------- render root ---------- */
+function render(){
+  renderNav(); renderCrumb();
+  var v=document.getElementById("view");
+  if(state.view==="day") v.innerHTML=viewDay(state.params.date);
+  else if(state.view==="sprints") v.innerHTML=viewSprints();
+  else if(state.view==="sprintDetail") v.innerHTML=viewSprintDetail(state.params.id);
+  else if(state.view==="quarters") v.innerHTML=viewQuarters();
+  else if(state.view==="quarterDetail") v.innerHTML=viewQuarterDetail(state.params.id);
+  else if(state.view==="goals") v.innerHTML=viewGoals();
+  else if(state.view==="goalDetail") v.innerHTML=viewGoalDetail(state.params.id);
+  else if(state.view==="calendar") v.innerHTML=viewCalendar();
+  else if(state.view==="tags") v.innerHTML=viewTags(state.params.tag);
+  else if(state.view==="settings") v.innerHTML=viewSettings();
+}
+
+function esc(s){ return (s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+/* ---------- Today / Day view ---------- */
+function viewDay(date){
+  var day=getDay(date);
+  var isToday = date===todayStr();
+  var h = '<h1>'+(isToday?"Today — ":"")+fmtDate(date)+'</h1>';
+
+  h += bannerHtml(date);
+
+  h += '<div class="card"><h3>Daily target</h3>';
+  h += '<div id="taskList">'+day.tasks.map(function(t){
+    return '<div class="taskrow '+(t.done?"done":"")+'"><input type="checkbox" data-act="toggleTask" data-id="'+t.id+'" '+(t.done?"checked":"")+'><div class="txt">'+esc(t.text)+'</div><button class="del" data-act="delTask" data-id="'+t.id+'">✕</button></div>';
+  }).join("") + '</div>';
+  if(!day.tasks.length) h += '<div class="card-muted">No targets set yet — add 1-3 things that matter most today.</div>';
+  h += '<div class="addrow"><input type="text" id="newTask" placeholder="Add a target for today…"><button class="btn" data-act="addTask">Add</button></div>';
+  h += '</div>';
+
+  h += '<div class="card"><h3>Sprint this belongs to</h3><select id="daySprintSel" data-act="setDaySprint">';
+  h += '<option value="">— unlinked —</option>';
+  DB.sprints.forEach(function(s){
+    h += '<option value="'+s.id+'" '+(day.sprintId===s.id?"selected":"")+'>'+esc(s.title)+'</option>';
+  });
+  h += '</select></div>';
+
+  h += '<div class="card"><h3>Notes</h3><textarea class="notes" id="dayNotes" data-act="dayNotes">'+esc(day.notes)+'</textarea></div>';
+
+  h += '<div class="card"><h3>Tags</h3><div class="tags" id="dayTags">'+day.tags.map(function(t){
+    return '<span class="tag">'+esc(t)+'<button data-act="delTag" data-tag="'+esc(t)+'">✕</button></span>';
+  }).join("")+'</div>';
+  h += '<div class="addrow"><input type="text" id="newTag" placeholder="Add a tag (e.g. meeting, project-x)…"><button class="btn" data-act="addTag">Add</button></div></div>';
+
+  h += '<div class="card"><h3>End-of-day review</h3>';
+  if(day.eodReview){
+    h += '<div class="field"><label>What moved the needle</label><div>'+esc(day.eodReview.wentWell)+'</div></div>';
+    h += '<div class="field"><label>What didn\'t</label><div>'+esc(day.eodReview.didntGo)+'</div></div>';
+    h += '<button class="btn ghost sm" data-act="editReview">Edit review</button>';
+  } else {
+    h += '<div class="card-muted">Not done yet.</div><button class="btn sm" data-act="editReview">Add end-of-day review</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function bannerHtml(date){
+  var day=getDay(date);
+  var isToday = date===todayStr();
+  if(!isToday) return "";
+  var now=new Date(); var hhmm=pad(now.getHours())+":"+pad(now.getMinutes());
+  var r=DB.settings.reminders;
+  var html="";
+  if(!day.tasks.length && r.enabled && hhmm>=r.dailyTime){
+    html+='<div class="banner">You haven\'t set today\'s target yet.<button data-act="focusTask">Add now</button></div>';
+  }
+  if(!day.eodReview && r.enabled && hhmm>=r.eodTime){
+    html+='<div class="banner">End-of-day review is still open.<button data-act="editReview">Review now</button></div>';
+  }
+  return html;
+}
+
+/* ---------- Sprints ---------- */
+function viewSprints(){
+  var h='<h1>Sprints</h1>';
+  h+='<div class="card"><h3>New sprint</h3>';
+  h+='<div class="field"><label>Belongs to quarterly target</label><select id="sprintQ">';
+  h+='<option value="">— none —</option>';
+  DB.quarters.filter(function(q){return !q.archived;}).forEach(function(q){ h+='<option value="'+q.id+'">'+esc(q.title)+'</option>'; });
+  h+='</select></div>';
+  h+='<div class="field"><label>Title</label><input type="text" id="sprintTitle" placeholder="e.g. Complete API integration testing"></div>';
+  h+='<div style="display:flex;gap:.6rem"><div class="field" style="flex:1"><label>Start</label><input type="date" id="sprintStart" value="'+todayStr()+'"></div>';
+  h+='<div class="field" style="flex:1"><label>End</label><input type="date" id="sprintEnd" value="'+todayStr()+'"></div></div>';
+  h+='<button class="btn" data-act="addSprint">Create sprint</button></div>';
+
+  h+='<div class="list">';
+  var sprints=DB.sprints.slice().sort(function(a,b){ return (b.startDate||"").localeCompare(a.startDate||""); });
+  if(!sprints.length) h+='<div class="empty-state">No sprints yet.</div>';
+  sprints.forEach(function(s){
+    var tasks=tasksForSprint(s.id); var p=pct(tasks);
+    h+='<div class="item-card '+(s.archived?"archived":"")+'" data-act="openSprint" data-id="'+s.id+'">';
+    h+='<div class="row1"><div class="title">'+esc(s.title)+'</div>'+(DB.settings.currentSprintId===s.id?'<span class="tag">current</span>':'')+'</div>';
+    h+='<div class="meta">'+(s.startDate||"")+' → '+(s.endDate||"")+'</div>';
+    if(p!==null) h+='<div class="pbar '+(p<100?"mid":"")+'"><span style="width:'+p+'%"></span></div><div class="pct">'+p+'% of logged targets done</div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+function viewSprintDetail(id){
+  var s=byId(DB.sprints,id);
+  if(!s) return '<div class="empty-state">Sprint not found.</div>';
+  var chain=chainFor(id);
+  var tasks=tasksForSprint(id); var p=pct(tasks);
+  var h='<h1>'+esc(s.title)+'</h1>';
+  h+='<div class="crumb" style="margin-bottom:1rem">'+(chain.g?esc(chain.g.title)+' <span class="sep">›</span> ':'')+(chain.q?esc(chain.q.title):'')+'</div>';
+  h+='<div class="card">';
+  h+='<div class="field"><label>Title</label><input type="text" id="editTitle" data-act="editSprintTitle" value="'+esc(s.title)+'"></div>';
+  h+='<div style="display:flex;gap:.6rem">';
+  h+='<div class="field" style="flex:1"><label>Start</label><input type="date" id="editStart" data-act="editSprintStart" value="'+(s.startDate||"")+'"></div>';
+  h+='<div class="field" style="flex:1"><label>End</label><input type="date" id="editEnd" data-act="editSprintEnd" value="'+(s.endDate||"")+'"></div>';
+  h+='</div>';
+  if(p!==null){ h+='<div class="pbar '+(p<100?"mid":"")+'"><span style="width:'+p+'%"></span></div><div class="pct">'+p+'% of '+tasks.length+' logged targets done</div>'; }
+  h+='<div style="margin-top:.8rem"><button class="btn sm '+(DB.settings.currentSprintId===id?"ghost":"")+'" data-act="makeCurrentSprint" data-id="'+id+'">'+(DB.settings.currentSprintId===id?"Current sprint ✓":"Set as current sprint")+'</button> ';
+  h+='<button class="btn ghost sm" data-act="archiveSprint" data-id="'+id+'">'+(s.archived?"Unarchive":"Archive")+'</button> ';
+  h+='<button class="btn danger sm" data-act="deleteSprint" data-id="'+id+'">Delete</button></div>';
+  h+='</div>';
+  h+='<div class="card"><h3>Sprint notes / retro</h3><textarea class="notes" id="sprintNotes" data-act="sprintNotes" data-id="'+id+'">'+esc(s.notes)+'</textarea></div>';
+
+  var days=daysForSprint(id).sort(function(a,b){ return a.date.localeCompare(b.date); });
+  h+='<h2>Daily entries in this sprint</h2>';
+  if(!days.length) h+='<div class="card-muted">No daily entries linked yet.</div>';
+  h+='<div class="list">';
+  days.forEach(function(d){
+    var dp=pct(d.tasks);
+    h+='<div class="item-card" data-act="openDay" data-date="'+d.date+'"><div class="row1"><div class="title">'+fmtDate(d.date)+'</div>'+(dp!==null?'<span class="tag">'+dp+'%</span>':'')+'</div>';
+    if(d.notes) h+='<div class="meta">'+esc(d.notes.slice(0,90))+'</div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  h+='<button class="btn ghost sm" data-act="back" data-view="sprints">← All sprints</button>';
+  return h;
+}
+
+/* ---------- Quarters ---------- */
+function viewQuarters(){
+  var h='<h1>Quarterly targets</h1>';
+  h+='<div class="card"><h3>New quarterly target</h3>';
+  h+='<div class="field"><label>Belongs to end goal</label><select id="qGoal">';
+  h+='<option value="">— none —</option>';
+  DB.goals.filter(function(g){return !g.archived;}).forEach(function(g){ h+='<option value="'+g.id+'">'+esc(g.title)+'</option>'; });
+  h+='</select></div>';
+  h+='<div class="field"><label>Title</label><input type="text" id="qTitle" placeholder="e.g. Own and ship the payments migration"></div>';
+  h+='<div class="field"><label>Period</label><input type="text" id="qPeriod" placeholder="e.g. Q3 2026"></div>';
+  h+='<button class="btn" data-act="addQuarter">Create quarterly target</button></div>';
+
+  h+='<div class="list">';
+  var qs=DB.quarters;
+  if(!qs.length) h+='<div class="empty-state">No quarterly targets yet.</div>';
+  qs.forEach(function(q){
+    var tasks=tasksForQuarter(q.id); var p=pct(tasks);
+    var sc=sprintsForQuarter(q.id).length;
+    h+='<div class="item-card '+(q.archived?"archived":"")+'" data-act="openQuarter" data-id="'+q.id+'">';
+    h+='<div class="row1"><div class="title">'+esc(q.title)+'</div><span class="tag">'+esc(q.period||"")+'</span></div>';
+    h+='<div class="meta">'+sc+' sprint(s)</div>';
+    if(p!==null) h+='<div class="pbar '+(p<100?"mid":"")+'"><span style="width:'+p+'%"></span></div><div class="pct">'+p+'% of logged targets done</div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+function viewQuarterDetail(id){
+  var q=byId(DB.quarters,id);
+  if(!q) return '<div class="empty-state">Not found.</div>';
+  var g=byId(DB.goals,q.goalId);
+  var tasks=tasksForQuarter(id); var p=pct(tasks);
+  var h='<h1>'+esc(q.title)+'</h1>';
+  h+='<div class="crumb" style="margin-bottom:1rem">'+(g?esc(g.title):'<span class="card-muted">no goal linked</span>')+'</div>';
+  h+='<div class="card">';
+  h+='<div class="field"><label>Title</label><input type="text" data-act="editQuarterTitle" data-id="'+id+'" value="'+esc(q.title)+'"></div>';
+  h+='<div class="field"><label>Period</label><input type="text" data-act="editQuarterPeriod" data-id="'+id+'" value="'+esc(q.period||"")+'"></div>';
+  if(p!==null){ h+='<div class="pbar '+(p<100?"mid":"")+'"><span style="width:'+p+'%"></span></div><div class="pct">'+p+'% of '+tasks.length+' logged targets done</div>'; }
+  h+='<div style="margin-top:.8rem"><button class="btn ghost sm" data-act="archiveQuarter" data-id="'+id+'">'+(q.archived?"Unarchive":"Archive")+'</button> ';
+  h+='<button class="btn danger sm" data-act="deleteQuarter" data-id="'+id+'">Delete</button></div>';
+  h+='</div>';
+  h+='<div class="card"><h3>Notes</h3><textarea class="notes" data-act="quarterNotes" data-id="'+id+'">'+esc(q.notes)+'</textarea></div>';
+
+  var sprints=sprintsForQuarter(id);
+  h+='<h2>Sprints under this target</h2>';
+  if(!sprints.length) h+='<div class="card-muted">No sprints linked yet.</div>';
+  h+='<div class="list">';
+  sprints.forEach(function(s){
+    var sp=pct(tasksForSprint(s.id));
+    h+='<div class="item-card" data-act="openSprint" data-id="'+s.id+'"><div class="row1"><div class="title">'+esc(s.title)+'</div>'+(sp!==null?'<span class="tag">'+sp+'%</span>':'')+'</div></div>';
+  });
+  h+='</div>';
+  h+='<button class="btn ghost sm" data-act="back" data-view="quarters">← All quarterly targets</button>';
+  return h;
+}
+
+/* ---------- Goals ---------- */
+function viewGoals(){
+  var h='<h1>End goals</h1>';
+  h+='<div class="card"><h3>New end goal</h3>';
+  h+='<div class="field"><label>Title</label><input type="text" id="gTitle" placeholder="e.g. Get promoted to Senior Engineer by end of FY26"></div>';
+  h+='<button class="btn" data-act="addGoal">Create goal</button></div>';
+
+  h+='<div class="list">';
+  if(!DB.goals.length) h+='<div class="empty-state">No end goals yet.</div>';
+  DB.goals.forEach(function(g){
+    var tasks=tasksForGoal(g.id); var p=pct(tasks);
+    var qc=quartersForGoal(g.id).length;
+    h+='<div class="item-card '+(g.archived?"archived":"")+'" data-act="openGoal" data-id="'+g.id+'">';
+    h+='<div class="row1"><div class="title">'+esc(g.title)+'</div></div>';
+    h+='<div class="meta">'+qc+' quarterly target(s)</div>';
+    if(p!==null) h+='<div class="pbar '+(p<100?"mid":"")+'"><span style="width:'+p+'%"></span></div><div class="pct">'+p+'% of everything logged under this goal is done</div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+function viewGoalDetail(id){
+  var g=byId(DB.goals,id);
+  if(!g) return '<div class="empty-state">Not found.</div>';
+  var tasks=tasksForGoal(id); var p=pct(tasks);
+  var h='<h1>'+esc(g.title)+'</h1>';
+  h+='<div class="card">';
+  h+='<div class="field"><label>Title</label><input type="text" data-act="editGoalTitle" data-id="'+id+'" value="'+esc(g.title)+'"></div>';
+  if(p!==null){ h+='<div class="pbar '+(p<100?"mid":"")+'"><span style="width:'+p+'%"></span></div><div class="pct">'+p+'% of '+tasks.length+' logged targets done, all the way down</div>'; }
+  h+='<div style="margin-top:.8rem"><button class="btn ghost sm" data-act="archiveGoal" data-id="'+id+'">'+(g.archived?"Unarchive":"Archive")+'</button> ';
+  h+='<button class="btn danger sm" data-act="deleteGoal" data-id="'+id+'">Delete</button></div>';
+  h+='</div>';
+  h+='<div class="card"><h3>Notes</h3><textarea class="notes" data-act="goalNotes" data-id="'+id+'">'+esc(g.notes)+'</textarea></div>';
+
+  var qs=quartersForGoal(id);
+  h+='<h2>Quarterly targets under this goal</h2>';
+  if(!qs.length) h+='<div class="card-muted">None linked yet.</div>';
+  h+='<div class="list">';
+  qs.forEach(function(q){
+    var qp=pct(tasksForQuarter(q.id));
+    h+='<div class="item-card" data-act="openQuarter" data-id="'+q.id+'"><div class="row1"><div class="title">'+esc(q.title)+'</div>'+(qp!==null?'<span class="tag">'+qp+'%</span>':'')+'</div></div>';
+  });
+  h+='</div>';
+  h+='<button class="btn ghost sm" data-act="back" data-view="goals">← All goals</button>';
+  return h;
+}
+
+/* ---------- Calendar ---------- */
+function viewCalendar(){
+  var m=state.calMonth;
+  var year=m.getFullYear(), mon=m.getMonth();
+  var first=new Date(year,mon,1);
+  var startPad=first.getDay();
+  var daysInMonth=new Date(year,mon+1,0).getDate();
+  var h='<h1>Calendar</h1>';
+  h+='<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem">';
+  h+='<button class="icon-btn" data-act="calPrev">‹</button>';
+  h+='<b>'+first.toLocaleDateString(undefined,{month:"long",year:"numeric"})+'</b>';
+  h+='<button class="icon-btn" data-act="calNext">›</button>';
+  h+='</div>';
+  h+='<div class="calgrid">';
+  ["S","M","T","W","T","F","S"].forEach(function(d){ h+='<div class="dow">'+d+'</div>'; });
+  for(var i=0;i<startPad;i++) h+='<div class="calcell empty"></div>';
+  for(var d=1; d<=daysInMonth; d++){
+    var ds=year+"-"+pad(mon+1)+"-"+pad(d);
+    var entry=DB.days[ds];
+    var dotClass="none";
+    if(entry && entry.tasks.length){ var p=pct(entry.tasks); dotClass = p===100?"good":"mid"; }
+    else if(entry && (entry.notes || entry.tags.length)){ dotClass="mid"; }
+    h+='<div class="calcell '+(ds===todayStr()?"today":"")+'" data-act="openDay" data-date="'+ds+'">'+d+'<span class="dot '+dotClass+'"></span></div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+/* ---------- Tags ---------- */
+function viewTags(tag){
+  var tags=allTags();
+  var h='<h1>Tags</h1>';
+  var keys=Object.keys(tags).sort();
+  if(!keys.length) h+='<div class="empty-state">No tags used yet. Add tags from any day\'s entry.</div>';
+  h+='<div class="tags" style="margin-bottom:1.2rem">'+keys.map(function(k){
+    return '<span class="tag clickable" data-act="filterTag" data-tag="'+esc(k)+'" style="'+(tag===k?"outline:2px solid var(--accent)":"")+'">'+esc(k)+' · '+tags[k]+'</span>';
+  }).join("")+'</div>';
+
+  if(tag){
+    h+='<h2>Entries tagged "'+esc(tag)+'"</h2><div class="list">';
+    var matches=[];
+    for(var k in DB.days) if(DB.days[k].tags.indexOf(tag)>=0) matches.push(DB.days[k]);
+    matches.sort(function(a,b){return b.date.localeCompare(a.date);});
+    if(!matches.length) h+='<div class="card-muted">None.</div>';
+    matches.forEach(function(d){
+      h+='<div class="item-card" data-act="openDay" data-date="'+d.date+'"><div class="title">'+fmtDate(d.date)+'</div>';
+      if(d.notes) h+='<div class="meta">'+esc(d.notes.slice(0,120))+'</div>';
+      h+='</div>';
+    });
+    h+='</div>';
+  }
+  return h;
+}
+
+/* ---------- Settings ---------- */
+function viewSettings(){
+  var r=DB.settings.reminders;
+  var h='<h1>Settings</h1>';
+  h+='<div class="card"><h3>Reminders</h3>';
+  h+='<div class="card-muted">Notifications only fire while Leo-Focus is open in a browser tab — this is an offline, static app with no server to push notifications when it\'s closed.</div>';
+  h+='<div class="field"><label><input type="checkbox" id="remEnabled" '+(r.enabled?"checked":"")+' data-act="toggleReminders"> Enable in-app reminders</label></div>';
+  h+='<div style="display:flex;gap:.6rem">';
+  h+='<div class="field" style="flex:1"><label>Daily target reminder</label><input type="time" id="remDaily" value="'+r.dailyTime+'" data-act="setDailyTime"></div>';
+  h+='<div class="field" style="flex:1"><label>End-of-day review reminder</label><input type="time" id="remEod" value="'+r.eodTime+'" data-act="setEodTime"></div>';
+  h+='</div></div>';
+
+  h+='<div class="card"><h3>Current sprint</h3><div class="card-muted">New daily entries default to this sprint.</div>';
+  h+='<select id="curSprint" data-act="setCurrentSprint"><option value="">— none —</option>';
+  DB.sprints.forEach(function(s){ h+='<option value="'+s.id+'" '+(DB.settings.currentSprintId===s.id?"selected":"")+'>'+esc(s.title)+'</option>'; });
+  h+='</select></div>';
+
+  h+='<div class="card"><h3>Appearance</h3><button class="btn ghost sm" data-act="themeToggle">Toggle light / dark</button></div>';
+
+  h+='<div class="card"><h3>Backup</h3>';
+  h+='<button class="btn ghost sm" data-act="exportData">Export JSON</button> ';
+  h+='<label class="btn ghost sm" style="display:inline-block">Import JSON<input type="file" id="importFile" accept="application/json" style="display:none" data-act="importData"></label>';
+  h+='</div>';
+
+  h+='<div class="card"><h3 style="color:var(--warn)">Danger zone</h3>';
+  h+='<button class="btn danger sm" data-act="clearAll">Clear all data</button></div>';
+  return h;
+}
+
+/* ---------- modal ---------- */
+function openModal(html){
+  document.getElementById("modal").innerHTML=html;
+  document.getElementById("modalBg").classList.add("show");
+}
+function closeModal(){ document.getElementById("modalBg").classList.remove("show"); }
+
+function reviewModal(date){
+  var day=getDay(date);
+  var wv = day.eodReview ? day.eodReview.wentWell : "";
+  var dg = day.eodReview ? day.eodReview.didntGo : "";
+  openModal(
+    '<h3>End-of-day review — '+fmtDate(date)+'</h3>'+
+    '<div class="field"><label>What moved the needle</label><textarea class="notes" id="rvWell">'+esc(wv)+'</textarea></div>'+
+    '<div class="field"><label>What didn\'t</label><textarea class="notes" id="rvBad">'+esc(dg)+'</textarea></div>'+
+    '<div class="row"><button class="btn ghost" data-act="modalCancel">Cancel</button><button class="btn" data-act="saveReview" data-date="'+date+'">Save</button></div>'
+  );
+}
+
+/* ---------- actions ---------- */
+document.addEventListener("click", function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el) return;
+  var act=el.getAttribute("data-act");
+  var id=el.getAttribute("data-id");
+  var date=el.getAttribute("data-date") || state.params.date;
+
+  if(act==="focusTask"){ document.getElementById("newTask") && document.getElementById("newTask").focus(); return; }
+
+  switch(act){
+    case "addTask": {
+      var inp=document.getElementById("newTask"); var v=inp.value.trim();
+      if(v){ getDay(state.params.date).tasks.push({id:uid(),text:v,done:false}); inp.value=""; save(); render(); }
+      return;
+    }
+    case "toggleTask": {
+      var day=getDay(state.params.date);
+      var t=byId(day.tasks,id); if(t) t.done=!t.done; save(); render(); return;
+    }
+    case "delTask": {
+      var day2=getDay(state.params.date);
+      day2.tasks=day2.tasks.filter(function(t){return t.id!==id;}); save(); render(); return;
+    }
+    case "addTag": {
+      var ti=document.getElementById("newTag"); var tv=ti.value.trim();
+      if(tv){ var dday=getDay(state.params.date); if(dday.tags.indexOf(tv)<0) dday.tags.push(tv); ti.value=""; save(); render(); }
+      return;
+    }
+    case "delTag": {
+      var tag=el.getAttribute("data-tag"); var d3=getDay(state.params.date);
+      d3.tags=d3.tags.filter(function(t){return t!==tag;}); save(); render(); return;
+    }
+    case "editReview": reviewModal(state.params.date); return;
+    case "saveReview": {
+      var dt=el.getAttribute("data-date");
+      getDay(dt).eodReview={wentWell:document.getElementById("rvWell").value,didntGo:document.getElementById("rvBad").value};
+      save(); closeModal(); render(); return;
+    }
+    case "modalCancel": closeModal(); return;
+
+    case "addSprint": {
+      var qid=document.getElementById("sprintQ").value;
+      var title=document.getElementById("sprintTitle").value.trim();
+      var st=document.getElementById("sprintStart").value, en=document.getElementById("sprintEnd").value;
+      if(title){ var sid=uid(); DB.sprints.push({id:sid,quarterId:qid||null,title:title,startDate:st,endDate:en,notes:"",archived:false,createdAt:todayStr()}); if(!DB.settings.currentSprintId) DB.settings.currentSprintId=sid; save(); navigate("sprints"); }
+      return;
+    }
+    case "openSprint": navigate("sprintDetail",{id:id}); return;
+    case "makeCurrentSprint": DB.settings.currentSprintId=id; save(); render(); return;
+    case "archiveSprint": { var s=byId(DB.sprints,id); s.archived=!s.archived; save(); render(); return; }
+    case "deleteSprint": {
+      if(confirm("Delete this sprint? Linked daily entries will become unlinked.")){
+        for(var k in DB.days) if(DB.days[k].sprintId===id) DB.days[k].sprintId=null;
+        DB.sprints=DB.sprints.filter(function(s){return s.id!==id;});
+        if(DB.settings.currentSprintId===id) DB.settings.currentSprintId=null;
+        save(); navigate("sprints");
+      }
+      return;
+    }
+    case "openDay": navigate("day",{date:date}); return;
+
+    case "addQuarter": {
+      var gid=document.getElementById("qGoal").value;
+      var qt=document.getElementById("qTitle").value.trim();
+      var qp=document.getElementById("qPeriod").value.trim();
+      if(qt){ DB.quarters.push({id:uid(),goalId:gid||null,title:qt,period:qp,notes:"",archived:false,createdAt:todayStr()}); save(); navigate("quarters"); }
+      return;
+    }
+    case "openQuarter": navigate("quarterDetail",{id:id}); return;
+    case "archiveQuarter": { var q=byId(DB.quarters,id); q.archived=!q.archived; save(); render(); return; }
+    case "deleteQuarter": {
+      if(confirm("Delete this quarterly target? Linked sprints will become unlinked.")){
+        DB.sprints.forEach(function(s){ if(s.quarterId===id) s.quarterId=null; });
+        DB.quarters=DB.quarters.filter(function(q){return q.id!==id;});
+        save(); navigate("quarters");
+      }
+      return;
+    }
+
+    case "addGoal": {
+      var gt=document.getElementById("gTitle").value.trim();
+      if(gt){ DB.goals.push({id:uid(),title:gt,notes:"",archived:false,createdAt:todayStr()}); save(); navigate("goals"); }
+      return;
+    }
+    case "openGoal": navigate("goalDetail",{id:id}); return;
+    case "archiveGoal": { var g=byId(DB.goals,id); g.archived=!g.archived; save(); render(); return; }
+    case "deleteGoal": {
+      if(confirm("Delete this goal? Linked quarterly targets will become unlinked.")){
+        DB.quarters.forEach(function(q){ if(q.goalId===id) q.goalId=null; });
+        DB.goals=DB.goals.filter(function(g){return g.id!==id;});
+        save(); navigate("goals");
+      }
+      return;
+    }
+
+    case "calPrev": state.calMonth=new Date(state.calMonth.getFullYear(),state.calMonth.getMonth()-1,1); render(); return;
+    case "calNext": state.calMonth=new Date(state.calMonth.getFullYear(),state.calMonth.getMonth()+1,1); render(); return;
+
+    case "filterTag": navigate("tags",{tag:el.getAttribute("data-tag")}); return;
+
+    case "toggleReminders": DB.settings.reminders.enabled=document.getElementById("remEnabled").checked; save(); render(); return;
+    case "themeToggle": {
+      var html=document.documentElement;
+      var cur=html.getAttribute("data-theme");
+      html.setAttribute("data-theme", cur==="dark"?"day":"dark");
+      DB.settings.theme=html.getAttribute("data-theme"); save();
+      return;
+    }
+    case "exportData": {
+      var blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+      a.download="leo-focus-backup-"+todayStr()+".json"; a.click();
+      return;
+    }
+    case "clearAll": {
+      if(confirm("This deletes ALL Leo-Focus data on this device. This cannot be undone. Continue?")){
+        localStorage.removeItem(KEY); DB=seed(); save(); navigate("day",{date:todayStr()});
+      }
+      return;
+    }
+    case "back": navigate(el.getAttribute("data-view")); return;
+  }
+});
+
+document.addEventListener("change", function(e){
+  var el=e.target;
+  var act=el.getAttribute("data-act");
+  if(!act) return;
+  switch(act){
+    case "setDaySprint": getDay(state.params.date).sprintId=el.value||null; save(); render(); return;
+    case "setCurrentSprint": DB.settings.currentSprintId=el.value||null; save(); return;
+    case "setDailyTime": DB.settings.reminders.dailyTime=el.value; save(); return;
+    case "setEodTime": DB.settings.reminders.eodTime=el.value; save(); return;
+    case "importData": {
+      var f=el.files[0]; if(!f) return;
+      var reader=new FileReader();
+      reader.onload=function(){
+        try{
+          var d=JSON.parse(reader.result);
+          if(confirm("Replace all current data with the imported file?")){ DB=d; save(); navigate("day",{date:todayStr()}); }
+        }catch(err){ alert("Invalid JSON file."); }
+      };
+      reader.readAsText(f);
+      return;
+    }
+  }
+});
+
+/* text field edits: sprint/quarter/goal title, period, notes — bind via input event with data-act */
+document.addEventListener("input", function(e){
+  var el=e.target;
+  var act=el.getAttribute("data-act");
+  if(!act) return;
+  var id=el.getAttribute("data-id");
+  switch(act){
+    case "dayNotes": getDay(state.params.date).notes=el.value; save(); return;
+    case "sprintNotes": byId(DB.sprints,id).notes=el.value; save(); return;
+    case "quarterNotes": byId(DB.quarters,id).notes=el.value; save(); return;
+    case "goalNotes": byId(DB.goals,id).notes=el.value; save(); return;
+    case "editSprintTitle": byId(DB.sprints,id).title=el.value; save(); return;
+    case "editSprintStart": byId(DB.sprints,id).startDate=el.value; save(); return;
+    case "editSprintEnd": byId(DB.sprints,id).endDate=el.value; save(); return;
+    case "editQuarterTitle": byId(DB.quarters,id).title=el.value; save(); return;
+    case "editQuarterPeriod": byId(DB.quarters,id).period=el.value; save(); return;
+    case "editGoalTitle": byId(DB.goals,id).title=el.value; save(); return;
+  }
+});
+
+/* nav clicks */
+document.getElementById("navtabs").addEventListener("click", function(e){
+  var b=e.target.closest("[data-nav]");
+  if(!b) return;
+  var v=b.getAttribute("data-nav");
+  if(v==="day") navigate("day",{date:todayStr()});
+  else navigate(v, v==="tags"?{}:undefined);
+});
+document.getElementById("menuBtn").addEventListener("click", function(){
+  document.getElementById("sidebar").classList.toggle("open");
+});
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var html=document.documentElement;
+  var cur=html.getAttribute("data-theme");
+  html.setAttribute("data-theme", cur==="dark"?"day":"dark");
+  DB.settings.theme=html.getAttribute("data-theme"); save();
+});
+
+/* Enter-to-add on quick inputs */
+document.addEventListener("keydown", function(e){
+  if(e.key!=="Enter") return;
+  if(e.target.id==="newTask"){ document.querySelector('[data-act="addTask"]').click(); }
+  if(e.target.id==="newTag"){ document.querySelector('[data-act="addTag"]').click(); }
+});
+
+/* ---------- reminders (while tab open) ---------- */
+function checkReminders(){
+  var r=DB.settings.reminders;
+  if(!r.enabled) { render_if_day(); return; }
+  if(typeof Notification!=="undefined" && Notification.permission==="default"){
+    Notification.requestPermission();
+  }
+  var now=new Date(); var hhmm=pad(now.getHours())+":"+pad(now.getMinutes());
+  var key=todayStr();
+  DB.settings.lastFired[key]=DB.settings.lastFired[key]||{};
+  var day=getDay(todayStr());
+  if(hhmm===r.dailyTime && !day.tasks.length && !DB.settings.lastFired[key].daily){
+    DB.settings.lastFired[key].daily=true; save();
+    fireNotify("Set today's target", "Open Leo-Focus and add 1-3 targets for today.");
+  }
+  if(hhmm===r.eodTime && !day.eodReview && !DB.settings.lastFired[key].eod){
+    DB.settings.lastFired[key].eod=true; save();
+    fireNotify("End-of-day review", "Log what moved the needle today in Leo-Focus.");
+  }
+  render_if_day();
+}
+function fireNotify(title,body){
+  if(typeof Notification!=="undefined" && Notification.permission==="granted"){
+    try{ new Notification(title,{body:body,icon:"icon-192.png"}); }catch(e){}
+  }
+}
+function render_if_day(){ if(state.view==="day" && state.params.date===todayStr()) render(); }
+setInterval(checkReminders, 60000);
+
+/* ---------- init ---------- */
+document.documentElement.setAttribute("data-theme", DB.settings.theme==="dark" ? "dark" : "day");
+navigate("day",{date:todayStr()});
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+})();
+</script>
+</body>
+</html>
