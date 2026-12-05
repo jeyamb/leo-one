@@ -1,5 +1,5 @@
 /* Leo-Ritual service worker — cache-first, versioned by content hash */
-var CACHE = "leo-ritual-v9";
+var CACHE = "leo-ritual-one-1";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function(e){
   self.skipWaiting();
@@ -10,7 +10,7 @@ self.addEventListener("message", function(event){
 });
 self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.map(function(k){ if(k!==CACHE) return caches.delete(k); }));
+    return Promise.all(keys.map(function(k){ if(k!==CACHE && k.indexOf("leo-ritual-")===0) return caches.delete(k); /* only this app's old caches: other Leo apps share the origin */ }));
   }).then(function(){ return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function(e){

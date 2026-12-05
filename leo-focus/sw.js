@@ -1,5 +1,5 @@
 /* Leo-Focus service worker — cache-first, versioned by content hash */
-var CACHE = "leo-focus-v1";
+var CACHE = "leo-focus-one-1";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function(e){
   self.skipWaiting();
@@ -7,7 +7,7 @@ self.addEventListener("install", function(e){
 });
 self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.map(function(k){ if(k!==CACHE) return caches.delete(k); }));
+    return Promise.all(keys.map(function(k){ if(k!==CACHE && k.indexOf("leo-focus-")===0) return caches.delete(k); /* only this app's old caches: other Leo apps share the origin */ }));
   }).then(function(){ return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function(e){

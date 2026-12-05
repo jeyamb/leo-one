@@ -754,6 +754,17 @@ def render_index():
 </div>
 
 <script>%s</script>
+<!-- Leo-One: a way back to the Leo-One home, shown only when this tab was opened from it -->
+<style>#leo-one-back{display:block;padding:6px 14px;font:600 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#2b2540;color:#fff;text-decoration:none}#leo-one-back:hover,#leo-one-back:focus-visible{background:#3d3567}@media print{#leo-one-back{display:none}}</style>
+<script>
+(function () {
+  try { if (sessionStorage.getItem('leo-one') !== '1') return; } catch (e) { return; }
+  var a = document.createElement('a');
+  a.id = 'leo-one-back'; a.href = '../'; a.textContent = '← Leo-One';
+  a.setAttribute('aria-label', 'Back to the Leo-One home');
+  document.body.insertBefore(a, document.body.firstChild);
+})();
+</script>
 </body>
 </html>
 """ % (CSS, build_home_html(), build_pages_html(), js)
@@ -784,7 +795,7 @@ self.addEventListener("install", function(e){
 });
 self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.map(function(k){ if(k!==CACHE) return caches.delete(k); }));
+    return Promise.all(keys.map(function(k){ if(k!==CACHE && k.indexOf("leo-health-")===0) return caches.delete(k); /* only this app's old caches: other Leo apps share the origin */ }));
   }).then(function(){ return self.clients.claim(); }));
 });
 self.addEventListener("message", function(event){

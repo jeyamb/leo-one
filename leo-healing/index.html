@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3c2f52">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Leo Healing — Study Companion</title>
 <script>try{var _t=localStorage.getItem('ph-theme');if(_t&&_t!=='day')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
 <style>
@@ -1531,6 +1534,22 @@ th { background: var(--highlight); font-family: Arial, sans-serif; font-size: 0.
     buildHeadingIndex();
     routeFromHash();
   });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+<!-- Leo-One: a way back to the Leo-One home, shown only when this tab was opened from it -->
+<style>#leo-one-back{display:block;padding:6px 14px;font:600 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#2b2540;color:#fff;text-decoration:none}#leo-one-back:hover,#leo-one-back:focus-visible{background:#3d3567}@media print{#leo-one-back{display:none}}</style>
+<script>
+(function () {
+  try { if (sessionStorage.getItem('leo-one') !== '1') return; } catch (e) { return; }
+  var a = document.createElement('a');
+  a.id = 'leo-one-back'; a.href = '../'; a.textContent = '← Leo-One';
+  a.setAttribute('aria-label', 'Back to the Leo-One home');
+  document.body.insertBefore(a, document.body.firstChild);
 })();
 </script>
 </body>

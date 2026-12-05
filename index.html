@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leo-One</title>
+<meta name="description" content="Leo-One: one installable app that holds Leo-Health, Leo Healing, Leo-Ritual, Leo-Finance and Leo-Focus.">
+<meta name="theme-color" content="#2b2540">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+  // apply the saved theme before first paint
+  try {
+    var t = localStorage.getItem('leo-one-theme');
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+  // remember that this tab came through Leo-One, so each app shows a "back to Leo-One" strip
+  try { sessionStorage.setItem('leo-one', '1'); } catch (e) {}
+</script>
+<style>
+:root {
+  --bg: #f5f4f8;
+  --bg-panel: #ffffff;
+  --text: #211f2e;
+  --text-soft: #5c586e;
+  --border: #ded9ea;
+  --accent: #2b2540;
+  --chip-bg: #eceaf4;
+  --chip-text: #4a4468;
+  --shadow: 0 1px 3px rgba(33, 31, 46, 0.09);
+  --shadow-hover: 0 10px 30px rgba(33, 31, 46, 0.14);
+  --g-well: #2f8f6b;
+  --g-money: #b7791f;
+  --g-work: #c96a1f;
+  --maxw: 1000px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16151c;
+    --bg-panel: #201f29;
+    --text: #ece9f5;
+    --text-soft: #a6a1b8;
+    --border: #343143;
+    --accent: #a99be6;
+    --chip-bg: #2a2838;
+    --chip-text: #c7c2da;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --g-well: #6fc7a3;
+    --g-money: #e0b060;
+    --g-work: #e79a4c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16151c;
+  --bg-panel: #201f29;
+  --text: #ece9f5;
+  --text-soft: #a6a1b8;
+  --border: #343143;
+  --accent: #a99be6;
+  --chip-bg: #2a2838;
+  --chip-text: #c7c2da;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --g-well: #6fc7a3;
+  --g-money: #e0b060;
+  --g-work: #e79a4c;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+header.top { border-bottom: 1px solid var(--border); background: var(--bg-panel); }
+.top-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 1.5rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.brand { display: flex; align-items: center; gap: 0.85rem; }
+.brand .mark {
+  width: 42px; height: 42px; flex: none; border-radius: 11px;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center;
+  font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; font-weight: 700;
+}
+:root[data-theme="dark"] .brand .mark { color: #1b1a24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .mark { color: #1b1a24; } }
+.brand h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; margin: 0; letter-spacing: 0.01em; }
+.brand p { margin: 0.1rem 0 0; font-size: 0.82rem; color: var(--text-soft); }
+
+.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+.theme-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text-soft);
+  border-radius: 9px; padding: 0.5rem 0.7rem; font-size: 0.9rem; cursor: pointer; line-height: 1;
+}
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.intro { margin: 2.4rem 0 0.5rem; font-size: 1.02rem; color: var(--text-soft); max-width: 64ch; }
+.intro strong { color: var(--text); font-weight: 600; }
+.notes { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.note {
+  font-size: 0.83rem; color: var(--text-soft);
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.85rem;
+}
+.note.offline::before { content: "\2913"; font-size: 0.95rem; }
+.note.install::before { content: "\2295"; font-size: 0.95rem; }
+
+.group { margin-top: 2.8rem; }
+.group > h2 {
+  font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.13em; font-weight: 700;
+  color: var(--group, var(--accent)); margin: 0 0 1rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.group > h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.group.well  { --group: var(--g-well); }
+.group.money { --group: var(--g-money); }
+.group.work  { --group: var(--g-work); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.15rem; }
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px;
+  padding: 1.3rem 1.4rem 1.35rem; box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  overflow: hidden;
+}
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--group, var(--accent)); }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--group, var(--accent)); }
+.card h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.16rem; margin: 0 0 0.15rem; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
+.card h3 a:focus-visible { outline: none; }
+.card:focus-within { border-color: var(--group, var(--accent)); box-shadow: var(--shadow-hover); }
+.card:hover h3 a { color: var(--group, var(--accent)); }
+.card .host {
+  font-size: 0.76rem; color: var(--text-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all;
+}
+.card .desc { margin: 0.7rem 0 0; font-size: 0.92rem; color: var(--text-soft); }
+.card .chips { margin: 0.95rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.card .chips span {
+  font-size: 0.72rem; background: var(--chip-bg); color: var(--chip-text);
+  border-radius: 999px; padding: 0.2rem 0.6rem; white-space: nowrap;
+}
+.card .open { margin-top: 1.05rem; font-size: 0.82rem; font-weight: 600; color: var(--group, var(--accent)); letter-spacing: 0.02em; }
+.card .open::after { content: " \2192"; }
+.card .fineprint { margin: 0.85rem 0 0; font-size: 0.74rem; color: var(--text-soft); font-style: italic; }
+
+footer.foot {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.8rem; color: var(--text-soft);
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; justify-content: space-between;
+}
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4);
+  display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
+}
+.modal-overlay[hidden] { display: none; }
+.modal {
+  width: 100%; max-width: 340px; background: var(--bg-panel);
+  border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-hover);
+  padding: 1.3rem 1.4rem 1.4rem;
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.modal-head h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; margin: 0; }
+.modal-x { border: none; background: none; cursor: pointer; font-size: 1.3rem; line-height: 1; color: var(--text-soft); padding: 0.1rem 0.3rem; }
+.modal-x:hover { color: var(--accent); }
+.modal-row {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.88rem; color: var(--text-soft);
+  padding: 0.55rem 0; border-bottom: 1px solid var(--border); margin-bottom: 1rem;
+}
+.modal-version { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); font-size: 0.78rem; }
+.modal-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+.modal-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: 9px; padding: 0.55rem 0.8rem; font-size: 0.88rem; cursor: pointer;
+}
+.modal-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 560px) {
+  .brand p { display: none; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="mark">1</div>
+      <div>
+        <h1>Leo-One</h1>
+        <p>Five Leo apps, one install</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">&#9681; Theme</button>
+      <button class="theme-btn" id="settingsBtn" type="button" aria-label="Settings">&#9881;</button>
+    </div>
+  </div>
+</header>
+
+<div class="modal-overlay" id="settingsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button class="modal-x" id="settingsCloseBtn" type="button" aria-label="Close settings">&times;</button>
+    </div>
+    <div class="modal-row">
+      <span>Version</span>
+      <span class="modal-version" id="settingsVersion">&hellip;</span>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn" id="checkUpdatesBtn" type="button">Check for updates</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <p class="intro">
+    Install <strong>Leo-One</strong> once and every app below opens from it &mdash;
+    <strong>health references</strong>, <strong>healing study notes</strong>,
+    a <strong>daily ritual tracker</strong>, <strong>personal finance</strong>
+    and <strong>office targets</strong>.
+  </p>
+  <div class="notes">
+    <span class="note offline">Every app works offline once opened</span>
+    <span class="note install">Each app can also be installed on its own: open it, then choose Install / Add to Home Screen</span>
+  </div>
+
+  <section class="group well">
+    <h2>Wellbeing</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3><a href="leo-health/">Leo-Health &mdash; Satvic Reference</a></h3>
+        <div class="host">jeyamb.github.io/leo-one/leo-health/</div>
+        <p class="desc">
+          Offline reading notebook for the three Satvic Movement books &mdash; food
+          philosophy, kitchen setup, meal plans, the full recipe collection,
+          kids' food and the 3-day juice diet.
+        </p>
+        <div class="chips">
+          <span>Satvic Food</span>
+          <span>Satvic Kids</span>
+          <span>3-Day Juice Diet</span>
+          <span>Recipes</span>
+        </div>
+        <div class="open">Open</div>
+        <p class="fineprint">Personal study notes from the books, not medical advice.</p>
+      </article>
+
+      <article class="card">
+        <h3><a href="leo-healing/">Leo Healing &mdash; Study Companion</a></h3>
+        <div class="host">jeyamb.github.io/leo-one/leo-healing/</div>
+        <p class="desc">
+          Study companion for Master Choa Kok Sui's Pranic Healing &mdash; energy
+          anatomy, the chakras and their functions, scanning, sweeping and
+          energizing, colour pranas, protocols and psychic self-defence.
+        </p>
+        <div class="chips">
+          <span>Chakras &amp; functions</span>
+          <span>Scanning / sweeping</span>
+          <span>Colour pranas</span>
+          <span>Protocols</span>
+        </div>
+        <div class="open">Open</div>
+        <p class="fineprint">Personal study notes from the books, not medical advice.</p>
+      </article>
+
+      <article class="card">
+        <h3><a href="leo-ritual/">Leo-Ritual</a></h3>
+        <div class="host">jeyamb.github.io/leo-one/leo-ritual/</div>
+        <p class="desc">
+          Daily habit tracker for a morning routine &mdash; check off Exercise,
+          Breathing Exercise, Twin Heart Meditation and Oil Pulling, keep a
+          streak going, and refer to an editable best-practice guide for each.
+        </p>
+        <div class="chips">
+          <span>Streaks</span>
+          <span>Best-practice guides</span>
+          <span>Calendar</span>
+          <span>Editable habits</span>
+        </div>
+        <div class="open">Open</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="group money">
+    <h2>Money</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3><a href="leo-finance/">Leo-Finance</a></h3>
+        <div class="host">jeyamb.github.io/leo-one/leo-finance/</div>
+        <p class="desc">
+          Single-user personal-finance app (INR). Everything is stored on the
+          device &mdash; no account, no sync &mdash; and a JSON file is the only backup.
+        </p>
+        <div class="chips">
+          <span>Accounts &amp; transactions</span>
+          <span>Credit cards</span>
+          <span>Loans &amp; people</span>
+          <span>Budgets &amp; goals</span>
+          <span>Reports</span>
+        </div>
+        <div class="open">Open</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="group work">
+    <h2>Work</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3><a href="leo-focus/">Leo-Focus</a></h3>
+        <div class="host">jeyamb.github.io/leo-one/leo-focus/</div>
+        <p class="desc">
+          Office notes where daily targets cascade up through sprint, quarterly
+          and end-goal targets, so it's always visible how today's work connects
+          to the bigger picture.
+        </p>
+        <div class="chips">
+          <span>Daily targets</span>
+          <span>Sprint &amp; quarter targets</span>
+          <span>Progress roll-up</span>
+          <span>End-of-day review</span>
+        </div>
+        <div class="open">Open</div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Leo-One &middot; personal projects by Leo</span>
+    <span>Updated 5 December 2026</span>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  var order = ['', 'light', 'dark'];
+  var label = { '': '◑ Theme', 'light': '☀ Light', 'dark': '☾ Dark' };
+  function cur() {
+    try { return localStorage.getItem('leo-one-theme') || ''; } catch (e) { return ''; }
+  }
+  function apply(v) {
+    if (v) root.setAttribute('data-theme', v);
+    else root.removeAttribute('data-theme');
+    btn.textContent = label[v];
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', v === 'dark' ? '#16151c' : '#2b2540');
+    try { v ? localStorage.setItem('leo-one-theme', v) : localStorage.removeItem('leo-one-theme'); } catch (e) {}
+  }
+  apply(cur());
+  btn.addEventListener('click', function () {
+    var i = order.indexOf(cur());
+    apply(order[(i + 1) % order.length]);
+  });
+})();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+
+(function () {
+  var modal = document.getElementById('settingsModal');
+  var versionEl = document.getElementById('settingsVersion');
+
+  // the Leo-One home's own service worker (each app folder has its own)
+  function homeRegistration() {
+    return navigator.serviceWorker.getRegistration('./');
+  }
+
+  function showVersion() {
+    versionEl.textContent = '…';
+    if (!('serviceWorker' in navigator)) { versionEl.textContent = 'unavailable'; return; }
+    homeRegistration().then(function (reg) {
+      var sw = reg && (reg.active || reg.waiting || reg.installing);
+      if (!sw) { versionEl.textContent = 'not registered'; return; }
+      var done = false;
+      var mc = new MessageChannel();
+      mc.port1.onmessage = function (e) {
+        if (done) return;
+        done = true;
+        versionEl.textContent = (e.data && e.data.version) || 'unknown';
+      };
+      sw.postMessage({ type: 'GET_VERSION' }, [mc.port2]);
+      setTimeout(function () { if (!done) { done = true; versionEl.textContent = 'unknown'; } }, 1500);
+    }).catch(function () { versionEl.textContent = 'unknown'; });
+  }
+
+  function checkForUpdates() {
+    if (!('serviceWorker' in navigator)) { alert('Service workers are not supported in this browser.'); return; }
+    homeRegistration().then(function (reg) {
+      if (!reg) { alert('No service worker registered yet. Reload the page and try again.'); return; }
+      reg.update().then(function () {
+        var next = reg.installing || reg.waiting;
+        if (!next) { alert("You're on the latest version."); return; }
+        next.addEventListener('statechange', function () {
+          if (next.state === 'activated') location.reload();
+        });
+        next.postMessage({ type: 'SKIP_WAITING' });
+      });
+    });
+  }
+
+  document.getElementById('settingsBtn').addEventListener('click', function () { modal.hidden = false; showVersion(); });
+  document.getElementById('settingsCloseBtn').addEventListener('click', function () { modal.hidden = true; });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; });
+  document.getElementById('checkUpdatesBtn').addEventListener('click', checkForUpdates);
+})();
+</script>
+
+</body>
+</html>
