@@ -1,5 +1,5 @@
 /* Leo-Focus service worker — cache-first, versioned by content hash */
-var CACHE = "leo-focus-one-1";
+var CACHE = "leo-focus-one-2";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function(e){
   self.skipWaiting();

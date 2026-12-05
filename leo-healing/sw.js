@@ -1,5 +1,5 @@
 /* Leo Healing service worker — cache-first, versioned. Bump CACHE whenever index.html changes. */
-var CACHE = "leo-healing-one-1";
+var CACHE = "leo-healing-one-2";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function(e){
   self.skipWaiting();

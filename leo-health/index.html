@@ -2,6 +2,8 @@
 <html lang="en" data-theme="day">
 <head>
 <meta charset="utf-8">
+<!-- hub: let the back strip skip this app's "Leave site?" check (must run before the app's own scripts) -->
+<script>window.addEventListener('beforeunload', function (e) { if (window.__hubLeaving) e.stopImmediatePropagation(); });</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f7bb0">
 <meta name="description" content="Leo-Health — a private Satvic Movement reference notebook: Satvic Food, Satvic Kids and the 3-Day Juice Diet.">
@@ -3945,6 +3947,10 @@ document.addEventListener("DOMContentLoaded", function(){
   var a = document.createElement('a');
   a.id = 'leo-one-back'; a.href = '../'; a.textContent = '← Leo-One';
   a.setAttribute('aria-label', 'Back to the Leo-One home');
+  a.addEventListener('click', function () {
+    window.__hubLeaving = true;          // read by the early script: skip "Leave site?" this once
+    setTimeout(function () { window.__hubLeaving = false; }, 1000);
+  });
   document.body.insertBefore(a, document.body.firstChild);
 })();
 </script>
